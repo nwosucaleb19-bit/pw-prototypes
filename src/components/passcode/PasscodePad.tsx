@@ -83,7 +83,7 @@ export function PasscodeDots({
 }
 
 /**
- * The round 3×4 keypad. The bottom-left slot is empty unless `leftSlot`
+ * The round 3×4 keypad, used for every digit entry in the app. The bottom-left slot is empty unless `leftSlot`
  * is given (passcode login puts Face ID there).
  */
 export function PasscodeKeypad({
@@ -92,6 +92,7 @@ export function PasscodeKeypad({
   showBackspace,
   leftSlot,
   disabled = false,
+  rowGap = 32,
   className = '',
 }: {
   onDigit: (d: string) => void
@@ -99,10 +100,16 @@ export function PasscodeKeypad({
   showBackspace: boolean
   leftSlot?: ReactNode
   disabled?: boolean
+  /** Vertical space between rows; screens with more above the keypad pull it in. */
+  rowGap?: number
   className?: string
 }) {
   return (
-    <div className={`grid grid-cols-[repeat(3,68px)] gap-8 ${className}`} aria-disabled={disabled || undefined}>
+    <div
+      className={`grid grid-cols-[repeat(3,68px)] gap-x-8 ${className}`}
+      style={{ rowGap }}
+      aria-disabled={disabled || undefined}
+    >
       {DIGITS.map((k) => (
         <Key key={k} label={k} onPress={() => onDigit(k)} disabled={disabled} />
       ))}

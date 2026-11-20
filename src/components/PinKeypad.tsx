@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import IconBackspace from '../assets/figma/icon-backspace.svg'
+import { PasscodeKeypad } from './passcode/PasscodePad'
 
 export type PinPhase = 'entry' | 'verifying' | 'success' | 'error'
 
@@ -8,8 +8,6 @@ type Props = {
   pin: string
   onPinChange: (next: string) => void
 }
-
-const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'back']
 
 const STATUS: Record<PinPhase, { text: string; color: string }> = {
   entry: { text: '', color: '#4B5563' },
@@ -124,34 +122,7 @@ export default function PinKeypad({ phase, pin, onPinChange }: Props) {
       </div>
 
       {/* Keypad */}
-      <div className="mt-5 grid grid-cols-3 gap-x-8 gap-y-5">
-        {KEYS.map((k, i) => {
-          if (k === '') return <div key={i} />
-          if (k === 'back') {
-            return (
-              <button
-                key={i}
-                type="button"
-                onClick={back}
-                aria-label="Backspace"
-                className="size-[59px] rounded-[8px] flex items-center justify-center active:bg-parkway-grey05/60 active:scale-95 transition-[transform,background-color] duration-150"
-              >
-                <img src={IconBackspace} alt="" className="size-8" />
-              </button>
-            )
-          }
-          return (
-            <button
-              key={i}
-              type="button"
-              onClick={() => tap(k)}
-              className="size-[59px] rounded-[8px] bg-[#F0F0F0] font-manrope font-bold text-[20px] text-parkway-grey01 active:scale-[0.94] active:bg-[#e6e6e6] transition-[transform,background-color] duration-150"
-            >
-              {k}
-            </button>
-          )
-        })}
-      </div>
+      <PasscodeKeypad onDigit={tap} onBackspace={back} showBackspace={pin.length > 0 && phase === 'entry'} className="mt-5" />
 
       <style>{`
         @keyframes pinWave {

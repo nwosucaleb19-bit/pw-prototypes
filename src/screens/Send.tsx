@@ -5,6 +5,7 @@ import ConfirmationSheet from '../components/ConfirmationSheet'
 import NumericKeypad from '../components/NumericKeypad'
 import Collapse from '../components/motion/Collapse'
 import SoftText from '../components/motion/SoftText'
+import NarrationSuggestions from '../components/NarrationSuggestions'
 import { RecipientAvatar, type Recipient } from './Transfer'
 import IconInfo from '../assets/figma/icon-info-outline.svg'
 import CheckGroup from '../assets/check-group.svg'
@@ -17,9 +18,6 @@ const STAMP_DUTY_AMOUNT = 50
 const SOURCE_ACCOUNT_NO = '0123456789'
 
 const PRESETS = [500, 1000, 2000, 5000, 10000, 20000]
-const REASONS = ['Transfer', 'For Food', 'For Bills'] as const
-
-type Reason = (typeof REASONS)[number]
 
 function formatNaira(value: number) {
   return value.toLocaleString('en-NG', {
@@ -50,9 +48,10 @@ export default function Send({ recipient, onBack, onProceedToPin }: Props) {
   const [amountRaw, setAmountRaw] = useState<string>('')
   // Which preset the user explicitly tapped. Null when they typed anything.
   const [selectedPreset, setSelectedPreset] = useState<number | null>(null)
-  // Description is optional and starts empty, so no reason pill is selected by default.
-  // A pill is active only while the field text matches it exactly.
+  // Description is optional and starts empty. Suggestion pills appear once the user types.
   const [description, setDescription] = useState<string>('')
+  // The narration last tapped from a pill; the pills tuck away until the text changes.
+  const [pickedNarration, setPickedNarration] = useState<string | null>(null)
   const [shakeAmount, setShakeAmount] = useState<number>(0)
   const [showStampDuty, setShowStampDuty] = useState(false)
   const [showConfirmation, setShowConfirmation] = useState(false)
@@ -80,11 +79,6 @@ export default function Send({ recipient, onBack, onProceedToPin }: Props) {
     if (chars <= 13) return 22
     return 20
   }, [displayAmount])
-
-  // Pill is active only when its reason equals the current description text.
-  const activeReason = (REASONS as readonly string[]).includes(description)
-    ? (description as Reason)
-    : null
 
   const overBalance = numericAmount > WALLET_BALANCE
   const stampDutyActive = numericAmount >= STAMP_DUTY_THRESHOLD
@@ -167,8 +161,9 @@ export default function Send({ recipient, onBack, onProceedToPin }: Props) {
     setSelectedPreset(p)
   }
 
-  const handleReasonTap = (r: Reason) => {
-    setDescription(r)
+  const handleNarrationPick = (n: string) => {
+    setDescription(n)
+    setPickedNarration(n)
   }
 
   // Click-outside dismiss. Any pointerdown outside the input or the keypad
@@ -361,42 +356,28 @@ export default function Send({ recipient, onBack, onProceedToPin }: Props) {
           </div>
         </section>
 
-        {/* Description Card */}
-        <section className="bg-white rounded-[12px] px-4 py-3 flex flex-col gap-2">
+        {/* Description Card (Figma 37063:39299). Suggestions bleed to the card's
+            edges so the row scrolls under them. */}
+        <section className="bg-white rounded-[12px] py-3 flex flex-col overflow-hidden">
           <label
             htmlFor="desc"
-            className="font-manrope font-medium text-[12px] text-parkway-grey09 leading-[1.415]"
+            className="px-4 pb-2 font-manrope font-medium text-[12px] text-parkway-grey09 leading-[1.415]"
           >
-            Description <span className="text-[#ABABAB]">(Optional)</span>
+            Description
           </label>
-          <input
-            id="desc"
-            value={description}
-            onFocus={(e) => e.currentTarget.select()}
-            onChange={(e) => setDescription(e.target.value)}
-            className="bg-[#FBFBFB] border border-[#EFEFEF] rounded-[4px] px-4 py-[14px] font-manrope font-medium text-[12px] text-[#1F1F1F] leading-[1.415] outline-none focus:border-parkway-tangerine01/60 transition-colors"
-            placeholder="Enter description"
-          />
-          <div className="flex gap-[13px] h-[33px]">
-            {REASONS.map((r) => {
-              const selected = activeReason === r
-              return (
-                <button
-                  key={r}
-                  type="button"
-                  onClick={() => handleReasonTap(r)}
-                  className={`relative flex-1 h-[33px] rounded-[10px] border font-manrope font-medium text-[12px] tracking-[-0.12px] overflow-hidden transition-all active:scale-[0.97] ${
-                    selected
-                      ? 'border-parkway-tangerine01/40 bg-[#F9956B]/10 text-[#464646]'
-                      : 'border-[#9797974D] bg-white text-[#464646] hover:border-parkway-tangerine01/60'
-                  }`}
-                >
-                  {r}
-                  <ChipCheck on={selected} />
-                </button>
-              )
-            })}
+          <div className="px-4">
+            <input
+              id="desc"
+              value={description}
+              onFocus={(e) => e.currentTarget.select()}
+              onChange={(e) => setDescription(e.target.value)}
+              autoComplete="off"
+              maxLength={100}
+              className="w-full bg-[#FBFBFB] border border-[#EFEFEF] rounded-[4px] px-4 py-[14px] font-manrope font-medium text-[12px] text-[#1F1F1F] leading-[1.415] caret-parkway-tangerine01 outline-none focus:border-parkway-tangerine01/60 transition-colors"
+              placeholder="Enter description"
+            />
           </div>
+          <NarrationSuggestions value={description} picked={pickedNarration} onPick={handleNarrationPick} />
         </section>
 
         {/* Info bar: stamp duty (conditional) + daily limit */}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import IconBackspace from '../../assets/figma/icon-backspace.svg'
+import { PasscodeKeypad } from '../../components/passcode/PasscodePad'
 import { OnboardingHeader, ScreenTitle } from '../../onboarding/ui'
 import { useOnlineGuard } from '../../onboarding/network'
 
@@ -15,7 +15,6 @@ type Props = {
 /** Easy-to-guess PINs are refused on the set screen. */
 const WEAK = new Set(['0000', '1111', '2222', '3333', '4444', '5555', '6666', '7777', '8888', '9999', '1234', '4321', '1212', '0123'])
 
-const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'back']
 type Phase = 'entry' | 'checking' | 'success' | 'error'
 
 export default function SetPin({ mode, expected, onBack, onDone }: Props) {
@@ -140,34 +139,7 @@ export default function SetPin({ mode, expected, onBack, onDone }: Props) {
           )}
         </div>
 
-        <div className="mt-[42px] grid grid-cols-3 gap-x-8 gap-y-8">
-          {KEYS.map((k, i) => {
-            if (k === '') return <div key={i} />
-            if (k === 'back') {
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={back}
-                  aria-label="Backspace"
-                  className="size-[59px] rounded-[8px] flex items-center justify-center active:bg-parkway-grey05/60 active:scale-95 transition-[transform,background-color] duration-150"
-                >
-                  <img src={IconBackspace} alt="" className="size-8" />
-                </button>
-              )
-            }
-            return (
-              <button
-                key={i}
-                type="button"
-                onClick={() => tap(k)}
-                className="size-[59px] rounded-[8px] bg-[#F0F0F0] font-manrope font-bold text-[20px] text-parkway-grey01 active:scale-[0.94] active:bg-[#e6e6e6] transition-[transform,background-color] duration-150"
-              >
-                {k}
-              </button>
-            )
-          })}
-        </div>
+        <PasscodeKeypad onDigit={tap} onBackspace={back} showBackspace={pin.length > 0 && phase === 'entry'} className="mt-[42px]" />
       </div>
       {net.sheet}
     </div>

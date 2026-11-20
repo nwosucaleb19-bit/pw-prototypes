@@ -22,7 +22,8 @@ Static output lands in `dist/`.
 ## Notable interactions
 - Editable amount field (formats on blur).
 - Preset-amount chips sync with the amount.
-- Reason buttons (Transfer / For Food / For Bills) sync with the description.
+- Description suggestions: once the user types, a sideways-scrolling row of matching narrations appears (from `src/data/narrationSuggestions.json`), with the typed part in bold. Tapping one fills the field.
+- Every code and PIN entry uses the same round keypad as the passcode screens.
 - When the entered amount exceeds the wallet balance and the user taps **Confirm**, the Wallet Balance pill shakes and `navigator.vibrate()` fires a short haptic buzz (on devices that support it).
 
 ## Onboarding flow (`feature/onboarding`)

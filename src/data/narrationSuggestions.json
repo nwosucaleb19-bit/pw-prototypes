@@ -1,0 +1,4472 @@
+[
+  {
+    "id": 1,
+    "narration": "9mobile airtime",
+    "category": "Airtime & Data",
+    "searchKey": "9mobile airtime"
+  },
+  {
+    "id": 2,
+    "narration": "AC repair",
+    "category": "Labour & Services",
+    "searchKey": "ac repair"
+  },
+  {
+    "id": 3,
+    "narration": "Acceptance fee",
+    "category": "Education",
+    "searchKey": "acceptance fee"
+  },
+  {
+    "id": 4,
+    "narration": "Accessories",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "accessories"
+  },
+  {
+    "id": 5,
+    "narration": "Accommodation",
+    "category": "Transport & Travel",
+    "searchKey": "accommodation"
+  },
+  {
+    "id": 6,
+    "narration": "Accommodation fee",
+    "category": "Education",
+    "searchKey": "accommodation fee"
+  },
+  {
+    "id": 7,
+    "narration": "Admission bill",
+    "category": "Health & Wellness",
+    "searchKey": "admission bill"
+  },
+  {
+    "id": 8,
+    "narration": "Admission fee",
+    "category": "Education",
+    "searchKey": "admission fee"
+  },
+  {
+    "id": 9,
+    "narration": "Advance payment",
+    "category": "Business & Trade",
+    "searchKey": "advance payment"
+  },
+  {
+    "id": 10,
+    "narration": "Advertising payment",
+    "category": "Business & Trade",
+    "searchKey": "advertising payment"
+  },
+  {
+    "id": 11,
+    "narration": "Affidavit",
+    "category": "Taxes & Government",
+    "searchKey": "affidavit"
+  },
+  {
+    "id": 12,
+    "narration": "Age grade levy",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "age grade levy"
+  },
+  {
+    "id": 13,
+    "narration": "Agency fee",
+    "category": "Housing & Rent",
+    "searchKey": "agency fee"
+  },
+  {
+    "id": 14,
+    "narration": "Agent fee",
+    "category": "Housing & Rent",
+    "searchKey": "agent fee"
+  },
+  {
+    "id": 15,
+    "narration": "Agent float",
+    "category": "Business & Trade",
+    "searchKey": "agent float"
+  },
+  {
+    "id": 16,
+    "narration": "Air conditioner",
+    "category": "Housing & Rent",
+    "searchKey": "air conditioner"
+  },
+  {
+    "id": 17,
+    "narration": "Air ticket",
+    "category": "Transport & Travel",
+    "searchKey": "air ticket"
+  },
+  {
+    "id": 18,
+    "narration": "Airtel airtime",
+    "category": "Airtime & Data",
+    "searchKey": "airtel airtime"
+  },
+  {
+    "id": 19,
+    "narration": "Airtime for dad",
+    "category": "Airtime & Data",
+    "searchKey": "airtime for dad"
+  },
+  {
+    "id": 20,
+    "narration": "Airtime for mum",
+    "category": "Airtime & Data",
+    "searchKey": "airtime for mum"
+  },
+  {
+    "id": 21,
+    "narration": "Airtime purchase",
+    "category": "Airtime & Data",
+    "searchKey": "airtime purchase"
+  },
+  {
+    "id": 22,
+    "narration": "Airtime top-up",
+    "category": "Airtime & Data",
+    "searchKey": "airtime top-up"
+  },
+  {
+    "id": 23,
+    "narration": "Ajo contribution",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "ajo contribution"
+  },
+  {
+    "id": 24,
+    "narration": "Allowance",
+    "category": "Family & Personal",
+    "searchKey": "allowance"
+  },
+  {
+    "id": 25,
+    "narration": "Allowance for staff",
+    "category": "Labour & Services",
+    "searchKey": "allowance for staff"
+  },
+  {
+    "id": 26,
+    "narration": "Alms",
+    "category": "Religious & Charity",
+    "searchKey": "alms"
+  },
+  {
+    "id": 27,
+    "narration": "Alumni dues",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "alumni dues"
+  },
+  {
+    "id": 28,
+    "narration": "Ambulance",
+    "category": "Health & Wellness",
+    "searchKey": "ambulance"
+  },
+  {
+    "id": 29,
+    "narration": "Anniversary",
+    "category": "Social & Events",
+    "searchKey": "anniversary"
+  },
+  {
+    "id": 30,
+    "narration": "Anniversary gift",
+    "category": "Family & Personal",
+    "searchKey": "anniversary gift"
+  },
+  {
+    "id": 31,
+    "narration": "Annual dues",
+    "category": "General",
+    "searchKey": "annual dues"
+  },
+  {
+    "id": 32,
+    "narration": "Annual rent",
+    "category": "Housing & Rent",
+    "searchKey": "annual rent"
+  },
+  {
+    "id": 33,
+    "narration": "Antenatal",
+    "category": "Health & Wellness",
+    "searchKey": "antenatal"
+  },
+  {
+    "id": 34,
+    "narration": "Apartment rent",
+    "category": "Housing & Rent",
+    "searchKey": "apartment rent"
+  },
+  {
+    "id": 35,
+    "narration": "Apple Music subscription",
+    "category": "Bills & Utilities",
+    "searchKey": "apple music subscription"
+  },
+  {
+    "id": 36,
+    "narration": "Application form",
+    "category": "Education",
+    "searchKey": "application form"
+  },
+  {
+    "id": 37,
+    "narration": "Appreciation",
+    "category": "Family & Personal",
+    "searchKey": "appreciation"
+  },
+  {
+    "id": 38,
+    "narration": "Arrears",
+    "category": "General",
+    "searchKey": "arrears"
+  },
+  {
+    "id": 39,
+    "narration": "Artisan payment",
+    "category": "Labour & Services",
+    "searchKey": "artisan payment"
+  },
+  {
+    "id": 40,
+    "narration": "Aso ebi",
+    "category": "Social & Events",
+    "searchKey": "aso ebi"
+  },
+  {
+    "id": 41,
+    "narration": "Aso oke",
+    "category": "Social & Events",
+    "searchKey": "aso oke"
+  },
+  {
+    "id": 42,
+    "narration": "Assistance",
+    "category": "Family & Personal",
+    "searchKey": "assistance"
+  },
+  {
+    "id": 43,
+    "narration": "Association dues",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "association dues"
+  },
+  {
+    "id": 44,
+    "narration": "Association levy",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "association levy"
+  },
+  {
+    "id": 45,
+    "narration": "Baby gift",
+    "category": "Family & Personal",
+    "searchKey": "baby gift"
+  },
+  {
+    "id": 46,
+    "narration": "Baby shower",
+    "category": "Social & Events",
+    "searchKey": "baby shower"
+  },
+  {
+    "id": 47,
+    "narration": "Bachelor party",
+    "category": "Social & Events",
+    "searchKey": "bachelor party"
+  },
+  {
+    "id": 48,
+    "narration": "Bag of rice",
+    "category": "Food & Groceries",
+    "searchKey": "bag of rice"
+  },
+  {
+    "id": 49,
+    "narration": "Bags",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "bags"
+  },
+  {
+    "id": 50,
+    "narration": "Balance",
+    "category": "Family & Personal",
+    "searchKey": "balance"
+  },
+  {
+    "id": 51,
+    "narration": "Balance for goods",
+    "category": "Business & Trade",
+    "searchKey": "balance for goods"
+  },
+  {
+    "id": 52,
+    "narration": "Balance payment",
+    "category": "General",
+    "searchKey": "balance payment"
+  },
+  {
+    "id": 53,
+    "narration": "Barber",
+    "category": "Labour & Services",
+    "searchKey": "barber"
+  },
+  {
+    "id": 54,
+    "narration": "Beans purchase",
+    "category": "Food & Groceries",
+    "searchKey": "beans purchase"
+  },
+  {
+    "id": 55,
+    "narration": "Bed and mattress",
+    "category": "Housing & Rent",
+    "searchKey": "bed and mattress"
+  },
+  {
+    "id": 56,
+    "narration": "Betting",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "betting"
+  },
+  {
+    "id": 57,
+    "narration": "Bill",
+    "category": "General",
+    "searchKey": "bill"
+  },
+  {
+    "id": 58,
+    "narration": "Birthday cake",
+    "category": "Food & Groceries",
+    "searchKey": "birthday cake"
+  },
+  {
+    "id": 59,
+    "narration": "Birthday contribution",
+    "category": "Social & Events",
+    "searchKey": "birthday contribution"
+  },
+  {
+    "id": 60,
+    "narration": "Birthday gift",
+    "category": "Family & Personal",
+    "searchKey": "birthday gift"
+  },
+  {
+    "id": 61,
+    "narration": "Birthday party",
+    "category": "Social & Events",
+    "searchKey": "birthday party"
+  },
+  {
+    "id": 62,
+    "narration": "Blocks purchase",
+    "category": "Housing & Rent",
+    "searchKey": "blocks purchase"
+  },
+  {
+    "id": 63,
+    "narration": "Boat fare",
+    "category": "Transport & Travel",
+    "searchKey": "boat fare"
+  },
+  {
+    "id": 64,
+    "narration": "Bolt",
+    "category": "Transport & Travel",
+    "searchKey": "bolt"
+  },
+  {
+    "id": 65,
+    "narration": "Bonus",
+    "category": "Labour & Services",
+    "searchKey": "bonus"
+  },
+  {
+    "id": 66,
+    "narration": "Booking fee",
+    "category": "General",
+    "searchKey": "booking fee"
+  },
+  {
+    "id": 67,
+    "narration": "Books",
+    "category": "Education",
+    "searchKey": "books"
+  },
+  {
+    "id": 68,
+    "narration": "Bootcamp fee",
+    "category": "Education",
+    "searchKey": "bootcamp fee"
+  },
+  {
+    "id": 69,
+    "narration": "Borrowed money",
+    "category": "Family & Personal",
+    "searchKey": "borrowed money"
+  },
+  {
+    "id": 70,
+    "narration": "Bottled water",
+    "category": "Food & Groceries",
+    "searchKey": "bottled water"
+  },
+  {
+    "id": 71,
+    "narration": "Braids",
+    "category": "Labour & Services",
+    "searchKey": "braids"
+  },
+  {
+    "id": 72,
+    "narration": "Branding services",
+    "category": "Business & Trade",
+    "searchKey": "branding services"
+  },
+  {
+    "id": 73,
+    "narration": "Bread",
+    "category": "Food & Groceries",
+    "searchKey": "bread"
+  },
+  {
+    "id": 74,
+    "narration": "Breakfast",
+    "category": "Food & Groceries",
+    "searchKey": "breakfast"
+  },
+  {
+    "id": 75,
+    "narration": "Bricklayer",
+    "category": "Labour & Services",
+    "searchKey": "bricklayer"
+  },
+  {
+    "id": 76,
+    "narration": "Bridal shower",
+    "category": "Social & Events",
+    "searchKey": "bridal shower"
+  },
+  {
+    "id": 77,
+    "narration": "Bride price",
+    "category": "Social & Events",
+    "searchKey": "bride price"
+  },
+  {
+    "id": 78,
+    "narration": "Building approval",
+    "category": "Taxes & Government",
+    "searchKey": "building approval"
+  },
+  {
+    "id": 79,
+    "narration": "Building materials",
+    "category": "Housing & Rent",
+    "searchKey": "building materials"
+  },
+  {
+    "id": 80,
+    "narration": "Burial",
+    "category": "Social & Events",
+    "searchKey": "burial"
+  },
+  {
+    "id": 81,
+    "narration": "Burial contribution",
+    "category": "Social & Events",
+    "searchKey": "burial contribution"
+  },
+  {
+    "id": 82,
+    "narration": "Burial support",
+    "category": "Religious & Charity",
+    "searchKey": "burial support"
+  },
+  {
+    "id": 83,
+    "narration": "Bus fare",
+    "category": "Transport & Travel",
+    "searchKey": "bus fare"
+  },
+  {
+    "id": 84,
+    "narration": "Bus ticket",
+    "category": "Transport & Travel",
+    "searchKey": "bus ticket"
+  },
+  {
+    "id": 85,
+    "narration": "Business capital",
+    "category": "Business & Trade",
+    "searchKey": "business capital"
+  },
+  {
+    "id": 86,
+    "narration": "Business expenses",
+    "category": "Business & Trade",
+    "searchKey": "business expenses"
+  },
+  {
+    "id": 87,
+    "narration": "Business investment",
+    "category": "Business & Trade",
+    "searchKey": "business investment"
+  },
+  {
+    "id": 88,
+    "narration": "Business registration",
+    "category": "Business & Trade",
+    "searchKey": "business registration"
+  },
+  {
+    "id": 89,
+    "narration": "BVN update",
+    "category": "Taxes & Government",
+    "searchKey": "bvn update"
+  },
+  {
+    "id": 90,
+    "narration": "C of O processing",
+    "category": "Taxes & Government",
+    "searchKey": "c of o processing"
+  },
+  {
+    "id": 91,
+    "narration": "Cab fare",
+    "category": "Transport & Travel",
+    "searchKey": "cab fare"
+  },
+  {
+    "id": 92,
+    "narration": "Cable TV subscription",
+    "category": "Bills & Utilities",
+    "searchKey": "cable tv subscription"
+  },
+  {
+    "id": 93,
+    "narration": "CAC registration",
+    "category": "Business & Trade",
+    "searchKey": "cac registration"
+  },
+  {
+    "id": 94,
+    "narration": "Cake payment",
+    "category": "Food & Groceries",
+    "searchKey": "cake payment"
+  },
+  {
+    "id": 95,
+    "narration": "Canopy and chairs",
+    "category": "Social & Events",
+    "searchKey": "canopy and chairs"
+  },
+  {
+    "id": 96,
+    "narration": "Canteen",
+    "category": "Food & Groceries",
+    "searchKey": "canteen"
+  },
+  {
+    "id": 97,
+    "narration": "Capital contribution",
+    "category": "Business & Trade",
+    "searchKey": "capital contribution"
+  },
+  {
+    "id": 98,
+    "narration": "Car battery",
+    "category": "Transport & Travel",
+    "searchKey": "car battery"
+  },
+  {
+    "id": 99,
+    "narration": "Car fuel",
+    "category": "Transport & Travel",
+    "searchKey": "car fuel"
+  },
+  {
+    "id": 100,
+    "narration": "Car hire",
+    "category": "Transport & Travel",
+    "searchKey": "car hire"
+  },
+  {
+    "id": 101,
+    "narration": "Car insurance",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "car insurance"
+  },
+  {
+    "id": 102,
+    "narration": "Car loan",
+    "category": "Transport & Travel",
+    "searchKey": "car loan"
+  },
+  {
+    "id": 103,
+    "narration": "Car maintenance",
+    "category": "Transport & Travel",
+    "searchKey": "car maintenance"
+  },
+  {
+    "id": 104,
+    "narration": "Car parts",
+    "category": "Transport & Travel",
+    "searchKey": "car parts"
+  },
+  {
+    "id": 105,
+    "narration": "Car purchase",
+    "category": "Transport & Travel",
+    "searchKey": "car purchase"
+  },
+  {
+    "id": 106,
+    "narration": "Car repair",
+    "category": "Transport & Travel",
+    "searchKey": "car repair"
+  },
+  {
+    "id": 107,
+    "narration": "Car service",
+    "category": "Transport & Travel",
+    "searchKey": "car service"
+  },
+  {
+    "id": 108,
+    "narration": "Car wash",
+    "category": "Transport & Travel",
+    "searchKey": "car wash"
+  },
+  {
+    "id": 109,
+    "narration": "Carpenter",
+    "category": "Labour & Services",
+    "searchKey": "carpenter"
+  },
+  {
+    "id": 110,
+    "narration": "Cash",
+    "category": "General",
+    "searchKey": "cash"
+  },
+  {
+    "id": 111,
+    "narration": "Cash payment",
+    "category": "General",
+    "searchKey": "cash payment"
+  },
+  {
+    "id": 112,
+    "narration": "Cash withdrawal reimbursement",
+    "category": "Business & Trade",
+    "searchKey": "cash withdrawal reimbursement"
+  },
+  {
+    "id": 113,
+    "narration": "Cashback",
+    "category": "Business & Trade",
+    "searchKey": "cashback"
+  },
+  {
+    "id": 114,
+    "narration": "Catering services",
+    "category": "Food & Groceries",
+    "searchKey": "catering services"
+  },
+  {
+    "id": 115,
+    "narration": "Caution fee",
+    "category": "Housing & Rent",
+    "searchKey": "caution fee"
+  },
+  {
+    "id": 116,
+    "narration": "Cement purchase",
+    "category": "Housing & Rent",
+    "searchKey": "cement purchase"
+  },
+  {
+    "id": 117,
+    "narration": "Certificate collection",
+    "category": "Education",
+    "searchKey": "certificate collection"
+  },
+  {
+    "id": 118,
+    "narration": "Change",
+    "category": "Family & Personal",
+    "searchKey": "change"
+  },
+  {
+    "id": 119,
+    "narration": "Change of ownership",
+    "category": "Taxes & Government",
+    "searchKey": "change of ownership"
+  },
+  {
+    "id": 120,
+    "narration": "Charges",
+    "category": "General",
+    "searchKey": "charges"
+  },
+  {
+    "id": 121,
+    "narration": "Charity",
+    "category": "Religious & Charity",
+    "searchKey": "charity"
+  },
+  {
+    "id": 122,
+    "narration": "Chef",
+    "category": "Labour & Services",
+    "searchKey": "chef"
+  },
+  {
+    "id": 123,
+    "narration": "Chicken purchase",
+    "category": "Food & Groceries",
+    "searchKey": "chicken purchase"
+  },
+  {
+    "id": 124,
+    "narration": "Child dedication",
+    "category": "Social & Events",
+    "searchKey": "child dedication"
+  },
+  {
+    "id": 125,
+    "narration": "Christmas contribution",
+    "category": "Religious & Charity",
+    "searchKey": "christmas contribution"
+  },
+  {
+    "id": 126,
+    "narration": "Christmas gift",
+    "category": "Family & Personal",
+    "searchKey": "christmas gift"
+  },
+  {
+    "id": 127,
+    "narration": "Church building fund",
+    "category": "Religious & Charity",
+    "searchKey": "church building fund"
+  },
+  {
+    "id": 128,
+    "narration": "Church dues",
+    "category": "Religious & Charity",
+    "searchKey": "church dues"
+  },
+  {
+    "id": 129,
+    "narration": "Church project",
+    "category": "Religious & Charity",
+    "searchKey": "church project"
+  },
+  {
+    "id": 130,
+    "narration": "Cinema",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "cinema"
+  },
+  {
+    "id": 131,
+    "narration": "Cleaner",
+    "category": "Labour & Services",
+    "searchKey": "cleaner"
+  },
+  {
+    "id": 132,
+    "narration": "Cleaning services",
+    "category": "Labour & Services",
+    "searchKey": "cleaning services"
+  },
+  {
+    "id": 133,
+    "narration": "Clearing fee",
+    "category": "Business & Trade",
+    "searchKey": "clearing fee"
+  },
+  {
+    "id": 134,
+    "narration": "Clothes",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "clothes"
+  },
+  {
+    "id": 135,
+    "narration": "Clothing",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "clothing"
+  },
+  {
+    "id": 136,
+    "narration": "Club",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "club"
+  },
+  {
+    "id": 137,
+    "narration": "Club dues",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "club dues"
+  },
+  {
+    "id": 138,
+    "narration": "Commission payment",
+    "category": "Business & Trade",
+    "searchKey": "commission payment"
+  },
+  {
+    "id": 139,
+    "narration": "Commitment fee",
+    "category": "General",
+    "searchKey": "commitment fee"
+  },
+  {
+    "id": 140,
+    "narration": "Community levy",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "community levy"
+  },
+  {
+    "id": 141,
+    "narration": "Company income tax",
+    "category": "Taxes & Government",
+    "searchKey": "company income tax"
+  },
+  {
+    "id": 142,
+    "narration": "Concert ticket",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "concert ticket"
+  },
+  {
+    "id": 143,
+    "narration": "Condolence",
+    "category": "Social & Events",
+    "searchKey": "condolence"
+  },
+  {
+    "id": 144,
+    "narration": "Conference fee",
+    "category": "Education",
+    "searchKey": "conference fee"
+  },
+  {
+    "id": 145,
+    "narration": "Consultancy fee",
+    "category": "Business & Trade",
+    "searchKey": "consultancy fee"
+  },
+  {
+    "id": 146,
+    "narration": "Consultation",
+    "category": "Health & Wellness",
+    "searchKey": "consultation"
+  },
+  {
+    "id": 147,
+    "narration": "Consultation fee",
+    "category": "Business & Trade",
+    "searchKey": "consultation fee"
+  },
+  {
+    "id": 148,
+    "narration": "Content creation",
+    "category": "Labour & Services",
+    "searchKey": "content creation"
+  },
+  {
+    "id": 149,
+    "narration": "Contract payment",
+    "category": "Business & Trade",
+    "searchKey": "contract payment"
+  },
+  {
+    "id": 150,
+    "narration": "Contribution",
+    "category": "General",
+    "searchKey": "contribution"
+  },
+  {
+    "id": 151,
+    "narration": "Convocation fee",
+    "category": "Education",
+    "searchKey": "convocation fee"
+  },
+  {
+    "id": 152,
+    "narration": "Cook",
+    "category": "Labour & Services",
+    "searchKey": "cook"
+  },
+  {
+    "id": 153,
+    "narration": "Cooking gas",
+    "category": "Bills & Utilities",
+    "searchKey": "cooking gas"
+  },
+  {
+    "id": 154,
+    "narration": "Cooperative contribution",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "cooperative contribution"
+  },
+  {
+    "id": 155,
+    "narration": "Cooperative dues",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "cooperative dues"
+  },
+  {
+    "id": 156,
+    "narration": "Cooperative levy",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "cooperative levy"
+  },
+  {
+    "id": 157,
+    "narration": "Cooperative loan repayment",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "cooperative loan repayment"
+  },
+  {
+    "id": 158,
+    "narration": "Cooperative savings",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "cooperative savings"
+  },
+  {
+    "id": 159,
+    "narration": "Cooperative shares",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "cooperative shares"
+  },
+  {
+    "id": 160,
+    "narration": "Cosmetics",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "cosmetics"
+  },
+  {
+    "id": 161,
+    "narration": "Course fee",
+    "category": "Education",
+    "searchKey": "course fee"
+  },
+  {
+    "id": 162,
+    "narration": "Course materials",
+    "category": "Education",
+    "searchKey": "course materials"
+  },
+  {
+    "id": 163,
+    "narration": "Court fees",
+    "category": "Taxes & Government",
+    "searchKey": "court fees"
+  },
+  {
+    "id": 164,
+    "narration": "Crowdfunding",
+    "category": "Religious & Charity",
+    "searchKey": "crowdfunding"
+  },
+  {
+    "id": 165,
+    "narration": "Curtains",
+    "category": "Housing & Rent",
+    "searchKey": "curtains"
+  },
+  {
+    "id": 166,
+    "narration": "Customer refund",
+    "category": "Business & Trade",
+    "searchKey": "customer refund"
+  },
+  {
+    "id": 167,
+    "narration": "Customs duty",
+    "category": "Business & Trade",
+    "searchKey": "customs duty"
+  },
+  {
+    "id": 168,
+    "narration": "Daily contribution",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "daily contribution"
+  },
+  {
+    "id": 169,
+    "narration": "Daily wages",
+    "category": "Labour & Services",
+    "searchKey": "daily wages"
+  },
+  {
+    "id": 170,
+    "narration": "Data bundle",
+    "category": "Airtime & Data",
+    "searchKey": "data bundle"
+  },
+  {
+    "id": 171,
+    "narration": "Data for the month",
+    "category": "Airtime & Data",
+    "searchKey": "data for the month"
+  },
+  {
+    "id": 172,
+    "narration": "Data subscription",
+    "category": "Airtime & Data",
+    "searchKey": "data subscription"
+  },
+  {
+    "id": 173,
+    "narration": "Debt repayment",
+    "category": "Family & Personal",
+    "searchKey": "debt repayment"
+  },
+  {
+    "id": 174,
+    "narration": "Delivery bill",
+    "category": "Health & Wellness",
+    "searchKey": "delivery bill"
+  },
+  {
+    "id": 175,
+    "narration": "Delivery fee",
+    "category": "Business & Trade",
+    "searchKey": "delivery fee"
+  },
+  {
+    "id": 176,
+    "narration": "Dental treatment",
+    "category": "Health & Wellness",
+    "searchKey": "dental treatment"
+  },
+  {
+    "id": 177,
+    "narration": "Departmental dues",
+    "category": "Education",
+    "searchKey": "departmental dues"
+  },
+  {
+    "id": 178,
+    "narration": "Deposit",
+    "category": "General",
+    "searchKey": "deposit"
+  },
+  {
+    "id": 179,
+    "narration": "Deposit for goods",
+    "category": "Business & Trade",
+    "searchKey": "deposit for goods"
+  },
+  {
+    "id": 180,
+    "narration": "Development fee",
+    "category": "Education",
+    "searchKey": "development fee"
+  },
+  {
+    "id": 181,
+    "narration": "Development levy",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "development levy"
+  },
+  {
+    "id": 182,
+    "narration": "Diesel purchase",
+    "category": "Bills & Utilities",
+    "searchKey": "diesel purchase"
+  },
+  {
+    "id": 183,
+    "narration": "Dinner",
+    "category": "Food & Groceries",
+    "searchKey": "dinner"
+  },
+  {
+    "id": 184,
+    "narration": "Dispatch rider fee",
+    "category": "Business & Trade",
+    "searchKey": "dispatch rider fee"
+  },
+  {
+    "id": 185,
+    "narration": "Dividend payment",
+    "category": "Business & Trade",
+    "searchKey": "dividend payment"
+  },
+  {
+    "id": 186,
+    "narration": "DJ payment",
+    "category": "Social & Events",
+    "searchKey": "dj payment"
+  },
+  {
+    "id": 187,
+    "narration": "Doctor's fee",
+    "category": "Health & Wellness",
+    "searchKey": "doctor's fee"
+  },
+  {
+    "id": 188,
+    "narration": "Domain and hosting",
+    "category": "Business & Trade",
+    "searchKey": "domain and hosting"
+  },
+  {
+    "id": 189,
+    "narration": "Donation",
+    "category": "Religious & Charity",
+    "searchKey": "donation"
+  },
+  {
+    "id": 190,
+    "narration": "Down payment",
+    "category": "Business & Trade",
+    "searchKey": "down payment"
+  },
+  {
+    "id": 191,
+    "narration": "Dowry",
+    "category": "Social & Events",
+    "searchKey": "dowry"
+  },
+  {
+    "id": 192,
+    "narration": "Drinks",
+    "category": "Food & Groceries",
+    "searchKey": "drinks"
+  },
+  {
+    "id": 193,
+    "narration": "Driver",
+    "category": "Labour & Services",
+    "searchKey": "driver"
+  },
+  {
+    "id": 194,
+    "narration": "Driver's licence",
+    "category": "Taxes & Government",
+    "searchKey": "driver's licence"
+  },
+  {
+    "id": 195,
+    "narration": "Driver's salary",
+    "category": "Labour & Services",
+    "searchKey": "driver's salary"
+  },
+  {
+    "id": 196,
+    "narration": "Drugs",
+    "category": "Health & Wellness",
+    "searchKey": "drugs"
+  },
+  {
+    "id": 197,
+    "narration": "Dry cleaning",
+    "category": "Labour & Services",
+    "searchKey": "dry cleaning"
+  },
+  {
+    "id": 198,
+    "narration": "DSTV subscription",
+    "category": "Bills & Utilities",
+    "searchKey": "dstv subscription"
+  },
+  {
+    "id": 199,
+    "narration": "Dues",
+    "category": "General",
+    "searchKey": "dues"
+  },
+  {
+    "id": 200,
+    "narration": "Easter contribution",
+    "category": "Religious & Charity",
+    "searchKey": "easter contribution"
+  },
+  {
+    "id": 201,
+    "narration": "Easter gift",
+    "category": "Family & Personal",
+    "searchKey": "easter gift"
+  },
+  {
+    "id": 202,
+    "narration": "Eggs purchase",
+    "category": "Food & Groceries",
+    "searchKey": "eggs purchase"
+  },
+  {
+    "id": 203,
+    "narration": "Eid gift",
+    "category": "Family & Personal",
+    "searchKey": "eid gift"
+  },
+  {
+    "id": 204,
+    "narration": "Electrical materials",
+    "category": "Housing & Rent",
+    "searchKey": "electrical materials"
+  },
+  {
+    "id": 205,
+    "narration": "Electrician",
+    "category": "Labour & Services",
+    "searchKey": "electrician"
+  },
+  {
+    "id": 206,
+    "narration": "Electricity bill",
+    "category": "Bills & Utilities",
+    "searchKey": "electricity bill"
+  },
+  {
+    "id": 207,
+    "narration": "Electricity token",
+    "category": "Bills & Utilities",
+    "searchKey": "electricity token"
+  },
+  {
+    "id": 208,
+    "narration": "Electronics",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "electronics"
+  },
+  {
+    "id": 209,
+    "narration": "Embassy fee",
+    "category": "Taxes & Government",
+    "searchKey": "embassy fee"
+  },
+  {
+    "id": 210,
+    "narration": "Emergency",
+    "category": "Family & Personal",
+    "searchKey": "emergency"
+  },
+  {
+    "id": 211,
+    "narration": "Emergency funds",
+    "category": "Family & Personal",
+    "searchKey": "emergency funds"
+  },
+  {
+    "id": 212,
+    "narration": "Emergency savings",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "emergency savings"
+  },
+  {
+    "id": 213,
+    "narration": "End of year party",
+    "category": "Social & Events",
+    "searchKey": "end of year party"
+  },
+  {
+    "id": 214,
+    "narration": "Engagement",
+    "category": "Social & Events",
+    "searchKey": "engagement"
+  },
+  {
+    "id": 215,
+    "narration": "Equipment purchase",
+    "category": "Business & Trade",
+    "searchKey": "equipment purchase"
+  },
+  {
+    "id": 216,
+    "narration": "Errand",
+    "category": "Labour & Services",
+    "searchKey": "errand"
+  },
+  {
+    "id": 217,
+    "narration": "Errand runner",
+    "category": "Labour & Services",
+    "searchKey": "errand runner"
+  },
+  {
+    "id": 218,
+    "narration": "Estate dues",
+    "category": "Bills & Utilities",
+    "searchKey": "estate dues"
+  },
+  {
+    "id": 219,
+    "narration": "Estate levy",
+    "category": "Bills & Utilities",
+    "searchKey": "estate levy"
+  },
+  {
+    "id": 220,
+    "narration": "Esusu contribution",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "esusu contribution"
+  },
+  {
+    "id": 221,
+    "narration": "Event decoration",
+    "category": "Social & Events",
+    "searchKey": "event decoration"
+  },
+  {
+    "id": 222,
+    "narration": "Event hall",
+    "category": "Social & Events",
+    "searchKey": "event hall"
+  },
+  {
+    "id": 223,
+    "narration": "Event planning",
+    "category": "Social & Events",
+    "searchKey": "event planning"
+  },
+  {
+    "id": 224,
+    "narration": "Event ticket",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "event ticket"
+  },
+  {
+    "id": 225,
+    "narration": "Exam fee",
+    "category": "Education",
+    "searchKey": "exam fee"
+  },
+  {
+    "id": 226,
+    "narration": "Expenses",
+    "category": "General",
+    "searchKey": "expenses"
+  },
+  {
+    "id": 227,
+    "narration": "Extra lesson",
+    "category": "Education",
+    "searchKey": "extra lesson"
+  },
+  {
+    "id": 228,
+    "narration": "Eye test",
+    "category": "Health & Wellness",
+    "searchKey": "eye test"
+  },
+  {
+    "id": 229,
+    "narration": "Facility management fee",
+    "category": "Bills & Utilities",
+    "searchKey": "facility management fee"
+  },
+  {
+    "id": 230,
+    "narration": "Faculty dues",
+    "category": "Education",
+    "searchKey": "faculty dues"
+  },
+  {
+    "id": 231,
+    "narration": "Family contribution",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "family contribution"
+  },
+  {
+    "id": 232,
+    "narration": "Family meeting dues",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "family meeting dues"
+  },
+  {
+    "id": 233,
+    "narration": "Family support",
+    "category": "Family & Personal",
+    "searchKey": "family support"
+  },
+  {
+    "id": 234,
+    "narration": "Family upkeep",
+    "category": "Family & Personal",
+    "searchKey": "family upkeep"
+  },
+  {
+    "id": 235,
+    "narration": "Fan purchase",
+    "category": "Housing & Rent",
+    "searchKey": "fan purchase"
+  },
+  {
+    "id": 236,
+    "narration": "Fashion designer",
+    "category": "Labour & Services",
+    "searchKey": "fashion designer"
+  },
+  {
+    "id": 237,
+    "narration": "Fee",
+    "category": "General",
+    "searchKey": "fee"
+  },
+  {
+    "id": 238,
+    "narration": "Feeding allowance",
+    "category": "Family & Personal",
+    "searchKey": "feeding allowance"
+  },
+  {
+    "id": 239,
+    "narration": "Feeding money",
+    "category": "Family & Personal",
+    "searchKey": "feeding money"
+  },
+  {
+    "id": 240,
+    "narration": "Ferry ticket",
+    "category": "Transport & Travel",
+    "searchKey": "ferry ticket"
+  },
+  {
+    "id": 241,
+    "narration": "Final payment",
+    "category": "General",
+    "searchKey": "final payment"
+  },
+  {
+    "id": 242,
+    "narration": "Financial assistance",
+    "category": "Family & Personal",
+    "searchKey": "financial assistance"
+  },
+  {
+    "id": 243,
+    "narration": "Fine",
+    "category": "Taxes & Government",
+    "searchKey": "fine"
+  },
+  {
+    "id": 244,
+    "narration": "Fish purchase",
+    "category": "Food & Groceries",
+    "searchKey": "fish purchase"
+  },
+  {
+    "id": 245,
+    "narration": "Fitness class",
+    "category": "Health & Wellness",
+    "searchKey": "fitness class"
+  },
+  {
+    "id": 246,
+    "narration": "Fixed deposit",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "fixed deposit"
+  },
+  {
+    "id": 247,
+    "narration": "Fixed savings",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "fixed savings"
+  },
+  {
+    "id": 248,
+    "narration": "Flight ticket",
+    "category": "Transport & Travel",
+    "searchKey": "flight ticket"
+  },
+  {
+    "id": 249,
+    "narration": "Float",
+    "category": "General",
+    "searchKey": "float"
+  },
+  {
+    "id": 250,
+    "narration": "Float top-up",
+    "category": "Business & Trade",
+    "searchKey": "float top-up"
+  },
+  {
+    "id": 251,
+    "narration": "Food",
+    "category": "Food & Groceries",
+    "searchKey": "food"
+  },
+  {
+    "id": 252,
+    "narration": "Food delivery",
+    "category": "Food & Groceries",
+    "searchKey": "food delivery"
+  },
+  {
+    "id": 253,
+    "narration": "Food items",
+    "category": "Food & Groceries",
+    "searchKey": "food items"
+  },
+  {
+    "id": 254,
+    "narration": "Foodstuff",
+    "category": "Food & Groceries",
+    "searchKey": "foodstuff"
+  },
+  {
+    "id": 255,
+    "narration": "Freelance payment",
+    "category": "Labour & Services",
+    "searchKey": "freelance payment"
+  },
+  {
+    "id": 256,
+    "narration": "Fridge purchase",
+    "category": "Housing & Rent",
+    "searchKey": "fridge purchase"
+  },
+  {
+    "id": 257,
+    "narration": "Frozen foods",
+    "category": "Food & Groceries",
+    "searchKey": "frozen foods"
+  },
+  {
+    "id": 258,
+    "narration": "Fruits",
+    "category": "Food & Groceries",
+    "searchKey": "fruits"
+  },
+  {
+    "id": 259,
+    "narration": "Fuel",
+    "category": "Transport & Travel",
+    "searchKey": "fuel"
+  },
+  {
+    "id": 260,
+    "narration": "Fuel money",
+    "category": "Transport & Travel",
+    "searchKey": "fuel money"
+  },
+  {
+    "id": 261,
+    "narration": "Full payment",
+    "category": "Business & Trade",
+    "searchKey": "full payment"
+  },
+  {
+    "id": 262,
+    "narration": "Fumigation",
+    "category": "Labour & Services",
+    "searchKey": "fumigation"
+  },
+  {
+    "id": 263,
+    "narration": "Fund transfer",
+    "category": "General",
+    "searchKey": "fund transfer"
+  },
+  {
+    "id": 264,
+    "narration": "Fundraising",
+    "category": "Religious & Charity",
+    "searchKey": "fundraising"
+  },
+  {
+    "id": 265,
+    "narration": "Funds",
+    "category": "General",
+    "searchKey": "funds"
+  },
+  {
+    "id": 266,
+    "narration": "Funeral",
+    "category": "Social & Events",
+    "searchKey": "funeral"
+  },
+  {
+    "id": 267,
+    "narration": "Funeral contribution",
+    "category": "Social & Events",
+    "searchKey": "funeral contribution"
+  },
+  {
+    "id": 268,
+    "narration": "Furniture",
+    "category": "Housing & Rent",
+    "searchKey": "furniture"
+  },
+  {
+    "id": 269,
+    "narration": "Gadgets",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "gadgets"
+  },
+  {
+    "id": 270,
+    "narration": "Game subscription",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "game subscription"
+  },
+  {
+    "id": 271,
+    "narration": "Gardener",
+    "category": "Labour & Services",
+    "searchKey": "gardener"
+  },
+  {
+    "id": 272,
+    "narration": "Garri purchase",
+    "category": "Food & Groceries",
+    "searchKey": "garri purchase"
+  },
+  {
+    "id": 273,
+    "narration": "Gas refill",
+    "category": "Bills & Utilities",
+    "searchKey": "gas refill"
+  },
+  {
+    "id": 274,
+    "narration": "Gateman",
+    "category": "Labour & Services",
+    "searchKey": "gateman"
+  },
+  {
+    "id": 275,
+    "narration": "GCE fee",
+    "category": "Education",
+    "searchKey": "gce fee"
+  },
+  {
+    "id": 276,
+    "narration": "Generator diesel",
+    "category": "Bills & Utilities",
+    "searchKey": "generator diesel"
+  },
+  {
+    "id": 277,
+    "narration": "Generator repair",
+    "category": "Bills & Utilities",
+    "searchKey": "generator repair"
+  },
+  {
+    "id": 278,
+    "narration": "Generator servicing",
+    "category": "Labour & Services",
+    "searchKey": "generator servicing"
+  },
+  {
+    "id": 279,
+    "narration": "Get-together",
+    "category": "Social & Events",
+    "searchKey": "get-together"
+  },
+  {
+    "id": 280,
+    "narration": "Gift",
+    "category": "Family & Personal",
+    "searchKey": "gift"
+  },
+  {
+    "id": 281,
+    "narration": "Glasses",
+    "category": "Health & Wellness",
+    "searchKey": "glasses"
+  },
+  {
+    "id": 282,
+    "narration": "Glo airtime",
+    "category": "Airtime & Data",
+    "searchKey": "glo airtime"
+  },
+  {
+    "id": 283,
+    "narration": "GOtv subscription",
+    "category": "Bills & Utilities",
+    "searchKey": "gotv subscription"
+  },
+  {
+    "id": 284,
+    "narration": "Government levy",
+    "category": "Taxes & Government",
+    "searchKey": "government levy"
+  },
+  {
+    "id": 285,
+    "narration": "Governor's consent",
+    "category": "Taxes & Government",
+    "searchKey": "governor's consent"
+  },
+  {
+    "id": 286,
+    "narration": "Graduation gift",
+    "category": "Family & Personal",
+    "searchKey": "graduation gift"
+  },
+  {
+    "id": 287,
+    "narration": "Graduation party",
+    "category": "Social & Events",
+    "searchKey": "graduation party"
+  },
+  {
+    "id": 288,
+    "narration": "Granite purchase",
+    "category": "Housing & Rent",
+    "searchKey": "granite purchase"
+  },
+  {
+    "id": 289,
+    "narration": "Graphic design",
+    "category": "Labour & Services",
+    "searchKey": "graphic design"
+  },
+  {
+    "id": 290,
+    "narration": "Groceries",
+    "category": "Food & Groceries",
+    "searchKey": "groceries"
+  },
+  {
+    "id": 291,
+    "narration": "Grocery shopping",
+    "category": "Food & Groceries",
+    "searchKey": "grocery shopping"
+  },
+  {
+    "id": 292,
+    "narration": "Ground rent",
+    "category": "Taxes & Government",
+    "searchKey": "ground rent"
+  },
+  {
+    "id": 293,
+    "narration": "Groundnut oil",
+    "category": "Food & Groceries",
+    "searchKey": "groundnut oil"
+  },
+  {
+    "id": 294,
+    "narration": "Group contribution",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "group contribution"
+  },
+  {
+    "id": 295,
+    "narration": "Group savings",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "group savings"
+  },
+  {
+    "id": 296,
+    "narration": "Gym membership",
+    "category": "Health & Wellness",
+    "searchKey": "gym membership"
+  },
+  {
+    "id": 297,
+    "narration": "Gym subscription",
+    "category": "Health & Wellness",
+    "searchKey": "gym subscription"
+  },
+  {
+    "id": 298,
+    "narration": "Hair making",
+    "category": "Labour & Services",
+    "searchKey": "hair making"
+  },
+  {
+    "id": 299,
+    "narration": "Haircut",
+    "category": "Labour & Services",
+    "searchKey": "haircut"
+  },
+  {
+    "id": 300,
+    "narration": "Hairdresser",
+    "category": "Labour & Services",
+    "searchKey": "hairdresser"
+  },
+  {
+    "id": 301,
+    "narration": "Hajj savings",
+    "category": "Religious & Charity",
+    "searchKey": "hajj savings"
+  },
+  {
+    "id": 302,
+    "narration": "Handling fee",
+    "category": "General",
+    "searchKey": "handling fee"
+  },
+  {
+    "id": 303,
+    "narration": "Handout",
+    "category": "Education",
+    "searchKey": "handout"
+  },
+  {
+    "id": 304,
+    "narration": "Hangout",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "hangout"
+  },
+  {
+    "id": 305,
+    "narration": "Harvest",
+    "category": "Religious & Charity",
+    "searchKey": "harvest"
+  },
+  {
+    "id": 306,
+    "narration": "Harvest levy",
+    "category": "Religious & Charity",
+    "searchKey": "harvest levy"
+  },
+  {
+    "id": 307,
+    "narration": "Haulage fee",
+    "category": "Business & Trade",
+    "searchKey": "haulage fee"
+  },
+  {
+    "id": 308,
+    "narration": "Health check",
+    "category": "Health & Wellness",
+    "searchKey": "health check"
+  },
+  {
+    "id": 309,
+    "narration": "Health insurance",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "health insurance"
+  },
+  {
+    "id": 310,
+    "narration": "Help",
+    "category": "Family & Personal",
+    "searchKey": "help"
+  },
+  {
+    "id": 311,
+    "narration": "Herbal medicine",
+    "category": "Health & Wellness",
+    "searchKey": "herbal medicine"
+  },
+  {
+    "id": 312,
+    "narration": "HMO payment",
+    "category": "Health & Wellness",
+    "searchKey": "hmo payment"
+  },
+  {
+    "id": 313,
+    "narration": "Holiday",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "holiday"
+  },
+  {
+    "id": 314,
+    "narration": "Home appliances",
+    "category": "Housing & Rent",
+    "searchKey": "home appliances"
+  },
+  {
+    "id": 315,
+    "narration": "Hospital bill",
+    "category": "Health & Wellness",
+    "searchKey": "hospital bill"
+  },
+  {
+    "id": 316,
+    "narration": "Hostel fee",
+    "category": "Education",
+    "searchKey": "hostel fee"
+  },
+  {
+    "id": 317,
+    "narration": "Hotel",
+    "category": "Transport & Travel",
+    "searchKey": "hotel"
+  },
+  {
+    "id": 318,
+    "narration": "Hotel booking",
+    "category": "Housing & Rent",
+    "searchKey": "hotel booking"
+  },
+  {
+    "id": 319,
+    "narration": "Hotspot data",
+    "category": "Airtime & Data",
+    "searchKey": "hotspot data"
+  },
+  {
+    "id": 320,
+    "narration": "House help",
+    "category": "Labour & Services",
+    "searchKey": "house help"
+  },
+  {
+    "id": 321,
+    "narration": "House inspection",
+    "category": "Housing & Rent",
+    "searchKey": "house inspection"
+  },
+  {
+    "id": 322,
+    "narration": "House rent",
+    "category": "Housing & Rent",
+    "searchKey": "house rent"
+  },
+  {
+    "id": 323,
+    "narration": "House warming",
+    "category": "Social & Events",
+    "searchKey": "house warming"
+  },
+  {
+    "id": 324,
+    "narration": "Household items",
+    "category": "Housing & Rent",
+    "searchKey": "household items"
+  },
+  {
+    "id": 325,
+    "narration": "Housekeeper",
+    "category": "Labour & Services",
+    "searchKey": "housekeeper"
+  },
+  {
+    "id": 326,
+    "narration": "Housekeeping money",
+    "category": "Family & Personal",
+    "searchKey": "housekeeping money"
+  },
+  {
+    "id": 327,
+    "narration": "IELTS fee",
+    "category": "Education",
+    "searchKey": "ielts fee"
+  },
+  {
+    "id": 328,
+    "narration": "Iftar",
+    "category": "Religious & Charity",
+    "searchKey": "iftar"
+  },
+  {
+    "id": 329,
+    "narration": "Ileya ram",
+    "category": "Religious & Charity",
+    "searchKey": "ileya ram"
+  },
+  {
+    "id": 330,
+    "narration": "Import duty",
+    "category": "Business & Trade",
+    "searchKey": "import duty"
+  },
+  {
+    "id": 331,
+    "narration": "Imprest",
+    "category": "General",
+    "searchKey": "imprest"
+  },
+  {
+    "id": 332,
+    "narration": "Incentive",
+    "category": "Labour & Services",
+    "searchKey": "incentive"
+  },
+  {
+    "id": 333,
+    "narration": "Income tax",
+    "category": "Taxes & Government",
+    "searchKey": "income tax"
+  },
+  {
+    "id": 334,
+    "narration": "Inspection fee",
+    "category": "Housing & Rent",
+    "searchKey": "inspection fee"
+  },
+  {
+    "id": 335,
+    "narration": "Installment payment",
+    "category": "Business & Trade",
+    "searchKey": "installment payment"
+  },
+  {
+    "id": 336,
+    "narration": "Insurance premium",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "insurance premium"
+  },
+  {
+    "id": 337,
+    "narration": "Interior decoration",
+    "category": "Housing & Rent",
+    "searchKey": "interior decoration"
+  },
+  {
+    "id": 338,
+    "narration": "Internet subscription",
+    "category": "Airtime & Data",
+    "searchKey": "internet subscription"
+  },
+  {
+    "id": 339,
+    "narration": "Interstate travel",
+    "category": "Transport & Travel",
+    "searchKey": "interstate travel"
+  },
+  {
+    "id": 340,
+    "narration": "Introduction ceremony",
+    "category": "Social & Events",
+    "searchKey": "introduction ceremony"
+  },
+  {
+    "id": 341,
+    "narration": "Inventory purchase",
+    "category": "Business & Trade",
+    "searchKey": "inventory purchase"
+  },
+  {
+    "id": 342,
+    "narration": "Inverter battery",
+    "category": "Bills & Utilities",
+    "searchKey": "inverter battery"
+  },
+  {
+    "id": 343,
+    "narration": "Investment",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "investment"
+  },
+  {
+    "id": 344,
+    "narration": "Investment return",
+    "category": "Business & Trade",
+    "searchKey": "investment return"
+  },
+  {
+    "id": 345,
+    "narration": "Investment top-up",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "investment top-up"
+  },
+  {
+    "id": 346,
+    "narration": "Invitation cards",
+    "category": "Social & Events",
+    "searchKey": "invitation cards"
+  },
+  {
+    "id": 347,
+    "narration": "Invoice payment",
+    "category": "Business & Trade",
+    "searchKey": "invoice payment"
+  },
+  {
+    "id": 348,
+    "narration": "IOU settlement",
+    "category": "Family & Personal",
+    "searchKey": "iou settlement"
+  },
+  {
+    "id": 349,
+    "narration": "Iron rods",
+    "category": "Housing & Rent",
+    "searchKey": "iron rods"
+  },
+  {
+    "id": 350,
+    "narration": "JAMB registration",
+    "category": "Education",
+    "searchKey": "jamb registration"
+  },
+  {
+    "id": 351,
+    "narration": "Jewellery",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "jewellery"
+  },
+  {
+    "id": 352,
+    "narration": "Journey",
+    "category": "Transport & Travel",
+    "searchKey": "journey"
+  },
+  {
+    "id": 353,
+    "narration": "Just because",
+    "category": "Family & Personal",
+    "searchKey": "just because"
+  },
+  {
+    "id": 354,
+    "narration": "Keke fare",
+    "category": "Transport & Travel",
+    "searchKey": "keke fare"
+  },
+  {
+    "id": 355,
+    "narration": "Kerosene purchase",
+    "category": "Bills & Utilities",
+    "searchKey": "kerosene purchase"
+  },
+  {
+    "id": 356,
+    "narration": "Kitchen utensils",
+    "category": "Housing & Rent",
+    "searchKey": "kitchen utensils"
+  },
+  {
+    "id": 357,
+    "narration": "Lab test",
+    "category": "Health & Wellness",
+    "searchKey": "lab test"
+  },
+  {
+    "id": 358,
+    "narration": "Laboratory test",
+    "category": "Health & Wellness",
+    "searchKey": "laboratory test"
+  },
+  {
+    "id": 359,
+    "narration": "Labour",
+    "category": "Labour & Services",
+    "searchKey": "labour"
+  },
+  {
+    "id": 360,
+    "narration": "Land installment",
+    "category": "Housing & Rent",
+    "searchKey": "land installment"
+  },
+  {
+    "id": 361,
+    "narration": "Land payment",
+    "category": "Housing & Rent",
+    "searchKey": "land payment"
+  },
+  {
+    "id": 362,
+    "narration": "Land purchase",
+    "category": "Housing & Rent",
+    "searchKey": "land purchase"
+  },
+  {
+    "id": 363,
+    "narration": "Land use charge",
+    "category": "Taxes & Government",
+    "searchKey": "land use charge"
+  },
+  {
+    "id": 364,
+    "narration": "Landline bill",
+    "category": "Bills & Utilities",
+    "searchKey": "landline bill"
+  },
+  {
+    "id": 365,
+    "narration": "Laptop purchase",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "laptop purchase"
+  },
+  {
+    "id": 366,
+    "narration": "Laptop repair",
+    "category": "Labour & Services",
+    "searchKey": "laptop repair"
+  },
+  {
+    "id": 367,
+    "narration": "Lash extension",
+    "category": "Labour & Services",
+    "searchKey": "lash extension"
+  },
+  {
+    "id": 368,
+    "narration": "Laundry",
+    "category": "Labour & Services",
+    "searchKey": "laundry"
+  },
+  {
+    "id": 369,
+    "narration": "LAWMA fee",
+    "category": "Bills & Utilities",
+    "searchKey": "lawma fee"
+  },
+  {
+    "id": 370,
+    "narration": "Legal fee",
+    "category": "Housing & Rent",
+    "searchKey": "legal fee"
+  },
+  {
+    "id": 371,
+    "narration": "Lending money",
+    "category": "Family & Personal",
+    "searchKey": "lending money"
+  },
+  {
+    "id": 372,
+    "narration": "Lesson fee",
+    "category": "Education",
+    "searchKey": "lesson fee"
+  },
+  {
+    "id": 373,
+    "narration": "Lesson teacher",
+    "category": "Education",
+    "searchKey": "lesson teacher"
+  },
+  {
+    "id": 374,
+    "narration": "Levy",
+    "category": "Taxes & Government",
+    "searchKey": "levy"
+  },
+  {
+    "id": 375,
+    "narration": "Life insurance",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "life insurance"
+  },
+  {
+    "id": 376,
+    "narration": "Light bill",
+    "category": "Bills & Utilities",
+    "searchKey": "light bill"
+  },
+  {
+    "id": 377,
+    "narration": "Live band",
+    "category": "Social & Events",
+    "searchKey": "live band"
+  },
+  {
+    "id": 378,
+    "narration": "Loan",
+    "category": "Family & Personal",
+    "searchKey": "loan"
+  },
+  {
+    "id": 379,
+    "narration": "Loan balance",
+    "category": "Family & Personal",
+    "searchKey": "loan balance"
+  },
+  {
+    "id": 380,
+    "narration": "Loan repayment",
+    "category": "Family & Personal",
+    "searchKey": "loan repayment"
+  },
+  {
+    "id": 381,
+    "narration": "Local government levy",
+    "category": "Taxes & Government",
+    "searchKey": "local government levy"
+  },
+  {
+    "id": 382,
+    "narration": "Logistics",
+    "category": "Transport & Travel",
+    "searchKey": "logistics"
+  },
+  {
+    "id": 383,
+    "narration": "Logistics fee",
+    "category": "Business & Trade",
+    "searchKey": "logistics fee"
+  },
+  {
+    "id": 384,
+    "narration": "Lottery",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "lottery"
+  },
+  {
+    "id": 385,
+    "narration": "Lounge",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "lounge"
+  },
+  {
+    "id": 386,
+    "narration": "Love",
+    "category": "Family & Personal",
+    "searchKey": "love"
+  },
+  {
+    "id": 387,
+    "narration": "Luggage fee",
+    "category": "Transport & Travel",
+    "searchKey": "luggage fee"
+  },
+  {
+    "id": 388,
+    "narration": "Lunch",
+    "category": "Food & Groceries",
+    "searchKey": "lunch"
+  },
+  {
+    "id": 389,
+    "narration": "Lunch money",
+    "category": "Education",
+    "searchKey": "lunch money"
+  },
+  {
+    "id": 390,
+    "narration": "Machine repair",
+    "category": "Business & Trade",
+    "searchKey": "machine repair"
+  },
+  {
+    "id": 391,
+    "narration": "Makeup",
+    "category": "Labour & Services",
+    "searchKey": "makeup"
+  },
+  {
+    "id": 392,
+    "narration": "Makeup artist",
+    "category": "Labour & Services",
+    "searchKey": "makeup artist"
+  },
+  {
+    "id": 393,
+    "narration": "Mama put",
+    "category": "Food & Groceries",
+    "searchKey": "mama put"
+  },
+  {
+    "id": 394,
+    "narration": "Manicure",
+    "category": "Labour & Services",
+    "searchKey": "manicure"
+  },
+  {
+    "id": 395,
+    "narration": "Market goods",
+    "category": "Business & Trade",
+    "searchKey": "market goods"
+  },
+  {
+    "id": 396,
+    "narration": "Market money",
+    "category": "Food & Groceries",
+    "searchKey": "market money"
+  },
+  {
+    "id": 397,
+    "narration": "Market shopping",
+    "category": "Food & Groceries",
+    "searchKey": "market shopping"
+  },
+  {
+    "id": 398,
+    "narration": "Marketing expenses",
+    "category": "Business & Trade",
+    "searchKey": "marketing expenses"
+  },
+  {
+    "id": 399,
+    "narration": "Mason",
+    "category": "Labour & Services",
+    "searchKey": "mason"
+  },
+  {
+    "id": 400,
+    "narration": "Massage",
+    "category": "Health & Wellness",
+    "searchKey": "massage"
+  },
+  {
+    "id": 401,
+    "narration": "MC payment",
+    "category": "Social & Events",
+    "searchKey": "mc payment"
+  },
+  {
+    "id": 402,
+    "narration": "Meat purchase",
+    "category": "Food & Groceries",
+    "searchKey": "meat purchase"
+  },
+  {
+    "id": 403,
+    "narration": "Mechanic",
+    "category": "Labour & Services",
+    "searchKey": "mechanic"
+  },
+  {
+    "id": 404,
+    "narration": "Medical bill",
+    "category": "Health & Wellness",
+    "searchKey": "medical bill"
+  },
+  {
+    "id": 405,
+    "narration": "Medical expenses",
+    "category": "Health & Wellness",
+    "searchKey": "medical expenses"
+  },
+  {
+    "id": 406,
+    "narration": "Medical support",
+    "category": "Religious & Charity",
+    "searchKey": "medical support"
+  },
+  {
+    "id": 407,
+    "narration": "Medication",
+    "category": "Health & Wellness",
+    "searchKey": "medication"
+  },
+  {
+    "id": 408,
+    "narration": "Membership fee",
+    "category": "General",
+    "searchKey": "membership fee"
+  },
+  {
+    "id": 409,
+    "narration": "Memorial service",
+    "category": "Social & Events",
+    "searchKey": "memorial service"
+  },
+  {
+    "id": 410,
+    "narration": "Miscellaneous",
+    "category": "General",
+    "searchKey": "miscellaneous"
+  },
+  {
+    "id": 411,
+    "narration": "Mobilization fee",
+    "category": "Business & Trade",
+    "searchKey": "mobilization fee"
+  },
+  {
+    "id": 412,
+    "narration": "Money",
+    "category": "General",
+    "searchKey": "money"
+  },
+  {
+    "id": 413,
+    "narration": "Money for children",
+    "category": "Family & Personal",
+    "searchKey": "money for children"
+  },
+  {
+    "id": 414,
+    "narration": "Money for dad",
+    "category": "Family & Personal",
+    "searchKey": "money for dad"
+  },
+  {
+    "id": 415,
+    "narration": "Money for husband",
+    "category": "Family & Personal",
+    "searchKey": "money for husband"
+  },
+  {
+    "id": 416,
+    "narration": "Money for kids",
+    "category": "Family & Personal",
+    "searchKey": "money for kids"
+  },
+  {
+    "id": 417,
+    "narration": "Money for mum",
+    "category": "Family & Personal",
+    "searchKey": "money for mum"
+  },
+  {
+    "id": 418,
+    "narration": "Money for parents",
+    "category": "Family & Personal",
+    "searchKey": "money for parents"
+  },
+  {
+    "id": 419,
+    "narration": "Money for sibling",
+    "category": "Family & Personal",
+    "searchKey": "money for sibling"
+  },
+  {
+    "id": 420,
+    "narration": "Money for wife",
+    "category": "Family & Personal",
+    "searchKey": "money for wife"
+  },
+  {
+    "id": 421,
+    "narration": "Money owed",
+    "category": "Family & Personal",
+    "searchKey": "money owed"
+  },
+  {
+    "id": 422,
+    "narration": "Money returned",
+    "category": "Family & Personal",
+    "searchKey": "money returned"
+  },
+  {
+    "id": 423,
+    "narration": "Monthly allowance",
+    "category": "Family & Personal",
+    "searchKey": "monthly allowance"
+  },
+  {
+    "id": 424,
+    "narration": "Monthly contribution",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "monthly contribution"
+  },
+  {
+    "id": 425,
+    "narration": "Monthly dues",
+    "category": "General",
+    "searchKey": "monthly dues"
+  },
+  {
+    "id": 426,
+    "narration": "Monthly rent",
+    "category": "Housing & Rent",
+    "searchKey": "monthly rent"
+  },
+  {
+    "id": 427,
+    "narration": "Monthly salary",
+    "category": "Labour & Services",
+    "searchKey": "monthly salary"
+  },
+  {
+    "id": 428,
+    "narration": "Mosque donation",
+    "category": "Religious & Charity",
+    "searchKey": "mosque donation"
+  },
+  {
+    "id": 429,
+    "narration": "Mosque project",
+    "category": "Religious & Charity",
+    "searchKey": "mosque project"
+  },
+  {
+    "id": 430,
+    "narration": "Movie ticket",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "movie ticket"
+  },
+  {
+    "id": 431,
+    "narration": "Moving expenses",
+    "category": "Housing & Rent",
+    "searchKey": "moving expenses"
+  },
+  {
+    "id": 432,
+    "narration": "MTN airtime",
+    "category": "Airtime & Data",
+    "searchKey": "mtn airtime"
+  },
+  {
+    "id": 433,
+    "narration": "Mutual fund",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "mutual fund"
+  },
+  {
+    "id": 434,
+    "narration": "Nails",
+    "category": "Labour & Services",
+    "searchKey": "nails"
+  },
+  {
+    "id": 435,
+    "narration": "Naming ceremony",
+    "category": "Social & Events",
+    "searchKey": "naming ceremony"
+  },
+  {
+    "id": 436,
+    "narration": "Nanny",
+    "category": "Labour & Services",
+    "searchKey": "nanny"
+  },
+  {
+    "id": 437,
+    "narration": "National ID card",
+    "category": "Taxes & Government",
+    "searchKey": "national id card"
+  },
+  {
+    "id": 438,
+    "narration": "NECO fee",
+    "category": "Education",
+    "searchKey": "neco fee"
+  },
+  {
+    "id": 439,
+    "narration": "NEPA bill",
+    "category": "Bills & Utilities",
+    "searchKey": "nepa bill"
+  },
+  {
+    "id": 440,
+    "narration": "Netflix subscription",
+    "category": "Bills & Utilities",
+    "searchKey": "netflix subscription"
+  },
+  {
+    "id": 441,
+    "narration": "NIN registration",
+    "category": "Taxes & Government",
+    "searchKey": "nin registration"
+  },
+  {
+    "id": 442,
+    "narration": "Notary fee",
+    "category": "Taxes & Government",
+    "searchKey": "notary fee"
+  },
+  {
+    "id": 443,
+    "narration": "NYSC expenses",
+    "category": "Education",
+    "searchKey": "nysc expenses"
+  },
+  {
+    "id": 444,
+    "narration": "Offering",
+    "category": "Religious & Charity",
+    "searchKey": "offering"
+  },
+  {
+    "id": 445,
+    "narration": "Office rent",
+    "category": "Business & Trade",
+    "searchKey": "office rent"
+  },
+  {
+    "id": 446,
+    "narration": "Office supplies",
+    "category": "Business & Trade",
+    "searchKey": "office supplies"
+  },
+  {
+    "id": 447,
+    "narration": "Okada fare",
+    "category": "Transport & Travel",
+    "searchKey": "okada fare"
+  },
+  {
+    "id": 448,
+    "narration": "Online course",
+    "category": "Education",
+    "searchKey": "online course"
+  },
+  {
+    "id": 449,
+    "narration": "Online shopping",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "online shopping"
+  },
+  {
+    "id": 450,
+    "narration": "Orphanage donation",
+    "category": "Religious & Charity",
+    "searchKey": "orphanage donation"
+  },
+  {
+    "id": 451,
+    "narration": "Others",
+    "category": "General",
+    "searchKey": "others"
+  },
+  {
+    "id": 452,
+    "narration": "Outing",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "outing"
+  },
+  {
+    "id": 453,
+    "narration": "Outstanding payment",
+    "category": "General",
+    "searchKey": "outstanding payment"
+  },
+  {
+    "id": 454,
+    "narration": "Overtime",
+    "category": "Labour & Services",
+    "searchKey": "overtime"
+  },
+  {
+    "id": 455,
+    "narration": "Owambe",
+    "category": "Social & Events",
+    "searchKey": "owambe"
+  },
+  {
+    "id": 456,
+    "narration": "Owing balance",
+    "category": "Family & Personal",
+    "searchKey": "owing balance"
+  },
+  {
+    "id": 457,
+    "narration": "Own account transfer",
+    "category": "Family & Personal",
+    "searchKey": "own account transfer"
+  },
+  {
+    "id": 458,
+    "narration": "Packaging materials",
+    "category": "Business & Trade",
+    "searchKey": "packaging materials"
+  },
+  {
+    "id": 459,
+    "narration": "Packing and moving",
+    "category": "Housing & Rent",
+    "searchKey": "packing and moving"
+  },
+  {
+    "id": 460,
+    "narration": "Paint",
+    "category": "Housing & Rent",
+    "searchKey": "paint"
+  },
+  {
+    "id": 461,
+    "narration": "Painter",
+    "category": "Labour & Services",
+    "searchKey": "painter"
+  },
+  {
+    "id": 462,
+    "narration": "Palm oil",
+    "category": "Food & Groceries",
+    "searchKey": "palm oil"
+  },
+  {
+    "id": 463,
+    "narration": "Parking fee",
+    "category": "Transport & Travel",
+    "searchKey": "parking fee"
+  },
+  {
+    "id": 464,
+    "narration": "Part payment",
+    "category": "Business & Trade",
+    "searchKey": "part payment"
+  },
+  {
+    "id": 465,
+    "narration": "Partnership contribution",
+    "category": "Business & Trade",
+    "searchKey": "partnership contribution"
+  },
+  {
+    "id": 466,
+    "narration": "Party",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "party"
+  },
+  {
+    "id": 467,
+    "narration": "Party contribution",
+    "category": "Social & Events",
+    "searchKey": "party contribution"
+  },
+  {
+    "id": 468,
+    "narration": "Passport application",
+    "category": "Taxes & Government",
+    "searchKey": "passport application"
+  },
+  {
+    "id": 469,
+    "narration": "Passport renewal",
+    "category": "Taxes & Government",
+    "searchKey": "passport renewal"
+  },
+  {
+    "id": 470,
+    "narration": "Payback",
+    "category": "Family & Personal",
+    "searchKey": "payback"
+  },
+  {
+    "id": 471,
+    "narration": "Payment",
+    "category": "General",
+    "searchKey": "payment"
+  },
+  {
+    "id": 472,
+    "narration": "Payment for goods",
+    "category": "Business & Trade",
+    "searchKey": "payment for goods"
+  },
+  {
+    "id": 473,
+    "narration": "Payment for job done",
+    "category": "Labour & Services",
+    "searchKey": "payment for job done"
+  },
+  {
+    "id": 474,
+    "narration": "Payment for services",
+    "category": "Business & Trade",
+    "searchKey": "payment for services"
+  },
+  {
+    "id": 475,
+    "narration": "Payment for supplies",
+    "category": "Business & Trade",
+    "searchKey": "payment for supplies"
+  },
+  {
+    "id": 476,
+    "narration": "Payment for work",
+    "category": "Labour & Services",
+    "searchKey": "payment for work"
+  },
+  {
+    "id": 477,
+    "narration": "Pedicure",
+    "category": "Labour & Services",
+    "searchKey": "pedicure"
+  },
+  {
+    "id": 478,
+    "narration": "Penalty",
+    "category": "Taxes & Government",
+    "searchKey": "penalty"
+  },
+  {
+    "id": 479,
+    "narration": "Pension contribution",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "pension contribution"
+  },
+  {
+    "id": 480,
+    "narration": "Pepper and tomatoes",
+    "category": "Food & Groceries",
+    "searchKey": "pepper and tomatoes"
+  },
+  {
+    "id": 481,
+    "narration": "Perfume",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "perfume"
+  },
+  {
+    "id": 482,
+    "narration": "Personal",
+    "category": "Family & Personal",
+    "searchKey": "personal"
+  },
+  {
+    "id": 483,
+    "narration": "Personal expenses",
+    "category": "Family & Personal",
+    "searchKey": "personal expenses"
+  },
+  {
+    "id": 484,
+    "narration": "Personal income tax",
+    "category": "Taxes & Government",
+    "searchKey": "personal income tax"
+  },
+  {
+    "id": 485,
+    "narration": "Personal loan",
+    "category": "Family & Personal",
+    "searchKey": "personal loan"
+  },
+  {
+    "id": 486,
+    "narration": "Personal savings",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "personal savings"
+  },
+  {
+    "id": 487,
+    "narration": "Personal trainer",
+    "category": "Health & Wellness",
+    "searchKey": "personal trainer"
+  },
+  {
+    "id": 488,
+    "narration": "Pet care",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "pet care"
+  },
+  {
+    "id": 489,
+    "narration": "Pet food",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "pet food"
+  },
+  {
+    "id": 490,
+    "narration": "Petrol",
+    "category": "Transport & Travel",
+    "searchKey": "petrol"
+  },
+  {
+    "id": 491,
+    "narration": "Petty cash",
+    "category": "General",
+    "searchKey": "petty cash"
+  },
+  {
+    "id": 492,
+    "narration": "Pharmacy",
+    "category": "Health & Wellness",
+    "searchKey": "pharmacy"
+  },
+  {
+    "id": 493,
+    "narration": "PHCN bill",
+    "category": "Bills & Utilities",
+    "searchKey": "phcn bill"
+  },
+  {
+    "id": 494,
+    "narration": "Phone accessories",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "phone accessories"
+  },
+  {
+    "id": 495,
+    "narration": "Phone bill",
+    "category": "Bills & Utilities",
+    "searchKey": "phone bill"
+  },
+  {
+    "id": 496,
+    "narration": "Phone purchase",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "phone purchase"
+  },
+  {
+    "id": 497,
+    "narration": "Phone repair",
+    "category": "Labour & Services",
+    "searchKey": "phone repair"
+  },
+  {
+    "id": 498,
+    "narration": "Photographer",
+    "category": "Labour & Services",
+    "searchKey": "photographer"
+  },
+  {
+    "id": 499,
+    "narration": "Photography for event",
+    "category": "Social & Events",
+    "searchKey": "photography for event"
+  },
+  {
+    "id": 500,
+    "narration": "Physiotherapy",
+    "category": "Health & Wellness",
+    "searchKey": "physiotherapy"
+  },
+  {
+    "id": 501,
+    "narration": "Pizza",
+    "category": "Food & Groceries",
+    "searchKey": "pizza"
+  },
+  {
+    "id": 502,
+    "narration": "Plate number",
+    "category": "Taxes & Government",
+    "searchKey": "plate number"
+  },
+  {
+    "id": 503,
+    "narration": "Pledge",
+    "category": "Religious & Charity",
+    "searchKey": "pledge"
+  },
+  {
+    "id": 504,
+    "narration": "Plumber",
+    "category": "Labour & Services",
+    "searchKey": "plumber"
+  },
+  {
+    "id": 505,
+    "narration": "Plumbing materials",
+    "category": "Housing & Rent",
+    "searchKey": "plumbing materials"
+  },
+  {
+    "id": 506,
+    "narration": "Pocket money",
+    "category": "Education",
+    "searchKey": "pocket money"
+  },
+  {
+    "id": 507,
+    "narration": "Police report",
+    "category": "Taxes & Government",
+    "searchKey": "police report"
+  },
+  {
+    "id": 508,
+    "narration": "POS business",
+    "category": "Business & Trade",
+    "searchKey": "pos business"
+  },
+  {
+    "id": 509,
+    "narration": "Post UTME form",
+    "category": "Education",
+    "searchKey": "post utme form"
+  },
+  {
+    "id": 510,
+    "narration": "Postpaid electricity bill",
+    "category": "Bills & Utilities",
+    "searchKey": "postpaid electricity bill"
+  },
+  {
+    "id": 511,
+    "narration": "Prepaid meter token",
+    "category": "Bills & Utilities",
+    "searchKey": "prepaid meter token"
+  },
+  {
+    "id": 512,
+    "narration": "Prescription",
+    "category": "Health & Wellness",
+    "searchKey": "prescription"
+  },
+  {
+    "id": 513,
+    "narration": "Prime Video subscription",
+    "category": "Bills & Utilities",
+    "searchKey": "prime video subscription"
+  },
+  {
+    "id": 514,
+    "narration": "Printing services",
+    "category": "Business & Trade",
+    "searchKey": "printing services"
+  },
+  {
+    "id": 515,
+    "narration": "Processing fee",
+    "category": "General",
+    "searchKey": "processing fee"
+  },
+  {
+    "id": 516,
+    "narration": "Professional fee",
+    "category": "Business & Trade",
+    "searchKey": "professional fee"
+  },
+  {
+    "id": 517,
+    "narration": "Profit sharing",
+    "category": "Business & Trade",
+    "searchKey": "profit sharing"
+  },
+  {
+    "id": 518,
+    "narration": "Proforma invoice payment",
+    "category": "Business & Trade",
+    "searchKey": "proforma invoice payment"
+  },
+  {
+    "id": 519,
+    "narration": "Project fee",
+    "category": "Education",
+    "searchKey": "project fee"
+  },
+  {
+    "id": 520,
+    "narration": "Project supervision",
+    "category": "Education",
+    "searchKey": "project supervision"
+  },
+  {
+    "id": 521,
+    "narration": "Property insurance",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "property insurance"
+  },
+  {
+    "id": 522,
+    "narration": "Provisions",
+    "category": "Food & Groceries",
+    "searchKey": "provisions"
+  },
+  {
+    "id": 523,
+    "narration": "PTA levy",
+    "category": "Education",
+    "searchKey": "pta levy"
+  },
+  {
+    "id": 524,
+    "narration": "Purchase",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "purchase"
+  },
+  {
+    "id": 525,
+    "narration": "Purchase of goods",
+    "category": "Business & Trade",
+    "searchKey": "purchase of goods"
+  },
+  {
+    "id": 526,
+    "narration": "Purchase of stock",
+    "category": "Business & Trade",
+    "searchKey": "purchase of stock"
+  },
+  {
+    "id": 527,
+    "narration": "Ramadan",
+    "category": "Religious & Charity",
+    "searchKey": "ramadan"
+  },
+  {
+    "id": 528,
+    "narration": "Ramadan support",
+    "category": "Religious & Charity",
+    "searchKey": "ramadan support"
+  },
+  {
+    "id": 529,
+    "narration": "Raw materials",
+    "category": "Business & Trade",
+    "searchKey": "raw materials"
+  },
+  {
+    "id": 530,
+    "narration": "Reception",
+    "category": "Social & Events",
+    "searchKey": "reception"
+  },
+  {
+    "id": 531,
+    "narration": "Recharge card",
+    "category": "Airtime & Data",
+    "searchKey": "recharge card"
+  },
+  {
+    "id": 532,
+    "narration": "Reconciliation",
+    "category": "Business & Trade",
+    "searchKey": "reconciliation"
+  },
+  {
+    "id": 533,
+    "narration": "Recreation",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "recreation"
+  },
+  {
+    "id": 534,
+    "narration": "Refund",
+    "category": "Family & Personal",
+    "searchKey": "refund"
+  },
+  {
+    "id": 535,
+    "narration": "Refund of money",
+    "category": "Family & Personal",
+    "searchKey": "refund of money"
+  },
+  {
+    "id": 536,
+    "narration": "Refund to customer",
+    "category": "Business & Trade",
+    "searchKey": "refund to customer"
+  },
+  {
+    "id": 537,
+    "narration": "Refuse collection fee",
+    "category": "Bills & Utilities",
+    "searchKey": "refuse collection fee"
+  },
+  {
+    "id": 538,
+    "narration": "Registration",
+    "category": "General",
+    "searchKey": "registration"
+  },
+  {
+    "id": 539,
+    "narration": "Registration fee",
+    "category": "Education",
+    "searchKey": "registration fee"
+  },
+  {
+    "id": 540,
+    "narration": "Reimbursement",
+    "category": "Family & Personal",
+    "searchKey": "reimbursement"
+  },
+  {
+    "id": 541,
+    "narration": "Relocation",
+    "category": "Housing & Rent",
+    "searchKey": "relocation"
+  },
+  {
+    "id": 542,
+    "narration": "Renewal",
+    "category": "General",
+    "searchKey": "renewal"
+  },
+  {
+    "id": 543,
+    "narration": "Rent",
+    "category": "Housing & Rent",
+    "searchKey": "rent"
+  },
+  {
+    "id": 544,
+    "narration": "Rent balance",
+    "category": "Housing & Rent",
+    "searchKey": "rent balance"
+  },
+  {
+    "id": 545,
+    "narration": "Rent part payment",
+    "category": "Housing & Rent",
+    "searchKey": "rent part payment"
+  },
+  {
+    "id": 546,
+    "narration": "Rentals",
+    "category": "Social & Events",
+    "searchKey": "rentals"
+  },
+  {
+    "id": 547,
+    "narration": "Reservation fee",
+    "category": "General",
+    "searchKey": "reservation fee"
+  },
+  {
+    "id": 548,
+    "narration": "Restaurant bill",
+    "category": "Food & Groceries",
+    "searchKey": "restaurant bill"
+  },
+  {
+    "id": 549,
+    "narration": "Restocking",
+    "category": "Business & Trade",
+    "searchKey": "restocking"
+  },
+  {
+    "id": 550,
+    "narration": "Retail purchase",
+    "category": "Business & Trade",
+    "searchKey": "retail purchase"
+  },
+  {
+    "id": 551,
+    "narration": "Retirement party",
+    "category": "Social & Events",
+    "searchKey": "retirement party"
+  },
+  {
+    "id": 552,
+    "narration": "Returning your money",
+    "category": "Family & Personal",
+    "searchKey": "returning your money"
+  },
+  {
+    "id": 553,
+    "narration": "Reunion",
+    "category": "Social & Events",
+    "searchKey": "reunion"
+  },
+  {
+    "id": 554,
+    "narration": "Rice purchase",
+    "category": "Food & Groceries",
+    "searchKey": "rice purchase"
+  },
+  {
+    "id": 555,
+    "narration": "Ride hailing",
+    "category": "Transport & Travel",
+    "searchKey": "ride hailing"
+  },
+  {
+    "id": 556,
+    "narration": "Road trip",
+    "category": "Transport & Travel",
+    "searchKey": "road trip"
+  },
+  {
+    "id": 557,
+    "narration": "Roadworthiness",
+    "category": "Taxes & Government",
+    "searchKey": "roadworthiness"
+  },
+  {
+    "id": 558,
+    "narration": "Roofing sheets",
+    "category": "Housing & Rent",
+    "searchKey": "roofing sheets"
+  },
+  {
+    "id": 559,
+    "narration": "Router subscription",
+    "category": "Airtime & Data",
+    "searchKey": "router subscription"
+  },
+  {
+    "id": 560,
+    "narration": "Sachet water",
+    "category": "Food & Groceries",
+    "searchKey": "sachet water"
+  },
+  {
+    "id": 561,
+    "narration": "Sadaqah",
+    "category": "Religious & Charity",
+    "searchKey": "sadaqah"
+  },
+  {
+    "id": 562,
+    "narration": "Salary",
+    "category": "Labour & Services",
+    "searchKey": "salary"
+  },
+  {
+    "id": 563,
+    "narration": "Salary advance",
+    "category": "Labour & Services",
+    "searchKey": "salary advance"
+  },
+  {
+    "id": 564,
+    "narration": "Sales proceeds",
+    "category": "Business & Trade",
+    "searchKey": "sales proceeds"
+  },
+  {
+    "id": 565,
+    "narration": "Sallah contribution",
+    "category": "Religious & Charity",
+    "searchKey": "sallah contribution"
+  },
+  {
+    "id": 566,
+    "narration": "Sallah gift",
+    "category": "Family & Personal",
+    "searchKey": "sallah gift"
+  },
+  {
+    "id": 567,
+    "narration": "Sand purchase",
+    "category": "Housing & Rent",
+    "searchKey": "sand purchase"
+  },
+  {
+    "id": 568,
+    "narration": "SAT fee",
+    "category": "Education",
+    "searchKey": "sat fee"
+  },
+  {
+    "id": 569,
+    "narration": "Savings",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "savings"
+  },
+  {
+    "id": 570,
+    "narration": "Scan",
+    "category": "Health & Wellness",
+    "searchKey": "scan"
+  },
+  {
+    "id": 571,
+    "narration": "Scholarship",
+    "category": "Education",
+    "searchKey": "scholarship"
+  },
+  {
+    "id": 572,
+    "narration": "School bus fee",
+    "category": "Education",
+    "searchKey": "school bus fee"
+  },
+  {
+    "id": 573,
+    "narration": "School excursion",
+    "category": "Education",
+    "searchKey": "school excursion"
+  },
+  {
+    "id": 574,
+    "narration": "School fees",
+    "category": "Education",
+    "searchKey": "school fees"
+  },
+  {
+    "id": 575,
+    "narration": "School fees balance",
+    "category": "Education",
+    "searchKey": "school fees balance"
+  },
+  {
+    "id": 576,
+    "narration": "School fees part payment",
+    "category": "Education",
+    "searchKey": "school fees part payment"
+  },
+  {
+    "id": 577,
+    "narration": "School uniform",
+    "category": "Education",
+    "searchKey": "school uniform"
+  },
+  {
+    "id": 578,
+    "narration": "Security guard",
+    "category": "Labour & Services",
+    "searchKey": "security guard"
+  },
+  {
+    "id": 579,
+    "narration": "Security levy",
+    "category": "Bills & Utilities",
+    "searchKey": "security levy"
+  },
+  {
+    "id": 580,
+    "narration": "Seed offering",
+    "category": "Religious & Charity",
+    "searchKey": "seed offering"
+  },
+  {
+    "id": 581,
+    "narration": "Self transfer",
+    "category": "Family & Personal",
+    "searchKey": "self transfer"
+  },
+  {
+    "id": 582,
+    "narration": "Seminar fee",
+    "category": "Education",
+    "searchKey": "seminar fee"
+  },
+  {
+    "id": 583,
+    "narration": "Send forth",
+    "category": "Social & Events",
+    "searchKey": "send forth"
+  },
+  {
+    "id": 584,
+    "narration": "Sending to my other account",
+    "category": "Family & Personal",
+    "searchKey": "sending to my other account"
+  },
+  {
+    "id": 585,
+    "narration": "Service charge",
+    "category": "Bills & Utilities",
+    "searchKey": "service charge"
+  },
+  {
+    "id": 586,
+    "narration": "Service fee",
+    "category": "Business & Trade",
+    "searchKey": "service fee"
+  },
+  {
+    "id": 587,
+    "narration": "Settlement",
+    "category": "Business & Trade",
+    "searchKey": "settlement"
+  },
+  {
+    "id": 588,
+    "narration": "Sewing",
+    "category": "Labour & Services",
+    "searchKey": "sewing"
+  },
+  {
+    "id": 589,
+    "narration": "Shawarma",
+    "category": "Food & Groceries",
+    "searchKey": "shawarma"
+  },
+  {
+    "id": 590,
+    "narration": "Shipping fee",
+    "category": "Business & Trade",
+    "searchKey": "shipping fee"
+  },
+  {
+    "id": 591,
+    "narration": "Shoes",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "shoes"
+  },
+  {
+    "id": 592,
+    "narration": "Shop items",
+    "category": "Business & Trade",
+    "searchKey": "shop items"
+  },
+  {
+    "id": 593,
+    "narration": "Shop rent",
+    "category": "Business & Trade",
+    "searchKey": "shop rent"
+  },
+  {
+    "id": 594,
+    "narration": "Shopping",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "shopping"
+  },
+  {
+    "id": 595,
+    "narration": "Shortlet",
+    "category": "Housing & Rent",
+    "searchKey": "shortlet"
+  },
+  {
+    "id": 596,
+    "narration": "Shortlet booking",
+    "category": "Housing & Rent",
+    "searchKey": "shortlet booking"
+  },
+  {
+    "id": 597,
+    "narration": "Showmax subscription",
+    "category": "Bills & Utilities",
+    "searchKey": "showmax subscription"
+  },
+  {
+    "id": 598,
+    "narration": "Skill acquisition training",
+    "category": "Education",
+    "searchKey": "skill acquisition training"
+  },
+  {
+    "id": 599,
+    "narration": "Skincare",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "skincare"
+  },
+  {
+    "id": 600,
+    "narration": "Small chops",
+    "category": "Food & Groceries",
+    "searchKey": "small chops"
+  },
+  {
+    "id": 601,
+    "narration": "Smile subscription",
+    "category": "Airtime & Data",
+    "searchKey": "smile subscription"
+  },
+  {
+    "id": 602,
+    "narration": "Snacks",
+    "category": "Food & Groceries",
+    "searchKey": "snacks"
+  },
+  {
+    "id": 603,
+    "narration": "Social media ads",
+    "category": "Business & Trade",
+    "searchKey": "social media ads"
+  },
+  {
+    "id": 604,
+    "narration": "Soft drinks",
+    "category": "Food & Groceries",
+    "searchKey": "soft drinks"
+  },
+  {
+    "id": 605,
+    "narration": "Software subscription",
+    "category": "Business & Trade",
+    "searchKey": "software subscription"
+  },
+  {
+    "id": 606,
+    "narration": "Solar panel installation",
+    "category": "Bills & Utilities",
+    "searchKey": "solar panel installation"
+  },
+  {
+    "id": 607,
+    "narration": "Soup ingredients",
+    "category": "Food & Groceries",
+    "searchKey": "soup ingredients"
+  },
+  {
+    "id": 608,
+    "narration": "Souvenirs",
+    "category": "Social & Events",
+    "searchKey": "souvenirs"
+  },
+  {
+    "id": 609,
+    "narration": "Spa",
+    "category": "Health & Wellness",
+    "searchKey": "spa"
+  },
+  {
+    "id": 610,
+    "narration": "Spare parts",
+    "category": "Transport & Travel",
+    "searchKey": "spare parts"
+  },
+  {
+    "id": 611,
+    "narration": "Spectranet subscription",
+    "category": "Airtime & Data",
+    "searchKey": "spectranet subscription"
+  },
+  {
+    "id": 612,
+    "narration": "Spending money",
+    "category": "Family & Personal",
+    "searchKey": "spending money"
+  },
+  {
+    "id": 613,
+    "narration": "Sports levy",
+    "category": "Education",
+    "searchKey": "sports levy"
+  },
+  {
+    "id": 614,
+    "narration": "Spotify subscription",
+    "category": "Bills & Utilities",
+    "searchKey": "spotify subscription"
+  },
+  {
+    "id": 615,
+    "narration": "Staff salary",
+    "category": "Labour & Services",
+    "searchKey": "staff salary"
+  },
+  {
+    "id": 616,
+    "narration": "Stamp duty",
+    "category": "Taxes & Government",
+    "searchKey": "stamp duty"
+  },
+  {
+    "id": 617,
+    "narration": "Starlink subscription",
+    "category": "Airtime & Data",
+    "searchKey": "starlink subscription"
+  },
+  {
+    "id": 618,
+    "narration": "Startimes subscription",
+    "category": "Bills & Utilities",
+    "searchKey": "startimes subscription"
+  },
+  {
+    "id": 619,
+    "narration": "State levy",
+    "category": "Taxes & Government",
+    "searchKey": "state levy"
+  },
+  {
+    "id": 620,
+    "narration": "Stationery",
+    "category": "Business & Trade",
+    "searchKey": "stationery"
+  },
+  {
+    "id": 621,
+    "narration": "Stipend",
+    "category": "Education",
+    "searchKey": "stipend"
+  },
+  {
+    "id": 622,
+    "narration": "Stock investment",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "stock investment"
+  },
+  {
+    "id": 623,
+    "narration": "Subscription",
+    "category": "General",
+    "searchKey": "subscription"
+  },
+  {
+    "id": 624,
+    "narration": "Sundry expenses",
+    "category": "General",
+    "searchKey": "sundry expenses"
+  },
+  {
+    "id": 625,
+    "narration": "Supplements",
+    "category": "Health & Wellness",
+    "searchKey": "supplements"
+  },
+  {
+    "id": 626,
+    "narration": "Supplier payment",
+    "category": "Business & Trade",
+    "searchKey": "supplier payment"
+  },
+  {
+    "id": 627,
+    "narration": "Support",
+    "category": "Family & Personal",
+    "searchKey": "support"
+  },
+  {
+    "id": 628,
+    "narration": "Support for family",
+    "category": "Family & Personal",
+    "searchKey": "support for family"
+  },
+  {
+    "id": 629,
+    "narration": "Support for parents",
+    "category": "Family & Personal",
+    "searchKey": "support for parents"
+  },
+  {
+    "id": 630,
+    "narration": "Support for the needy",
+    "category": "Religious & Charity",
+    "searchKey": "support for the needy"
+  },
+  {
+    "id": 631,
+    "narration": "Surgery",
+    "category": "Health & Wellness",
+    "searchKey": "surgery"
+  },
+  {
+    "id": 632,
+    "narration": "Survey plan",
+    "category": "Housing & Rent",
+    "searchKey": "survey plan"
+  },
+  {
+    "id": 633,
+    "narration": "Suya",
+    "category": "Food & Groceries",
+    "searchKey": "suya"
+  },
+  {
+    "id": 634,
+    "narration": "Tailor",
+    "category": "Labour & Services",
+    "searchKey": "tailor"
+  },
+  {
+    "id": 635,
+    "narration": "Takeout",
+    "category": "Food & Groceries",
+    "searchKey": "takeout"
+  },
+  {
+    "id": 636,
+    "narration": "Target savings",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "target savings"
+  },
+  {
+    "id": 637,
+    "narration": "Tax clearance",
+    "category": "Taxes & Government",
+    "searchKey": "tax clearance"
+  },
+  {
+    "id": 638,
+    "narration": "Tax payment",
+    "category": "Taxes & Government",
+    "searchKey": "tax payment"
+  },
+  {
+    "id": 639,
+    "narration": "Taxi fare",
+    "category": "Transport & Travel",
+    "searchKey": "taxi fare"
+  },
+  {
+    "id": 640,
+    "narration": "Television purchase",
+    "category": "Housing & Rent",
+    "searchKey": "television purchase"
+  },
+  {
+    "id": 641,
+    "narration": "Tenement rate",
+    "category": "Taxes & Government",
+    "searchKey": "tenement rate"
+  },
+  {
+    "id": 642,
+    "narration": "Textbooks",
+    "category": "Education",
+    "searchKey": "textbooks"
+  },
+  {
+    "id": 643,
+    "narration": "Thank you",
+    "category": "Family & Personal",
+    "searchKey": "thank you"
+  },
+  {
+    "id": 644,
+    "narration": "Thanksgiving",
+    "category": "Religious & Charity",
+    "searchKey": "thanksgiving"
+  },
+  {
+    "id": 645,
+    "narration": "Thanksgiving offering",
+    "category": "Religious & Charity",
+    "searchKey": "thanksgiving offering"
+  },
+  {
+    "id": 646,
+    "narration": "Therapy session",
+    "category": "Health & Wellness",
+    "searchKey": "therapy session"
+  },
+  {
+    "id": 647,
+    "narration": "Thesis printing",
+    "category": "Education",
+    "searchKey": "thesis printing"
+  },
+  {
+    "id": 648,
+    "narration": "Thrift contribution",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "thrift contribution"
+  },
+  {
+    "id": 649,
+    "narration": "Thrift savings",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "thrift savings"
+  },
+  {
+    "id": 650,
+    "narration": "Ticket",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "ticket"
+  },
+  {
+    "id": 651,
+    "narration": "Tiler",
+    "category": "Labour & Services",
+    "searchKey": "tiler"
+  },
+  {
+    "id": 652,
+    "narration": "Tiles",
+    "category": "Housing & Rent",
+    "searchKey": "tiles"
+  },
+  {
+    "id": 653,
+    "narration": "Tip",
+    "category": "Labour & Services",
+    "searchKey": "tip"
+  },
+  {
+    "id": 654,
+    "narration": "Tithe",
+    "category": "Religious & Charity",
+    "searchKey": "tithe"
+  },
+  {
+    "id": 655,
+    "narration": "TOEFL fee",
+    "category": "Education",
+    "searchKey": "toefl fee"
+  },
+  {
+    "id": 656,
+    "narration": "Toiletries",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "toiletries"
+  },
+  {
+    "id": 657,
+    "narration": "Token of appreciation",
+    "category": "Family & Personal",
+    "searchKey": "token of appreciation"
+  },
+  {
+    "id": 658,
+    "narration": "Toll fee",
+    "category": "Transport & Travel",
+    "searchKey": "toll fee"
+  },
+  {
+    "id": 659,
+    "narration": "Top-up",
+    "category": "General",
+    "searchKey": "top-up"
+  },
+  {
+    "id": 660,
+    "narration": "Tour",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "tour"
+  },
+  {
+    "id": 661,
+    "narration": "Town union levy",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "town union levy"
+  },
+  {
+    "id": 662,
+    "narration": "Toys",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "toys"
+  },
+  {
+    "id": 663,
+    "narration": "Traditional wedding",
+    "category": "Social & Events",
+    "searchKey": "traditional wedding"
+  },
+  {
+    "id": 664,
+    "narration": "Train ticket",
+    "category": "Transport & Travel",
+    "searchKey": "train ticket"
+  },
+  {
+    "id": 665,
+    "narration": "Training fee",
+    "category": "Education",
+    "searchKey": "training fee"
+  },
+  {
+    "id": 666,
+    "narration": "Transcript fee",
+    "category": "Education",
+    "searchKey": "transcript fee"
+  },
+  {
+    "id": 667,
+    "narration": "Transfer",
+    "category": "General",
+    "searchKey": "transfer"
+  },
+  {
+    "id": 668,
+    "narration": "Transfer to self",
+    "category": "Family & Personal",
+    "searchKey": "transfer to self"
+  },
+  {
+    "id": 669,
+    "narration": "Transport",
+    "category": "Transport & Travel",
+    "searchKey": "transport"
+  },
+  {
+    "id": 670,
+    "narration": "Transport fare",
+    "category": "Transport & Travel",
+    "searchKey": "transport fare"
+  },
+  {
+    "id": 671,
+    "narration": "Transport money",
+    "category": "Transport & Travel",
+    "searchKey": "transport money"
+  },
+  {
+    "id": 672,
+    "narration": "Transportation",
+    "category": "Transport & Travel",
+    "searchKey": "transportation"
+  },
+  {
+    "id": 673,
+    "narration": "Travel",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "travel"
+  },
+  {
+    "id": 674,
+    "narration": "Travel expenses",
+    "category": "Transport & Travel",
+    "searchKey": "travel expenses"
+  },
+  {
+    "id": 675,
+    "narration": "Travel insurance",
+    "category": "Transport & Travel",
+    "searchKey": "travel insurance"
+  },
+  {
+    "id": 676,
+    "narration": "Travel ticket",
+    "category": "Transport & Travel",
+    "searchKey": "travel ticket"
+  },
+  {
+    "id": 677,
+    "narration": "Treasury bill",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "treasury bill"
+  },
+  {
+    "id": 678,
+    "narration": "Treatment",
+    "category": "Health & Wellness",
+    "searchKey": "treatment"
+  },
+  {
+    "id": 679,
+    "narration": "Trip",
+    "category": "Transport & Travel",
+    "searchKey": "trip"
+  },
+  {
+    "id": 680,
+    "narration": "Tuition fee",
+    "category": "Education",
+    "searchKey": "tuition fee"
+  },
+  {
+    "id": 681,
+    "narration": "Turkey purchase",
+    "category": "Food & Groceries",
+    "searchKey": "turkey purchase"
+  },
+  {
+    "id": 682,
+    "narration": "Tutorial fee",
+    "category": "Education",
+    "searchKey": "tutorial fee"
+  },
+  {
+    "id": 683,
+    "narration": "Typing and printing",
+    "category": "Labour & Services",
+    "searchKey": "typing and printing"
+  },
+  {
+    "id": 684,
+    "narration": "Tyres",
+    "category": "Transport & Travel",
+    "searchKey": "tyres"
+  },
+  {
+    "id": 685,
+    "narration": "Uber",
+    "category": "Transport & Travel",
+    "searchKey": "uber"
+  },
+  {
+    "id": 686,
+    "narration": "Ultrasound scan",
+    "category": "Health & Wellness",
+    "searchKey": "ultrasound scan"
+  },
+  {
+    "id": 687,
+    "narration": "Umrah",
+    "category": "Religious & Charity",
+    "searchKey": "umrah"
+  },
+  {
+    "id": 688,
+    "narration": "Union dues",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "union dues"
+  },
+  {
+    "id": 689,
+    "narration": "Upkeep",
+    "category": "Family & Personal",
+    "searchKey": "upkeep"
+  },
+  {
+    "id": 690,
+    "narration": "Upkeep allowance",
+    "category": "Education",
+    "searchKey": "upkeep allowance"
+  },
+  {
+    "id": 691,
+    "narration": "Upkeep and others",
+    "category": "General",
+    "searchKey": "upkeep and others"
+  },
+  {
+    "id": 692,
+    "narration": "Urgent help",
+    "category": "Family & Personal",
+    "searchKey": "urgent help"
+  },
+  {
+    "id": 693,
+    "narration": "UTME form",
+    "category": "Education",
+    "searchKey": "utme form"
+  },
+  {
+    "id": 694,
+    "narration": "Vacation",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "vacation"
+  },
+  {
+    "id": 695,
+    "narration": "Vaccination",
+    "category": "Health & Wellness",
+    "searchKey": "vaccination"
+  },
+  {
+    "id": 696,
+    "narration": "Valentine gift",
+    "category": "Family & Personal",
+    "searchKey": "valentine gift"
+  },
+  {
+    "id": 697,
+    "narration": "VAT payment",
+    "category": "Taxes & Government",
+    "searchKey": "vat payment"
+  },
+  {
+    "id": 698,
+    "narration": "Vegetable oil",
+    "category": "Food & Groceries",
+    "searchKey": "vegetable oil"
+  },
+  {
+    "id": 699,
+    "narration": "Vehicle licence",
+    "category": "Taxes & Government",
+    "searchKey": "vehicle licence"
+  },
+  {
+    "id": 700,
+    "narration": "Vehicle papers",
+    "category": "Taxes & Government",
+    "searchKey": "vehicle papers"
+  },
+  {
+    "id": 701,
+    "narration": "Vehicle registration",
+    "category": "Taxes & Government",
+    "searchKey": "vehicle registration"
+  },
+  {
+    "id": 702,
+    "narration": "Vehicle rental",
+    "category": "Transport & Travel",
+    "searchKey": "vehicle rental"
+  },
+  {
+    "id": 703,
+    "narration": "Vendor payment",
+    "category": "Business & Trade",
+    "searchKey": "vendor payment"
+  },
+  {
+    "id": 704,
+    "narration": "Vet bill",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "vet bill"
+  },
+  {
+    "id": 705,
+    "narration": "Videographer",
+    "category": "Labour & Services",
+    "searchKey": "videographer"
+  },
+  {
+    "id": 706,
+    "narration": "Visa",
+    "category": "Transport & Travel",
+    "searchKey": "visa"
+  },
+  {
+    "id": 707,
+    "narration": "Visa fee",
+    "category": "Taxes & Government",
+    "searchKey": "visa fee"
+  },
+  {
+    "id": 708,
+    "narration": "Voluntary pension",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "voluntary pension"
+  },
+  {
+    "id": 709,
+    "narration": "Vow",
+    "category": "Religious & Charity",
+    "searchKey": "vow"
+  },
+  {
+    "id": 710,
+    "narration": "Vulcanizer",
+    "category": "Labour & Services",
+    "searchKey": "vulcanizer"
+  },
+  {
+    "id": 711,
+    "narration": "WAEC fee",
+    "category": "Education",
+    "searchKey": "waec fee"
+  },
+  {
+    "id": 712,
+    "narration": "Wages",
+    "category": "Labour & Services",
+    "searchKey": "wages"
+  },
+  {
+    "id": 713,
+    "narration": "Wallet funding",
+    "category": "General",
+    "searchKey": "wallet funding"
+  },
+  {
+    "id": 714,
+    "narration": "Wallet top-up",
+    "category": "General",
+    "searchKey": "wallet top-up"
+  },
+  {
+    "id": 715,
+    "narration": "Washing machine",
+    "category": "Housing & Rent",
+    "searchKey": "washing machine"
+  },
+  {
+    "id": 716,
+    "narration": "Waste disposal fee",
+    "category": "Bills & Utilities",
+    "searchKey": "waste disposal fee"
+  },
+  {
+    "id": 717,
+    "narration": "Watch",
+    "category": "Shopping & Lifestyle",
+    "searchKey": "watch"
+  },
+  {
+    "id": 718,
+    "narration": "Water bill",
+    "category": "Bills & Utilities",
+    "searchKey": "water bill"
+  },
+  {
+    "id": 719,
+    "narration": "Water purchase",
+    "category": "Food & Groceries",
+    "searchKey": "water purchase"
+  },
+  {
+    "id": 720,
+    "narration": "Waybill fee",
+    "category": "Business & Trade",
+    "searchKey": "waybill fee"
+  },
+  {
+    "id": 721,
+    "narration": "Website development",
+    "category": "Business & Trade",
+    "searchKey": "website development"
+  },
+  {
+    "id": 722,
+    "narration": "Wedding",
+    "category": "Social & Events",
+    "searchKey": "wedding"
+  },
+  {
+    "id": 723,
+    "narration": "Wedding contribution",
+    "category": "Social & Events",
+    "searchKey": "wedding contribution"
+  },
+  {
+    "id": 724,
+    "narration": "Wedding gift",
+    "category": "Family & Personal",
+    "searchKey": "wedding gift"
+  },
+  {
+    "id": 725,
+    "narration": "Wedding support",
+    "category": "Social & Events",
+    "searchKey": "wedding support"
+  },
+  {
+    "id": 726,
+    "narration": "Weekly allowance",
+    "category": "Family & Personal",
+    "searchKey": "weekly allowance"
+  },
+  {
+    "id": 727,
+    "narration": "Weekly contribution",
+    "category": "Cooperative, Savings & Contributions",
+    "searchKey": "weekly contribution"
+  },
+  {
+    "id": 728,
+    "narration": "Weekly dues",
+    "category": "General",
+    "searchKey": "weekly dues"
+  },
+  {
+    "id": 729,
+    "narration": "Weekly pay",
+    "category": "Labour & Services",
+    "searchKey": "weekly pay"
+  },
+  {
+    "id": 730,
+    "narration": "Welder",
+    "category": "Labour & Services",
+    "searchKey": "welder"
+  },
+  {
+    "id": 731,
+    "narration": "Welfare",
+    "category": "Religious & Charity",
+    "searchKey": "welfare"
+  },
+  {
+    "id": 732,
+    "narration": "Welfare contribution",
+    "category": "Religious & Charity",
+    "searchKey": "welfare contribution"
+  },
+  {
+    "id": 733,
+    "narration": "Wellness",
+    "category": "Health & Wellness",
+    "searchKey": "wellness"
+  },
+  {
+    "id": 734,
+    "narration": "White wedding",
+    "category": "Social & Events",
+    "searchKey": "white wedding"
+  },
+  {
+    "id": 735,
+    "narration": "Wholesale purchase",
+    "category": "Business & Trade",
+    "searchKey": "wholesale purchase"
+  },
+  {
+    "id": 736,
+    "narration": "Wi-Fi subscription",
+    "category": "Airtime & Data",
+    "searchKey": "wi-fi subscription"
+  },
+  {
+    "id": 737,
+    "narration": "Wig purchase",
+    "category": "Labour & Services",
+    "searchKey": "wig purchase"
+  },
+  {
+    "id": 738,
+    "narration": "Withholding tax",
+    "category": "Taxes & Government",
+    "searchKey": "withholding tax"
+  },
+  {
+    "id": 739,
+    "narration": "Workmanship",
+    "category": "Labour & Services",
+    "searchKey": "workmanship"
+  },
+  {
+    "id": 740,
+    "narration": "Workshop fee",
+    "category": "Education",
+    "searchKey": "workshop fee"
+  },
+  {
+    "id": 741,
+    "narration": "Writing services",
+    "category": "Labour & Services",
+    "searchKey": "writing services"
+  },
+  {
+    "id": 742,
+    "narration": "X-ray",
+    "category": "Health & Wellness",
+    "searchKey": "x-ray"
+  },
+  {
+    "id": 743,
+    "narration": "Yam purchase",
+    "category": "Food & Groceries",
+    "searchKey": "yam purchase"
+  },
+  {
+    "id": 744,
+    "narration": "YouTube Premium",
+    "category": "Bills & Utilities",
+    "searchKey": "youtube premium"
+  },
+  {
+    "id": 745,
+    "narration": "Zakat",
+    "category": "Religious & Charity",
+    "searchKey": "zakat"
+  }
+]
