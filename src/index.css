@@ -45,6 +45,11 @@ html, body, #root {
   height: 100%;
 }
 
+/* Full screen on phones: no rubber-band scroll of the page behind the app. */
+html, body {
+  overscroll-behavior: none;
+}
+
 body {
   margin: 0;
   background:

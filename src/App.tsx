@@ -192,6 +192,24 @@ function useFitScale() {
   return scale
 }
 
+/**
+ * Phones get the app full screen, with no device frame. Wider screens keep
+ * the frame. A phone held sideways counts as a phone too.
+ */
+const MOBILE_QUERY = '(max-width: 600px), (max-height: 500px) and (pointer: coarse)'
+
+function useIsMobile() {
+  const get = () => typeof window !== 'undefined' && window.matchMedia(MOBILE_QUERY).matches
+  const [mobile, setMobile] = useState(get)
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_QUERY)
+    const onChange = () => setMobile(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  return mobile
+}
+
 const VARIANT_KEY = 'pw.successVariant'
 
 function initialVariant(): SuccessVariant {
@@ -209,6 +227,7 @@ function initialVariant(): SuccessVariant {
 
 export default function App() {
   const scale = useFitScale()
+  const mobile = useIsMobile()
   const [stack, setStack] = useState<Screen[]>(initialStack)
   const [recipient, setRecipient] = useState<Recipient | null>(null)
   const [pendingTxn, setPendingTxn] = useState<PendingTxn | null>(null)
@@ -667,19 +686,71 @@ export default function App() {
   }
   layers.push({ key: screenKey, el: currentEl, className: enterClass, isLeaving: false })
 
+  const pickFlow = (f: Flow) => {
+    if (f === flow) return
+    if (f === 'onboarding') navigate('dismiss', () => ['welcome'])
+    else if (f === 'passcode') navigate('present', () => ['home', 'passcodePrompt'])
+    else if (f === 'login') navigate('dismiss', () => ['login'])
+    else if (f === 'settings') navigate('tab', () => ['more'])
+    else finish()
+  }
+
+  // On a phone the browser's own bar takes the top colour of the screen.
+  useEffect(() => {
+    if (!mobile) return
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', chrome.top)
+  }, [mobile, chrome.top])
+
+  const screens = (
+    <SimulationContext.Provider value={sim}>
+      <OnboardingProgressContext.Provider
+        value={{ identity: { label: idMethod.toUpperCase(), record: idRecord }, onEditAddress: () => jumpTo('obAddress') }}
+      >
+        <div className="relative flex-1 overflow-hidden bg-parkway-bg">
+          {layers.map((l) => (
+            <div
+              key={l.key}
+              className={`screen-layer ${l.className}`}
+              aria-hidden={l.isLeaving || undefined}
+              inert={l.isLeaving}
+              onAnimationEnd={
+                l.isLeaving
+                  ? (e) => {
+                      if (e.target === e.currentTarget) setLeaving(null)
+                    }
+                  : undefined
+              }
+            >
+              {l.el}
+            </div>
+          ))}
+        </div>
+      </OnboardingProgressContext.Provider>
+    </SimulationContext.Provider>
+  )
+
+  // Phone: the app is the whole screen. The real status bar and home
+  // indicator replace the drawn ones; their safe areas take the chrome colours.
+  if (mobile) {
+    return (
+      <div className="fixed inset-0 no-tap-highlight" style={{ height: '100dvh' }}>
+        <div id="phone-screen" className="h-full w-full flex flex-col">
+          <div className="shrink-0" style={{ height: 'env(safe-area-inset-top)', background: chrome.top, transition: chromeTransition }} />
+          {screens}
+          <div className="shrink-0" style={{ height: 'env(safe-area-inset-bottom)', background: chrome.bottom, transition: chromeTransition }} />
+        </div>
+        <FlowSwitcher active={flow} onSelect={pickFlow} />
+      </div>
+    )
+  }
+
   return (
     <div className="h-screen w-full flex items-center justify-center overflow-hidden no-tap-highlight p-4">
-      <FlowMenu
-        active={flow}
-        onSelect={(f) => {
-          if (f === flow) return
-          if (f === 'onboarding') navigate('dismiss', () => ['welcome'])
-          else if (f === 'passcode') navigate('present', () => ['home', 'passcodePrompt'])
-          else if (f === 'login') navigate('dismiss', () => ['login'])
-          else if (f === 'settings') navigate('tab', () => ['more'])
-          else finish()
-        }}
-      />
+      <FlowMenu active={flow} onSelect={pickFlow} />
+      {/* Narrow windows hide the side dropdown; the edge tab stands in for it. */}
+      <div className="min-[960px]:hidden">
+        <FlowSwitcher active={flow} onSelect={pickFlow} />
+      </div>
       <div
         style={{
           width: DEVICE_W * scale,
@@ -700,31 +771,7 @@ export default function App() {
               <div style={{ background: chrome.top, transition: chromeTransition }}>
                 <StatusBar theme={chrome.dark ? 'dark' : 'light'} />
               </div>
-              <SimulationContext.Provider value={sim}>
-              <OnboardingProgressContext.Provider
-                value={{ identity: { label: idMethod.toUpperCase(), record: idRecord }, onEditAddress: () => jumpTo('obAddress') }}
-              >
-              <div className="relative flex-1 overflow-hidden bg-parkway-bg">
-                {layers.map((l) => (
-                  <div
-                    key={l.key}
-                    className={`screen-layer ${l.className}`}
-                    aria-hidden={l.isLeaving || undefined}
-                    inert={l.isLeaving}
-                    onAnimationEnd={
-                      l.isLeaving
-                        ? (e) => {
-                            if (e.target === e.currentTarget) setLeaving(null)
-                          }
-                        : undefined
-                    }
-                  >
-                    {l.el}
-                  </div>
-                ))}
-              </div>
-              </OnboardingProgressContext.Provider>
-              </SimulationContext.Provider>
+              {screens}
               <div style={{ background: chrome.bottom, transition: chromeTransition }}>
                 <HomeIndicator theme={chrome.dark ? 'dark' : 'light'} />
               </div>
@@ -820,37 +867,175 @@ function FlowMenu({ active, onSelect }: { active: Flow; onSelect: (f: Flow) => v
             transition: 'opacity 180ms ease, transform 260ms var(--ease-arrive)',
           }}
         >
-          {FLOWS.map((f) => {
-            const on = f.id === active
-            return (
-              <button
-                key={f.id}
-                type="button"
-                role="option"
-                aria-selected={on}
-                onClick={() => {
-                  setOpen(false)
-                  onSelect(f.id)
-                }}
-                className="w-full rounded-[9px] px-3 py-2 flex items-center justify-between gap-3 text-left hover:bg-parkway-grey06 transition-colors"
-                style={{ background: on ? '#FEF5F1' : undefined }}
-              >
-                <span className="flex flex-col">
-                  <span className="font-bold text-[13px] leading-[1.35]" style={{ color: on ? '#C77756' : '#1F1F1F' }}>
-                    {f.label}
-                  </span>
-                  <span className="font-medium text-[11px] leading-[1.4] text-parkway-grey02">{f.hint}</span>
-                </span>
-                {on && (
-                  <svg viewBox="0 0 16 16" className="size-4 shrink-0 text-[#C77756]" fill="none" aria-hidden>
-                    <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )}
-              </button>
-            )
-          })}
+          <FlowOptions
+            active={active}
+            onPick={(f) => {
+              setOpen(false)
+              onSelect(f)
+            }}
+          />
         </div>
       </div>
     </div>
+  )
+}
+
+function FlowOptions({ active, onPick }: { active: Flow; onPick: (f: Flow) => void }) {
+  return (
+    <>
+      {FLOWS.map((f) => {
+        const on = f.id === active
+        return (
+          <button
+            key={f.id}
+            type="button"
+            role="option"
+            aria-selected={on}
+            onClick={() => onPick(f.id)}
+            className="w-full rounded-[9px] px-3 py-2 flex items-center justify-between gap-3 text-left hover:bg-parkway-grey06 transition-colors"
+            style={{ background: on ? '#FEF5F1' : undefined }}
+          >
+            <span className="flex flex-col">
+              <span className="font-bold text-[13px] leading-[1.35]" style={{ color: on ? '#C77756' : '#1F1F1F' }}>
+                {f.label}
+              </span>
+              <span className="font-medium text-[11px] leading-[1.4] text-parkway-grey02">{f.hint}</span>
+            </span>
+            {on && (
+              <svg viewBox="0 0 16 16" className="size-4 shrink-0 text-[#C77756]" fill="none" aria-hidden>
+                <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            )}
+          </button>
+        )
+      })}
+    </>
+  )
+}
+
+const TAB_KEY = 'pw.flowTabY'
+const TAB_H = 52
+
+/**
+ * The flow picker where the side dropdown doesn't fit (phones, narrow
+ * windows): a small tab on the right edge that opens the list as a sheet.
+ * Drag the tab up or down if it sits over something.
+ */
+function FlowSwitcher({ active, onSelect }: { active: Flow; onSelect: (f: Flow) => void }) {
+  const [open, setOpen] = useState(false)
+  // Tab position as a fraction of the window height.
+  const [y, setY] = useState(() => {
+    try {
+      const v = Number(window.localStorage.getItem(TAB_KEY))
+      return v > 0 && v < 1 ? v : 0.42
+    } catch {
+      return 0.42
+    }
+  })
+  const drag = useRef<{ startY: number; startFrac: number; moved: boolean } | null>(null)
+  const justDragged = useRef(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const clampFrac = (f: number) => {
+    const h = window.innerHeight
+    const min = 70 / h
+    const max = (h - TAB_H - 90) / h
+    return Math.min(Math.max(f, min), max)
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-label="Switch prototype flow"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId)
+          drag.current = { startY: e.clientY, startFrac: y, moved: false }
+        }}
+        onPointerMove={(e) => {
+          const d = drag.current
+          if (!d) return
+          const dy = e.clientY - d.startY
+          if (!d.moved && Math.abs(dy) < 6) return
+          d.moved = true
+          setY(clampFrac(d.startFrac + dy / window.innerHeight))
+        }}
+        onPointerUp={() => {
+          const d = drag.current
+          drag.current = null
+          if (!d?.moved) return
+          // A drag isn't a tap: skip the click that follows it.
+          justDragged.current = true
+          try {
+            window.localStorage.setItem(TAB_KEY, String(y))
+          } catch {
+            /* storage unavailable: the tab just won't remember */
+          }
+        }}
+        onPointerCancel={() => {
+          drag.current = null
+        }}
+        onClick={() => {
+          if (justDragged.current) {
+            justDragged.current = false
+            return
+          }
+          setOpen(true)
+        }}
+        className="fixed right-0 z-50 w-[26px] rounded-l-[12px] bg-[#121212]/80 backdrop-blur flex items-center justify-center touch-none select-none shadow-[0_8px_24px_-10px_rgba(0,0,0,0.5)] active:bg-[#121212]"
+        style={{ top: `${clampFrac(y) * 100}%`, height: TAB_H }}
+      >
+        {/* Three stacked lines: "flows" */}
+        <svg viewBox="0 0 12 16" className="w-3 h-4" fill="none" aria-hidden>
+          <path d="M2 4h8M2 8h8M2 12h8" stroke="white" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      </button>
+
+      <div
+        className="fixed inset-0 z-[60] font-manrope"
+        inert={!open}
+        aria-hidden={!open}
+        style={{ pointerEvents: open ? 'auto' : 'none' }}
+      >
+        <div
+          className="absolute inset-0 bg-black/40"
+          onClick={() => setOpen(false)}
+          style={{ opacity: open ? 1 : 0, transition: 'opacity 260ms ease' }}
+        />
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Prototype flow"
+          className="absolute inset-x-0 bottom-0 rounded-t-[20px] bg-white px-3 pt-2"
+          style={{
+            paddingBottom: 'calc(env(safe-area-inset-bottom) + 16px)',
+            transform: open ? 'none' : 'translate3d(0,100%,0)',
+            transition: open ? 'transform 420ms var(--ease-nav)' : 'transform 300ms var(--ease-travel)',
+          }}
+        >
+          <div className="mx-auto mb-3 h-[5px] w-10 rounded-full bg-parkway-grey05" />
+          <p className="px-3 pb-2 font-bold text-[11px] uppercase tracking-[0.06em] text-parkway-grey02">Prototype flow</p>
+          <div role="listbox" aria-label="Prototype flow" className="flex flex-col gap-0.5">
+            <FlowOptions
+              active={active}
+              onPick={(f) => {
+                setOpen(false)
+                onSelect(f)
+              }}
+            />
+          </div>
+        </div>
+      </div>
+    </>
   )
 }
