@@ -10,6 +10,7 @@ import { RecipientAvatar, type Recipient } from './Transfer'
 import IconInfo from '../assets/figma/icon-info-outline.svg'
 import CheckGroup from '../assets/check-group.svg'
 import { BANK_BY_CODE } from '../data/banks'
+import { useIsMobile } from '../hooks/useIsMobile'
 
 const WALLET_BALANCE = 4000
 const DAILY_LIMIT_REMAINING = 200000
@@ -37,6 +38,19 @@ function formatRawWithCommas(raw: string): string {
   return `${withCommas}.${decPart}`
 }
 
+/**
+ * What the user typed, as a clean amount: digits and one decimal point,
+ * at most two decimal places, no leading zeros.
+ */
+function sanitizeAmount(value: string): string {
+  let s = value.replace(/[^0-9.]/g, '')
+  const dot = s.indexOf('.')
+  if (dot >= 0) s = s.slice(0, dot + 1) + s.slice(dot + 1).replace(/\./g, '').slice(0, 2)
+  s = s.replace(/^0+(?=\d)/, '')
+  if (s.startsWith('.')) s = '0' + s
+  return s.slice(0, 15)
+}
+
 type Props = {
   recipient: Recipient
   onBack: () => void
@@ -44,6 +58,9 @@ type Props = {
 }
 
 export default function Send({ recipient, onBack, onProceedToPin }: Props) {
+  // On a phone the amount uses the phone's own number keyboard. In the
+  // desktop frame, the drawn keypad stands in for it.
+  const mobile = useIsMobile()
   // Raw digits/decimal the user typed. Display is derived with commas added for the integer part.
   const [amountRaw, setAmountRaw] = useState<string>('')
   // Which preset the user explicitly tapped. Null when they typed anything.
@@ -55,7 +72,10 @@ export default function Send({ recipient, onBack, onProceedToPin }: Props) {
   const [shakeAmount, setShakeAmount] = useState<number>(0)
   const [showStampDuty, setShowStampDuty] = useState(false)
   const [showConfirmation, setShowConfirmation] = useState(false)
-  const [showKeypad, setShowKeypad] = useState(true)
+  const [showKeypad, setShowKeypad] = useState(!mobile)
+  const [descFocused, setDescFocused] = useState(false)
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const descCardRef = useRef<HTMLElement>(null)
   const [amountInputWidth, setAmountInputWidth] = useState<number>(72)
   const amountInputRef = useRef<HTMLInputElement>(null)
   const amountMirrorRef = useRef<HTMLSpanElement>(null)
@@ -166,6 +186,22 @@ export default function Send({ recipient, onBack, onProceedToPin }: Props) {
     setPickedNarration(n)
   }
 
+  // Keep the description card, and its suggestions, in view above the
+  // keyboard while the user types. Scrolls only the form, never the page.
+  useEffect(() => {
+    if (!descFocused) return
+    const t = window.setTimeout(() => {
+      const sc = scrollRef.current
+      const card = descCardRef.current
+      if (!sc || !card) return
+      const top = card.offsetTop - 12
+      const bottom = card.offsetTop + card.offsetHeight + 12 - sc.clientHeight
+      if (sc.scrollTop < bottom) sc.scrollTo({ top: Math.min(bottom, top), behavior: 'smooth' })
+      else if (sc.scrollTop > top) sc.scrollTo({ top, behavior: 'smooth' })
+    }, 320)
+    return () => window.clearTimeout(t)
+  }, [descFocused, description])
+
   // Click-outside dismiss. Any pointerdown outside the input or the keypad
   // closes the keypad; the keypad buttons prevent the input blur themselves.
   useEffect(() => {
@@ -207,7 +243,7 @@ export default function Send({ recipient, onBack, onProceedToPin }: Props) {
     <div className="h-full w-full bg-parkway-bg flex flex-col relative">
       <HeaderBar title={headerTitle} onBack={onBack} />
 
-      <div className="flex-1 min-h-0 overflow-y-auto hide-scrollbar px-5 pt-4 pb-3 flex flex-col gap-3">
+      <div ref={scrollRef} className="relative flex-1 min-h-0 overflow-y-auto overscroll-contain hide-scrollbar px-5 pt-4 pb-3 flex flex-col gap-3">
         {/* Recipient Card */}
         <section className="bg-white rounded-[12px] px-5 py-4 flex flex-col gap-[11px]">
           <p className="font-jakarta font-semibold text-[14px] leading-none text-[#979797] tracking-[-0.14px]">
@@ -281,12 +317,19 @@ export default function Send({ recipient, onBack, onProceedToPin }: Props) {
                   </span>
                   <input
                     ref={amountInputRef}
-                    inputMode="decimal"
+                    // Phone: the phone's decimal keyboard. Frame: the drawn keypad only,
+                    // so a touch device doesn't raise its own keyboard on top of it.
+                    inputMode={mobile ? 'decimal' : 'none'}
+                    enterKeyHint="done"
                     value={displayAmount}
-                    onFocus={() => setShowKeypad(true)}
+                    onFocus={() => {
+                      if (!mobile) setShowKeypad(true)
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') e.currentTarget.blur()
+                    }}
                     onChange={(e) => {
-                      const raw = e.target.value.replace(/[^0-9.]/g, '')
-                      setAmountRaw(raw)
+                      setAmountRaw(sanitizeAmount(e.target.value))
                       setSelectedPreset(null)
                     }}
                     aria-label="Amount to send"
@@ -358,7 +401,7 @@ export default function Send({ recipient, onBack, onProceedToPin }: Props) {
 
         {/* Description Card (Figma 37063:39299). Suggestions bleed to the card's
             edges so the row scrolls under them. */}
-        <section className="bg-white rounded-[12px] py-3 flex flex-col overflow-hidden">
+        <section ref={descCardRef} className="shrink-0 bg-white rounded-[12px] py-3 flex flex-col overflow-hidden">
           <label
             htmlFor="desc"
             className="px-4 pb-2 font-manrope font-medium text-[12px] text-parkway-grey09 leading-[1.415]"
@@ -369,8 +412,16 @@ export default function Send({ recipient, onBack, onProceedToPin }: Props) {
             <input
               id="desc"
               value={description}
-              onFocus={(e) => e.currentTarget.select()}
+              onFocus={(e) => {
+                e.currentTarget.select()
+                setDescFocused(true)
+              }}
+              onBlur={() => setDescFocused(false)}
               onChange={(e) => setDescription(e.target.value)}
+              enterKeyHint="done"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') e.currentTarget.blur()
+              }}
               autoComplete="off"
               maxLength={100}
               className="w-full bg-[#FBFBFB] border border-[#EFEFEF] rounded-[4px] px-4 py-[14px] font-manrope font-medium text-[12px] text-[#1F1F1F] leading-[1.415] caret-parkway-tangerine01 outline-none focus:border-parkway-tangerine01/60 transition-colors"
@@ -381,7 +432,7 @@ export default function Send({ recipient, onBack, onProceedToPin }: Props) {
         </section>
 
         {/* Info bar: stamp duty (conditional) + daily limit */}
-        <div className="bg-[#FFC700]/10 rounded-[8px] p-2 flex flex-col">
+        <div className="shrink-0 bg-[#FFC700]/10 rounded-[8px] p-2 flex flex-col">
           <Collapse open={stampDutyActive} duration={280}>
             <div className="flex items-start gap-1 pb-1.5">
               <img src={IconInfo} alt="" className="size-[14px] shrink-0 mt-px" />
@@ -434,9 +485,11 @@ export default function Send({ recipient, onBack, onProceedToPin }: Props) {
         </button>
       </div>
 
-      {/* Numeric keypad — visible by default; click-outside dismisses it */}
-      {/* Stays mounted: it slides down and gives its room back as one motion,
-          and rises the same way when the amount is tapped again. */}
+      {/* Numeric keypad, in the desktop frame only. Visible by default;
+          click-outside dismisses it. It stays mounted: it slides down and gives
+          its room back as one motion, and rises the same way when the amount
+          is tapped again. */}
+      {!mobile && (
       <div
         className="grid shrink-0"
         style={{
@@ -463,6 +516,7 @@ export default function Send({ recipient, onBack, onProceedToPin }: Props) {
           </div>
         </div>
       </div>
+      )}
 
       <StampDutySheet
         open={showStampDuty}

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import PhoneFrame, { StatusBar, HomeIndicator } from './components/PhoneFrame'
+import { useIsMobile, useVisualViewport } from './hooks/useIsMobile'
 import Home from './screens/Home'
 import Transfer, { type Recipient } from './screens/Transfer'
 import SendToBank from './screens/SendToBank'
@@ -192,24 +193,6 @@ function useFitScale() {
   return scale
 }
 
-/**
- * Phones get the app full screen, with no device frame. Wider screens keep
- * the frame. A phone held sideways counts as a phone too.
- */
-const MOBILE_QUERY = '(max-width: 600px), (max-height: 500px) and (pointer: coarse)'
-
-function useIsMobile() {
-  const get = () => typeof window !== 'undefined' && window.matchMedia(MOBILE_QUERY).matches
-  const [mobile, setMobile] = useState(get)
-  useEffect(() => {
-    const mq = window.matchMedia(MOBILE_QUERY)
-    const onChange = () => setMobile(mq.matches)
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
-  return mobile
-}
-
 const VARIANT_KEY = 'pw.successVariant'
 
 function initialVariant(): SuccessVariant {
@@ -228,6 +211,7 @@ function initialVariant(): SuccessVariant {
 export default function App() {
   const scale = useFitScale()
   const mobile = useIsMobile()
+  const viewport = useVisualViewport(mobile)
   const [stack, setStack] = useState<Screen[]>(initialStack)
   const [recipient, setRecipient] = useState<Recipient | null>(null)
   const [pendingTxn, setPendingTxn] = useState<PendingTxn | null>(null)
@@ -731,13 +715,30 @@ export default function App() {
 
   // Phone: the app is the whole screen. The real status bar and home
   // indicator replace the drawn ones; their safe areas take the chrome colours.
+  // It follows the visible area, so the phone keyboard pushes it up rather
+  // than covering it.
   if (mobile) {
     return (
-      <div className="fixed inset-0 no-tap-highlight" style={{ height: '100dvh' }}>
+      <div
+        className="fixed inset-x-0 top-0 no-tap-highlight"
+        style={
+          viewport
+            ? { height: viewport.height, transform: `translate3d(0,${viewport.top}px,0)` }
+            : { height: '100dvh' }
+        }
+      >
         <div id="phone-screen" className="h-full w-full flex flex-col">
           <div className="shrink-0" style={{ height: 'env(safe-area-inset-top)', background: chrome.top, transition: chromeTransition }} />
           {screens}
-          <div className="shrink-0" style={{ height: 'env(safe-area-inset-bottom)', background: chrome.bottom, transition: chromeTransition }} />
+          {/* With the keyboard up, the home indicator is hidden behind it. */}
+          <div
+            className="shrink-0"
+            style={{
+              height: viewport?.keyboardOpen ? 0 : 'env(safe-area-inset-bottom)',
+              background: chrome.bottom,
+              transition: chromeTransition,
+            }}
+          />
         </div>
         <FlowSwitcher active={flow} onSelect={pickFlow} />
       </div>
