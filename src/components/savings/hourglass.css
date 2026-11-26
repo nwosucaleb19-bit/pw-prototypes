@@ -1,0 +1,173 @@
+/* Hourglass coins on the savings intro (Figma 36968:14261).
+
+   One 3.2s loop: a coin falls through the glass, the pile settles,
+
+   and two loose coins flip and bounce in turn. Generated from the
+
+   Figma motion data. */
+
+
+
+@keyframes hgTiltedRotate {
+  0% { rotate: 0deg; }
+  36.88% { rotate: 0deg; }
+  38.75% { rotate: -0.65deg; }
+  43.44% { rotate: 0.25deg; }
+  48.75% { rotate: 0deg; }
+  100% { rotate: 0deg; }
+}
+
+@keyframes hgPileRotate {
+  0% { rotate: 0deg; }
+  36.25% { rotate: 0deg; }
+  37.81% { rotate: 1.1deg; }
+  41.88% { rotate: 0deg; }
+  44.69% { rotate: 0deg; }
+  46.25% { rotate: -0.45deg; }
+  51.56% { rotate: 0deg; }
+  100% { rotate: 0deg; }
+}
+
+@keyframes hgPileY {
+  0% { translate: 0 0px; }
+  36.25% { translate: 0 0px; }
+  37.5% { translate: 0 0.8px; }
+  40.31% { translate: 0 0px; }
+  44.69% { translate: 0 0px; }
+  45.94% { translate: 0 0.35px; }
+  50.0% { translate: 0 0px; }
+  100% { translate: 0 0px; }
+}
+
+@keyframes hgFallXY {
+  0% { translate: 7.17px -39.313px; }
+  3.75% { translate: 7.17px -39.313px; }
+  9.38% { translate: 9.17px -34.313px; }
+  14.38% { translate: 12.17px -27.313px; }
+  17.19% { translate: 15.17px -21.313px; }
+  19.38% { translate: 13.67px -18.313px; }
+  23.13% { translate: 9.17px -14.313px; }
+  27.5% { translate: 5.17px -9.313px; }
+  31.88% { translate: 1.17px -1.313px; }
+  36.25% { translate: -0.83px 10.687px; }
+  40.31% { translate: -3.33px 4.687px; }
+  44.69% { translate: -2.83px 12.687px; }
+  46.88% { translate: -1.83px 10.687px; }
+  50.0% { translate: -1.33px 13.687px; }
+  82.81% { translate: -1.33px 13.687px; }
+  89.06% { translate: 7.17px -39.313px; }
+  100% { translate: 7.17px -39.313px; }
+}
+
+@keyframes hgFallRotate {
+  0% { rotate: 9deg; }
+  9.38% { rotate: 13deg; }
+  17.19% { rotate: 20deg; }
+  19.38% { rotate: -3deg; }
+  27.5% { rotate: -8deg; }
+  31.88% { rotate: 0deg; }
+  36.25% { rotate: -12deg; }
+  40.31% { rotate: -48deg; }
+  44.69% { rotate: -82deg; }
+  46.88% { rotate: -69deg; }
+  50.0% { rotate: -78deg; }
+  53.75% { rotate: -75deg; }
+  57.5% { rotate: -77deg; }
+  82.81% { rotate: -77deg; }
+  89.06% { rotate: 9deg; }
+  100% { rotate: 9deg; }
+}
+
+@keyframes hgFallOpacity {
+  0% { opacity: 0; }
+  3.75% { opacity: 0; }
+  6.88% { opacity: 1; }
+  64.06% { opacity: 1; }
+  81.25% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes hgLooseBackXY {
+  0% { translate: 0px 0px; }
+  6.88% { translate: 0px -0.0px; }
+  8.87% { translate: 0.78px -8.016px; }
+  10.86% { translate: 1.531px -14.963px; }
+  12.86% { translate: 2.222px -20.841px; }
+  14.85% { translate: 2.828px -25.65px; }
+  16.84% { translate: 3.326px -29.391px; }
+  18.83% { translate: 3.696px -32.062px; }
+  20.82% { translate: 3.923px -33.666px; }
+  22.81% { translate: 4.0px -34.2px; }
+  24.81% { translate: 3.923px -33.666px; }
+  26.8% { translate: 3.696px -32.062px; }
+  28.79% { translate: 3.326px -29.391px; }
+  30.78% { translate: 2.828px -25.65px; }
+  32.77% { translate: 2.222px -20.841px; }
+  34.77% { translate: 1.531px -14.963px; }
+  36.76% { translate: 0.78px -8.016px; }
+  38.75% { translate: 0.0px -0.0px; }
+  41.56% { translate: 0px -1.575px; }
+  44.38% { translate: 0px 0px; }
+  46.56% { translate: 0px -0.315px; }
+  48.75% { translate: 0px 0px; }
+  100% { translate: 0px 0px; }
+}
+
+@keyframes hgLooseFrontXY {
+  0% { translate: 0px 0px; }
+  53.13% { translate: 0px -0.0px; }
+  55.12% { translate: -0.78px -9.07px; }
+  57.11% { translate: -1.531px -16.931px; }
+  59.11% { translate: -2.222px -23.583px; }
+  61.1% { translate: -2.828px -29.025px; }
+  63.09% { translate: -3.326px -33.258px; }
+  65.08% { translate: -3.696px -36.281px; }
+  67.07% { translate: -3.923px -38.095px; }
+  69.06% { translate: -4.0px -38.7px; }
+  71.06% { translate: -3.923px -38.095px; }
+  73.05% { translate: -3.696px -36.281px; }
+  75.04% { translate: -3.326px -33.258px; }
+  77.03% { translate: -2.828px -29.025px; }
+  79.02% { translate: -2.222px -23.583px; }
+  81.02% { translate: -1.531px -16.931px; }
+  83.01% { translate: -0.78px -9.07px; }
+  85.0% { translate: 0px -0.0px; }
+  87.81% { translate: 0px -1.575px; }
+  90.63% { translate: 0px 0px; }
+  92.81% { translate: 0px -0.315px; }
+  95.0% { translate: 0px 0px; }
+  100% { translate: 0px 0px; }
+}
+
+@keyframes hgLooseBackFlip {
+  0% { transform: rotateX(0deg) rotateZ(0deg); }
+  6.88% { transform: rotateX(0deg) rotateZ(0deg); }
+  22.82% { transform: rotateX(180.0deg) rotateZ(4deg); }
+  38.75% { transform: rotateX(360deg) rotateZ(-2deg); }
+  43.75% { transform: rotateX(360deg) rotateZ(1deg); }
+  48.75% { transform: rotateX(360deg) rotateZ(0deg); }
+  100% { transform: rotateX(360deg) rotateZ(0deg); }
+}
+
+@keyframes hgLooseFrontFlip {
+  0% { transform: rotateX(0deg) rotateZ(0deg); }
+  53.13% { transform: rotateX(0deg) rotateZ(0deg); }
+  69.06% { transform: rotateX(180.0deg) rotateZ(-4deg); }
+  85.0% { transform: rotateX(360deg) rotateZ(-2deg); }
+  90.0% { transform: rotateX(360deg) rotateZ(1deg); }
+  95.0% { transform: rotateX(360deg) rotateZ(0deg); }
+  100% { transform: rotateX(360deg) rotateZ(0deg); }
+}
+
+
+.hg-loop { animation-duration: 3.2s; animation-iteration-count: infinite; animation-timing-function: linear; }
+.hg-tilted { animation-name: hgTiltedRotate; transform-origin: 50% 50%; }
+.hg-pile { animation-name: hgPileRotate, hgPileY; transform-origin: 50% 50%; }
+.hg-falling { animation-name: hgFallXY, hgFallRotate, hgFallOpacity; transform-origin: 50% 50%; opacity: 0; }
+.hg-loose-back { animation-name: hgLooseBackXY, hgLooseBackFlip; transform-origin: 50% 50%; }
+.hg-loose-front { animation-name: hgLooseFrontXY, hgLooseFrontFlip; transform-origin: 50% 50%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hg-loop { animation: none; }
+  .hg-falling { opacity: 0; }
+}

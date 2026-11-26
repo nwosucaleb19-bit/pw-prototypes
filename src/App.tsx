@@ -41,6 +41,19 @@ import More from './screens/settings/More'
 import Security from './screens/settings/Security'
 import ConfirmPassword from './screens/settings/ConfirmPassword'
 import { FlowHeader } from './components/settings/SettingsUI'
+import SavingsIntro from './screens/savings/SavingsIntro'
+import SavingsPin from './screens/savings/SavingsPin'
+import SavingsDashboard from './screens/savings/SavingsDashboard'
+import SavingsPot from './screens/savings/SavingsPot'
+import SavingsTopUpSuccess from './screens/savings/SavingsTopUpSuccess'
+import SavingsCreateGoal from './screens/savings/SavingsCreateGoal'
+import SavingsGoalResult from './screens/savings/SavingsGoalResult'
+import SavingsMoveResult from './screens/savings/SavingsMoveResult'
+import SavingsWithdrawResult from './screens/savings/SavingsWithdrawResult'
+import SavingsResult from './screens/savings/SavingsResult'
+import type { AutoSave, AutoSaveAction, AutoSavePlanInput } from './components/savings/autoSave'
+import type { SavingsActivity } from './components/savings/SavingsUI'
+import { type GoalPlan, expectedProfit } from './components/savings/goal'
 
 type Screen =
   | 'home' | 'transfer'
@@ -58,6 +71,18 @@ type Screen =
   | 'more' | 'security'
   // Security → Change Passcode, and its Forgot passcode? reset (code + password)
   | 'changeCurrent' | 'changeNew' | 'changeConfirm' | 'changeOtp' | 'resetPassword'
+  // Mudarabah savings: intro + terms, the PIN that creates the wallet, its dashboard
+  | 'savingsIntro' | 'savingsPin' | 'savingsHome'
+  // The Save Anytime pot and its top up: PIN, then the success page
+  | 'savingsPot' | 'savingsTopUpPin' | 'savingsTopUpDone'
+  // Create a goal: goal + target (one screen, two steps), the PIN, then the result
+  | 'savingsGoalNew' | 'savingsGoalPin' | 'savingsGoalDone'
+  // Move money between pots: the PIN, then the result
+  | 'savingsMovePin' | 'savingsMoveDone'
+  // Withdraw to the spending wallet: the PIN, then the result
+  | 'savingsWithdrawPin' | 'savingsWithdrawDone'
+  // Auto save: set up, pause, resume or cancel, each behind the PIN, then the result
+  | 'savingsAutoSavePin' | 'savingsAutoSaveDone'
 
 /** Chrome colours around the screen (status bar + home indicator) per screen. */
 const CHROME: Partial<Record<Screen, { top: string; bottom: string; dark?: boolean }>> = {
@@ -75,6 +100,21 @@ const CHROME: Partial<Record<Screen, { top: string; bottom: string; dark?: boole
   changeCurrent: { top: '#FBFBFB', bottom: '#FBFBFB' },
   changeNew: { top: '#FBFBFB', bottom: '#FBFBFB' },
   changeConfirm: { top: '#FBFBFB', bottom: '#FBFBFB' },
+  savingsIntro: { top: '#FFFFFF', bottom: '#FFFFFF' },
+  savingsPin: { top: '#FFFFFF', bottom: '#FBFBFB' },
+  savingsHome: { top: '#FBFBFB', bottom: '#FBFBFB' },
+  savingsPot: { top: '#FBFBFB', bottom: '#FBFBFB' },
+  savingsTopUpPin: { top: '#FFFFFF', bottom: '#FBFBFB' },
+  savingsTopUpDone: { top: '#FBFBFB', bottom: '#FBFBFB' },
+  savingsGoalNew: { top: '#FBFBFB', bottom: '#FBFBFB' },
+  savingsGoalPin: { top: '#FFFFFF', bottom: '#FBFBFB' },
+  savingsGoalDone: { top: '#FBFBFB', bottom: '#FBFBFB' },
+  savingsMovePin: { top: '#FFFFFF', bottom: '#FBFBFB' },
+  savingsMoveDone: { top: '#FBFBFB', bottom: '#FBFBFB' },
+  savingsWithdrawPin: { top: '#FFFFFF', bottom: '#FBFBFB' },
+  savingsWithdrawDone: { top: '#FBFBFB', bottom: '#FBFBFB' },
+  savingsAutoSavePin: { top: '#FFFFFF', bottom: '#FBFBFB' },
+  savingsAutoSaveDone: { top: '#FBFBFB', bottom: '#FBFBFB' },
 }
 const DEFAULT_CHROME = { top: '#FAFAFA', bottom: '#FAFAFA', dark: false }
 
@@ -92,6 +132,13 @@ const ONBOARDING_ORDER: { screen: Screen; label: string }[] = [
 ]
 
 const DEMO_PHONE = '08123456698'
+
+/** The Parkway wallet that pays for savings top ups, as the top-up designs show it. */
+const SAVINGS_WALLET = { balance: 300000, account: '9079208829' }
+
+/** A savings pot: Save Anytime, or a goal with its plan. */
+type SavingsPotState = { id: string; name: string; balance: number; activity: SavingsActivity[]; goal?: GoalPlan; autoSave?: AutoSave }
+const SAVE_ANYTIME: SavingsPotState = { id: 'anytime', name: 'Save Anytime', balance: 0, activity: [] }
 
 /** Screens the Flow menu files under Settings. */
 const SETTINGS_SCREENS: Screen[] = ['more', 'security', 'changeCurrent', 'changeNew', 'changeConfirm', 'changeOtp', 'resetPassword']
@@ -144,6 +191,9 @@ function initialStack(): Screen[] {
     if (p.get('start') === 'passcode') return ['home', 'passcodePrompt']
     if (p.get('start') === 'login') return ['login']
     if (p.get('start') === 'settings') return ['more']
+    if (p.get('start') === 'savings') return ['home', 'savingsIntro']
+    // Review shortcut: straight into Create a Goal, the wallet already made.
+    if (p.get('start') === 'goal') return ['home', 'savingsHome', 'savingsGoalNew']
   } catch {
     /* ignore */
   }
@@ -243,6 +293,30 @@ export default function App() {
   const [changeKind, setChangeKind] = useState<'change' | 'reset'>('change')
   // Security → Face or Touch ID (off, as drawn in Figma).
   const [faceIdOn, setFaceIdOn] = useState(false)
+  // Set once the savings wallet is created; Savings then opens straight on its dashboard.
+  const [savingsCreated, setSavingsCreated] = useState(() => initialStack().includes('savingsHome'))
+  // Pots: Save Anytime, then the goals made. Each is ₦0.00 until its first
+  // top up; top ups come from the wallet.
+  const [pots, setPots] = useState<SavingsPotState[]>([SAVE_ANYTIME])
+  const [openPotId, setOpenPotId] = useState('anytime')
+  const [savingsWallet, setSavingsWallet] = useState(SAVINGS_WALLET.balance)
+  const [pendingTopUp, setPendingTopUp] = useState({ potId: 'anytime', amount: 0 })
+  // The goal waiting on its PIN, and whether that PIN made it.
+  const [pendingGoal, setPendingGoal] = useState<GoalPlan | null>(null)
+  const [goalCreated, setGoalCreated] = useState(true)
+  // A goal made inside Move Money: its result returns there, sheet reopened.
+  const [goalFromMove, setGoalFromMove] = useState(false)
+  const [reopenMove, setReopenMove] = useState(false)
+  const clearReopenMove = useCallback(() => setReopenMove(false), [])
+  // The move waiting on its PIN, and whether that PIN went through.
+  const [pendingMove, setPendingMove] = useState({ fromId: 'anytime', toId: 'anytime', amount: 0 })
+  const [moveOk, setMoveOk] = useState(true)
+  // The withdrawal waiting on its PIN, and whether that PIN went through.
+  const [pendingWithdraw, setPendingWithdraw] = useState({ potId: 'anytime', amount: 0 })
+  const [withdrawOk, setWithdrawOk] = useState(true)
+  // The auto-save change waiting on its PIN, and whether that PIN went through.
+  const [pendingAuto, setPendingAuto] = useState<{ potId: string; action: AutoSaveAction; plan?: AutoSavePlanInput }>({ potId: 'anytime', action: 'setup' })
+  const [autoOk, setAutoOk] = useState(true)
   const [idRecord, setIdRecord] = useState<IdentityRecord>(SAVED?.idRecord ?? DEMO_IDENTITY)
   const hasNavigated = useRef(false)
   const current = stack[stack.length - 1]
@@ -285,6 +359,14 @@ export default function App() {
     setPendingTxn(null)
     setInvoice(null)
   }, [navigate])
+
+  const startTopUp = useCallback(
+    (potId: string, amount: number) => {
+      setPendingTopUp({ potId, amount })
+      push('savingsTopUpPin')
+    },
+    [push],
+  )
 
   const handleProceedToPin = useCallback(
     (txn: PendingTxn) => {
@@ -484,7 +566,269 @@ export default function App() {
       case 'passcodeConfirm':
         return <PasscodeEntry mode="confirm" expected={newPasscode} onBack={pop} onDone={() => { setPasscode(newPasscode); navigate('dismiss', () => ['home']) }} />
       case 'home':
-        return <Home onOpenTransfer={() => push('transfer')} onOpenMore={() => navigate('tab', () => ['more'])} />
+        return (
+          <Home
+            onOpenTransfer={() => push('transfer')}
+            onOpenSavings={() => push(savingsCreated ? 'savingsHome' : 'savingsIntro')}
+            onOpenMore={() => navigate('tab', () => ['more'])}
+          />
+        )
+      case 'savingsIntro':
+        return <SavingsIntro onBack={pop} onAccept={() => push('savingsPin')} />
+      case 'savingsPin':
+        return (
+          <SavingsPin
+            onBack={pop}
+            onDone={() => {
+              setSavingsCreated(true)
+              // The intro and PIN are done with: back from the dashboard is Home.
+              navigate('forward', () => ['home', 'savingsHome'])
+            }}
+          />
+        )
+      case 'savingsHome':
+        return (
+          <SavingsDashboard
+            totalSaved={pots.reduce((sum, p) => sum + p.balance, 0)}
+            totalProfit={0}
+            monthProfit={0}
+            pots={pots}
+            onBack={pop}
+            onOpenPot={(id) => {
+              setOpenPotId(id)
+              push('savingsPot')
+            }}
+            onWithdraw={(potId, amount) => {
+              setPendingWithdraw({ potId, amount })
+              push('savingsWithdrawPin')
+            }}
+            onCreateGoal={() => {
+              setPendingGoal(null)
+              push('savingsGoalNew')
+            }}
+          />
+        )
+      case 'savingsPot': {
+        const pot = pots.find((p) => p.id === openPotId) ?? pots[0]
+        return (
+          <SavingsPot
+            id={pot.id}
+            name={pot.name}
+            balance={pot.balance}
+            profitToday={0}
+            activity={pot.activity}
+            goal={
+              pot.goal && {
+                target: pot.goal.target,
+                expectedProfit: expectedProfit(pot.balance, pot.goal.targetDate),
+                targetDate: pot.goal.targetDate,
+              }
+            }
+            walletBalance={savingsWallet}
+            walletAccount={SAVINGS_WALLET.account}
+            onBack={pop}
+            onTopUp={(amount) => startTopUp(pot.id, amount)}
+            pots={pots.map(({ id, name, balance }) => ({ id, name, balance }))}
+            onMove={(move) => {
+              setPendingMove(move)
+              push('savingsMovePin')
+            }}
+            onCreatePot={(plan) => {
+              setPendingGoal(plan)
+              setGoalFromMove(true)
+              push('savingsGoalPin')
+            }}
+            // Every pot has its own auto save: Save Anytime and each goal.
+            autoSave={pot.autoSave ?? null}
+            onAutoSaveSetup={(plan) => {
+              setPendingAuto({ potId: pot.id, action: 'setup', plan })
+              push('savingsAutoSavePin')
+            }}
+            onAutoSaveEdit={(plan) =>
+              setPots((list) => list.map((p) => (p.id === pot.id && p.autoSave ? { ...p, autoSave: { ...plan, status: p.autoSave.status } } : p)))
+            }
+            onAutoSaveAction={(action) => {
+              setPendingAuto({ potId: pot.id, action })
+              push('savingsAutoSavePin')
+            }}
+            onWithdraw={(amount) => {
+              setPendingWithdraw({ potId: pot.id, amount })
+              push('savingsWithdrawPin')
+            }}
+            openMove={reopenMove}
+            onMoveOpened={clearReopenMove}
+          />
+        )
+      }
+      case 'savingsMovePin':
+        return (
+          <PinEntry
+            title=""
+            onBack={pop}
+            onSuccess={(result) => {
+              const ok = result !== 'failed'
+              setMoveOk(ok)
+              if (ok) {
+                const { fromId, toId, amount } = pendingMove
+                const at = new Date()
+                setPots((list) =>
+                  list.map((p) =>
+                    p.id === fromId
+                      ? { ...p, balance: p.balance - amount, activity: [{ id: at.getTime(), title: 'Move Funds', amount: -amount, at }, ...p.activity] }
+                      : p.id === toId
+                        ? { ...p, balance: p.balance + amount, activity: [{ id: at.getTime() + 1, title: 'Move Funds', amount, at }, ...p.activity] }
+                        : p,
+                  ),
+                )
+              }
+              // The PIN is spent: the result takes its place.
+              navigate('forward', (st) => [...st.slice(0, -1), 'savingsMoveDone'])
+            }}
+          />
+        )
+      case 'savingsWithdrawPin':
+        return (
+          <PinEntry
+            title=""
+            onBack={pop}
+            onSuccess={(result) => {
+              const ok = result !== 'failed'
+              setWithdrawOk(ok)
+              if (ok) {
+                const { potId, amount } = pendingWithdraw
+                const at = new Date()
+                setPots((list) =>
+                  list.map((p) =>
+                    p.id === potId
+                      ? { ...p, balance: p.balance - amount, activity: [{ id: at.getTime(), title: 'Withdrawal', amount: -amount, at }, ...p.activity] }
+                      : p,
+                  ),
+                )
+                // Into the spending wallet.
+                setSavingsWallet((w) => w + amount)
+              }
+              navigate('forward', (st) => [...st.slice(0, -1), 'savingsWithdrawDone'])
+            }}
+          />
+        )
+      case 'savingsAutoSavePin':
+        return (
+          <PinEntry
+            title=""
+            onBack={pop}
+            onSuccess={(result) => {
+              const ok = result !== 'failed'
+              setAutoOk(ok)
+              if (ok) {
+                const { potId, action, plan } = pendingAuto
+                setPots((list) =>
+                  list.map((p) => {
+                    if (p.id !== potId) return p
+                    if (action === 'setup' && plan) return { ...p, autoSave: { ...plan, status: 'running' } }
+                    if (action === 'cancel') return { ...p, autoSave: undefined }
+                    return p.autoSave ? { ...p, autoSave: { ...p.autoSave, status: action === 'pause' ? 'paused' : 'running' } } : p
+                  }),
+                )
+              }
+              navigate('forward', (st) => [...st.slice(0, -1), 'savingsAutoSaveDone'])
+            }}
+          />
+        )
+      case 'savingsAutoSaveDone': {
+        const { action, plan } = pendingAuto
+        if (action === 'setup')
+          // Figma 37042:36483 / 37042:36634
+          return <SavingsResult ok={autoOk} title={autoOk ? 'Auto Save Successful' : 'Auto Save Failed'} amount={plan?.amount ?? 0} onDone={pop} />
+        // Figma 37042:37720 (paused), 37042:38619 (resumed); cancelled and the failures follow suit.
+        const title = autoOk
+          ? { pause: 'Auto Save Paused', resume: 'Auto Save Resumed!', cancel: 'Auto Save Cancelled' }[action]
+          : { pause: 'Auto Save Not Paused', resume: 'Auto Save Not Resumed', cancel: 'Auto Save Not Cancelled' }[action]
+        return <SavingsResult ok={autoOk} title={title} onDone={pop} />
+      }
+      case 'savingsWithdrawDone':
+        return <SavingsWithdrawResult ok={withdrawOk} amount={pendingWithdraw.amount} onDone={pop} />
+      case 'savingsMoveDone': {
+        const name = (id: string) => pots.find((p) => p.id === id)?.name ?? ''
+        return (
+          <SavingsMoveResult
+            ok={moveOk}
+            amount={pendingMove.amount}
+            from={name(pendingMove.fromId)}
+            to={name(pendingMove.toId)}
+            onDone={pop}
+          />
+        )
+      }
+      case 'savingsTopUpPin':
+        return (
+          <PinEntry
+            title=""
+            onBack={pop}
+            onSuccess={() => {
+              const { potId, amount } = pendingTopUp
+              setPots((list) =>
+                list.map((p) =>
+                  p.id === potId
+                    ? { ...p, balance: p.balance + amount, activity: [{ id: Date.now(), title: 'Top Up', amount, at: new Date() }, ...p.activity] }
+                    : p,
+                ),
+              )
+              setSavingsWallet((w) => w - amount)
+              // The PIN is spent: the success page takes its place.
+              navigate('forward', (st) => [...st.slice(0, -1), 'savingsTopUpDone'])
+            }}
+          />
+        )
+      case 'savingsTopUpDone':
+        // Done returns to whichever dashboard the top up started from.
+        return <SavingsTopUpSuccess amount={pendingTopUp.amount} onDone={pop} />
+      case 'savingsGoalNew':
+        return (
+          <SavingsCreateGoal
+            // Back from the PIN, the details are still filled in.
+            initial={pendingGoal}
+            onBack={pop}
+            onConfirm={(plan) => {
+              setPendingGoal(plan)
+              setGoalFromMove(false)
+              push('savingsGoalPin')
+            }}
+          />
+        )
+      case 'savingsGoalPin':
+        return (
+          <PinEntry
+            title=""
+            onBack={pop}
+            onSuccess={(result) => {
+              const ok = result !== 'failed'
+              setGoalCreated(ok)
+              if (ok && pendingGoal) {
+                const goal = pendingGoal
+                // An auto save set while creating the goal starts running with it.
+                const autoSave = goal.autoSave ? { ...goal.autoSave, status: 'running' as const } : undefined
+                setPots((list) => [...list, { id: `goal-${Date.now()}`, name: goal.name, balance: 0, activity: [], goal, autoSave }])
+              }
+              // The goal screens and PIN are spent: the result takes their place.
+              // Made inside Move Money, the result sits over the pot it came from.
+              if (goalFromMove) navigate('forward', (st) => [...st.slice(0, -1), 'savingsGoalDone'])
+              else navigate('forward', () => ['home', 'savingsHome', 'savingsGoalDone'])
+            }}
+          />
+        )
+      case 'savingsGoalDone':
+        return pendingGoal ? (
+          <SavingsGoalResult
+            created={goalCreated}
+            target={pendingGoal.target}
+            name={pendingGoal.name}
+            onDone={() => {
+              // Back to Move Money, where To can now pick the new pot.
+              if (goalFromMove) setReopenMove(true)
+              pop()
+            }}
+          />
+        ) : null
       case 'more':
         return (
           <More
@@ -631,6 +975,8 @@ export default function App() {
     ? 'login'
     : SETTINGS_SCREENS.includes(current)
     ? 'settings'
+    : current.startsWith('savings')
+    ? 'savings'
     : current.startsWith('passcode')
     ? 'passcode'
     : current === 'welcome' || current === 'obResume' || ONBOARDING_ORDER.some((o) => o.screen === current)
@@ -676,6 +1022,15 @@ export default function App() {
     else if (f === 'passcode') navigate('present', () => ['home', 'passcodePrompt'])
     else if (f === 'login') navigate('dismiss', () => ['login'])
     else if (f === 'settings') navigate('tab', () => ['more'])
+    else if (f === 'savings') {
+      setSavingsCreated(false)
+      setPots([SAVE_ANYTIME])
+      setPendingGoal(null)
+      setGoalFromMove(false)
+      setReopenMove(false)
+      setSavingsWallet(SAVINGS_WALLET.balance)
+      navigate('forward', () => ['home', 'savingsIntro'])
+    }
     else finish()
   }
 
@@ -789,11 +1144,12 @@ export default function App() {
    A dropdown of flows. Picking one jumps to the start of that flow.
    ──────────────────────────────────────────────────────────── */
 
-type Flow = 'onboarding' | 'transfer' | 'passcode' | 'login' | 'settings'
+type Flow = 'onboarding' | 'transfer' | 'passcode' | 'login' | 'settings' | 'savings'
 
 const FLOWS: { id: Flow; label: string; hint: string }[] = [
   { id: 'onboarding', label: 'Onboarding', hint: 'Sign-up, from Welcome' },
   { id: 'transfer', label: 'Transfer', hint: 'Send money, from Home' },
+  { id: 'savings', label: 'Savings', hint: 'Mudarabah savings · PIN 0000 (2222 fails any savings action)' },
   { id: 'passcode', label: 'Passcode', hint: 'Set up a passcode' },
   { id: 'login', label: 'Login', hint: 'Passcode 135790, or the one you set' },
   { id: 'settings', label: 'Settings', hint: 'Change or reset passcode · password Parkway@123' },

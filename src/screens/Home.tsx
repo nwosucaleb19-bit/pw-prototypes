@@ -3,7 +3,7 @@ import ProfilePic from '../assets/figma/avatar-marcus.png'
 import { useState, type ReactNode } from 'react'
 import HelpIcon from '../assets/figma/help-icon.svg'
 import Bell from '../assets/figma/bell.svg'
-import IconLoans from '../assets/figma/action-loans.svg'
+import IconSavings from '../assets/figma/savings/action-savings.svg'
 import IconBank from '../assets/figma/action-bank.svg'
 import IconDeposit from '../assets/figma/action-deposit.svg'
 import IconTransfer from '../assets/figma/action-transfer.svg'
@@ -22,6 +22,7 @@ import BannerBankAccounts from '../assets/figma/banner-bank-accounts.png'
 
 type Props = {
   onOpenTransfer: () => void
+  onOpenSavings: () => void
   /** The More tab in the bottom nav: settings. */
   onOpenMore: () => void
 }
@@ -31,6 +32,8 @@ type QuickAction = {
   icon: string
   bg: string
   onClick?: () => void
+  /** Icon size, when it isn't the usual 26px. */
+  iconClass?: string
 }
 
 type Txn = {
@@ -56,9 +59,9 @@ const QUICK_ACTIONS = [
   { label: 'Betting',   icon: IconBasketball, bg: '#FAFAFA', badge: null },
 ] as const
 
-export default function Home({ onOpenTransfer, onOpenMore }: Props) {
+export default function Home({ onOpenTransfer, onOpenSavings, onOpenMore }: Props) {
   const actions: QuickAction[] = [
-    { label: 'Loans',         icon: IconLoans,    bg: '#FEEAE1' },
+    { label: 'Savings',       icon: IconSavings,  bg: '#FEEAE1', onClick: onOpenSavings, iconClass: 'size-6 translate-x-[0.88px]' },
     { label: 'Bank Accounts', icon: IconBank,     bg: '#FAF1D2' },
     { label: 'Deposit',       icon: IconDeposit,  bg: '#EFEFEF' },
     { label: 'Transfer',      icon: IconTransfer, bg: '#FDD5C4', onClick: onOpenTransfer },
@@ -134,7 +137,7 @@ export default function Home({ onOpenTransfer, onOpenMore }: Props) {
                   className="size-[60px] rounded-[8px] flex items-center justify-center transition-transform group-active:scale-95"
                   style={{ background: a.bg }}
                 >
-                  <img src={a.icon} alt="" className="size-[26px]" />
+                  <img src={a.icon} alt="" className={a.iconClass ?? 'size-[26px]'} />
                 </div>
                 <span className="font-manrope font-semibold text-[10px] text-parkway-grey01">
                   {a.label}

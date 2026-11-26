@@ -11,6 +11,10 @@ type Props = {
   dismissOnBackdrop?: boolean
   showGrabber?: boolean
   padding?: string
+  /** A fixed sheet height (still capped by maxHeight). */
+  height?: string
+  /** Sheet colour; white by default. */
+  background?: string
 }
 
 export default function BottomSheet({
@@ -21,6 +25,8 @@ export default function BottomSheet({
   dismissOnBackdrop = true,
   showGrabber = true,
   padding = 'px-5 pt-3 pb-10',
+  height,
+  background = '#FFFFFF',
 }: Props) {
   const [mounted, setMounted] = useState(open)
   const [shown, setShown] = useState(false)
@@ -53,9 +59,11 @@ export default function BottomSheet({
         onClick={() => dismissOnBackdrop && onClose()}
       />
       <div
-        className={`absolute bottom-0 left-0 right-0 bg-white rounded-t-[20px] ${padding} flex flex-col will-change-transform`}
+        className={`absolute bottom-0 left-0 right-0 rounded-t-[20px] ${padding} flex flex-col will-change-transform`}
         style={{
           maxHeight,
+          height,
+          background,
           transform: shown ? 'translate3d(0,0,0)' : 'translate3d(0,100%,0)',
           transition: `transform ${DURATION_MS}ms ${EASE}`,
           boxShadow: '0 -10px 20px rgba(0,0,0,0.15)',

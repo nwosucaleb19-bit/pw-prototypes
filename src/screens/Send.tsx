@@ -8,7 +8,7 @@ import SoftText from '../components/motion/SoftText'
 import NarrationSuggestions from '../components/NarrationSuggestions'
 import { RecipientAvatar, type Recipient } from './Transfer'
 import IconInfo from '../assets/figma/icon-info-outline.svg'
-import CheckGroup from '../assets/check-group.svg'
+import AmountPresets from '../components/AmountPresets'
 import { BANK_BY_CODE } from '../data/banks'
 import { useIsMobile } from '../hooks/useIsMobile'
 
@@ -375,27 +375,7 @@ export default function Send({ recipient, onBack, onProceedToPin }: Props) {
             </div>
             <div className="w-full h-px bg-[#EFEFEF]" />
 
-            {/* Preset grid */}
-            <div className="w-full grid grid-cols-3 gap-[13px]">
-              {PRESETS.map((p) => {
-                const selected = selectedPreset === p
-                return (
-                  <button
-                    key={p}
-                    type="button"
-                    onClick={() => handlePresetTap(p)}
-                    className={`relative h-[33px] rounded-[10px] border font-manrope font-bold text-[12px] tracking-[-0.12px] overflow-hidden transition-all active:scale-[0.97] ${
-                      selected
-                        ? 'border-parkway-tangerine01/40 bg-[#F9956B]/10 text-[#464646]'
-                        : 'border-[#9797974D] bg-white text-[#464646] hover:border-parkway-tangerine01/60'
-                    }`}
-                  >
-                    ₦{p.toLocaleString('en-NG')}
-                    <ChipCheck on={selected} />
-                  </button>
-                )
-              })}
-            </div>
+            <AmountPresets presets={PRESETS} selected={selectedPreset} onPick={handlePresetTap} />
           </div>
         </section>
 
@@ -540,25 +520,6 @@ export default function Send({ recipient, onBack, onProceedToPin }: Props) {
 }
 
 /** The corner check on a selected chip: grows from its corner, leaves the same way. */
-function ChipCheck({ on }: { on: boolean }) {
-  return (
-    <img
-      src={CheckGroup}
-      alt=""
-      aria-hidden
-      className="pointer-events-none absolute top-0 right-0 h-[20.8px] w-[28.5px]"
-      style={{
-        opacity: on ? 1 : 0,
-        transform: on ? 'scale(1)' : 'scale(0.4)',
-        transformOrigin: 'top right',
-        transition: on
-          ? 'opacity 160ms ease, transform 320ms var(--ease-pop)'
-          : 'opacity 140ms ease, transform 200ms var(--ease-arrive)',
-      }}
-    />
-  )
-}
-
 function bankDisplayName(r: Recipient): string {
   if (r.bankCode === 'parkway') return 'Parkway Projects'
   return BANK_BY_CODE[r.bankCode].name + (r.bankCode === 'zenith' ? ' PLC' : '')

@@ -163,6 +163,29 @@ body {
 }
 .rise-in { animation: riseIn 640ms var(--ease-arrive) both; animation-delay: var(--d, 0ms); }
 
+/* Steps inside one screen: the next step comes in from the side it lies on. */
+@keyframes stepFromRight { from { opacity: 0; transform: translate3d(28px, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes stepFromLeft  { from { opacity: 0; transform: translate3d(-28px, 0, 0); } to { opacity: 1; transform: none; } }
+.step-from-right { animation: stepFromRight 360ms var(--ease-arrive) both; }
+.step-from-left  { animation: stepFromLeft 360ms var(--ease-arrive) both; }
+
+/* Centred dialogs (the date picker): a fade over a dimmed screen. */
+@keyframes dialogIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+
+/* The dark warning at the top: drops in, then lifts away before it unmounts. */
+@keyframes topAlert {
+  0%   { opacity: 0; transform: translate3d(0, -16px, 0); }
+  10%  { opacity: 1; transform: none; }
+  88%  { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translate3d(0, -8px, 0); }
+}
+.top-alert-in { animation: topAlert 2600ms var(--ease-arrive) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .step-from-right, .step-from-left { animation: softIn 200ms ease both; }
+  .top-alert-in { animation: none; }
+}
+
 /* Onboarding stepper: the newly reached segment fills from the left. */
 @keyframes segFill { from { width: 0%; } to { width: 100%; } }
 
