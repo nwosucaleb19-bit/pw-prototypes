@@ -51,6 +51,7 @@ import SavingsGoalResult from './screens/savings/SavingsGoalResult'
 import SavingsMoveResult from './screens/savings/SavingsMoveResult'
 import SavingsWithdrawResult from './screens/savings/SavingsWithdrawResult'
 import SavingsResult from './screens/savings/SavingsResult'
+import SavingsHistory from './screens/savings/SavingsHistory'
 import type { AutoSave, AutoSaveAction, AutoSavePlanInput } from './components/savings/autoSave'
 import type { SavingsActivity } from './components/savings/SavingsUI'
 import { type GoalPlan, expectedProfit } from './components/savings/goal'
@@ -83,6 +84,8 @@ type Screen =
   | 'savingsWithdrawPin' | 'savingsWithdrawDone'
   // Auto save: set up, pause, resume or cancel, each behind the PIN, then the result
   | 'savingsAutoSavePin' | 'savingsAutoSaveDone'
+  // Every pot's transactions, filters and receipts, and statements
+  | 'savingsHistory'
 
 /** Chrome colours around the screen (status bar + home indicator) per screen. */
 const CHROME: Partial<Record<Screen, { top: string; bottom: string; dark?: boolean }>> = {
@@ -115,6 +118,7 @@ const CHROME: Partial<Record<Screen, { top: string; bottom: string; dark?: boole
   savingsWithdrawDone: { top: '#FBFBFB', bottom: '#FBFBFB' },
   savingsAutoSavePin: { top: '#FFFFFF', bottom: '#FBFBFB' },
   savingsAutoSaveDone: { top: '#FBFBFB', bottom: '#FBFBFB' },
+  savingsHistory: { top: '#FFFFFF', bottom: '#FBFBFB' },
 }
 const DEFAULT_CHROME = { top: '#FAFAFA', bottom: '#FAFAFA', dark: false }
 
@@ -139,6 +143,59 @@ const SAVINGS_WALLET = { balance: 300000, account: '9079208829' }
 /** A savings pot: Save Anytime, or a goal with its plan. */
 type SavingsPotState = { id: string; name: string; balance: number; activity: SavingsActivity[]; goal?: GoalPlan; autoSave?: AutoSave }
 const SAVE_ANYTIME: SavingsPotState = { id: 'anytime', name: 'Save Anytime', balance: 0, activity: [] }
+
+/** The email Statement fills in for the demo account. */
+const SAVINGS_EMAIL = 'caleb@gmail.com'
+
+/**
+ * Review shortcut (?start=history): a saver a few months in, with the pots
+ * from Figma 36879:22195 and profit credited on each 1st, so History has
+ * every kind of transaction to show.
+ */
+function demoSavingsPots(now = new Date()): SavingsPotState[] {
+  const day = (monthsAgo: number, date: number, h: number, m: number) =>
+    new Date(now.getFullYear(), now.getMonth() - monthsAgo, date, h, m, 41)
+  // Profit is credited on the 1st: 10% tax off the gross.
+  const profit = (id: number, monthsAgo: number, balanceBefore: number, gross: number): SavingsActivity => {
+    const net = Math.round(gross * 0.9 * 100) / 100
+    return { id, title: 'Profit Earned', amount: net, at: day(monthsAgo, 1, 0, 5), profit: { balanceBefore, gross } }
+  }
+  const rent: GoalPlan = {
+    category: 'rent',
+    name: 'Rent for 2027',
+    target: 500000,
+    targetDate: new Date(now.getFullYear() + 1, 2, 1),
+    autoSave: null,
+  }
+  return [
+    {
+      id: 'anytime',
+      name: 'Save Anytime',
+      balance: 20000,
+      activity: [
+        { id: 9, title: 'Top Up', amount: 5000, at: day(0, 12, 9, 42), status: 'failed' },
+        // Withdrawals only come out of Save Anytime (or a goal that's met its target).
+        { id: 10, title: 'Withdrawal', amount: -2500, at: day(0, 2, 10, 15), status: 'pending' },
+        { id: 8, title: 'Move Funds', amount: -10000, at: day(0, 6, 18, 20) },
+        profit(7, 0, 29672.4, 364),
+        profit(5, 1, 29341.5, 367.66),
+        { id: 4, title: 'Top Up', amount: 25000, at: day(2, 14, 21, 42) },
+        { id: 3, title: 'Top Up', amount: 4341.5, at: day(2, 3, 11, 30) },
+      ],
+    },
+    {
+      id: 'goal-rent',
+      name: 'Rent for 2027',
+      balance: 100000,
+      goal: rent,
+      activity: [
+        { id: 8, title: 'Move Funds', amount: 10000, at: day(0, 6, 18, 20) },
+        profit(6, 0, 91640, 1124.4),
+        { id: 2, title: 'Top Up', amount: 90000, at: day(1, 19, 8, 3) },
+      ],
+    },
+  ]
+}
 
 /** Screens the Flow menu files under Settings. */
 const SETTINGS_SCREENS: Screen[] = ['more', 'security', 'changeCurrent', 'changeNew', 'changeConfirm', 'changeOtp', 'resetPassword']
@@ -194,6 +251,7 @@ function initialStack(): Screen[] {
     if (p.get('start') === 'savings') return ['home', 'savingsIntro']
     // Review shortcut: straight into Create a Goal, the wallet already made.
     if (p.get('start') === 'goal') return ['home', 'savingsHome', 'savingsGoalNew']
+    if (p.get('start') === 'history') return ['home', 'savingsHome', 'savingsHistory']
   } catch {
     /* ignore */
   }
@@ -297,7 +355,7 @@ export default function App() {
   const [savingsCreated, setSavingsCreated] = useState(() => initialStack().includes('savingsHome'))
   // Pots: Save Anytime, then the goals made. Each is ₦0.00 until its first
   // top up; top ups come from the wallet.
-  const [pots, setPots] = useState<SavingsPotState[]>([SAVE_ANYTIME])
+  const [pots, setPots] = useState<SavingsPotState[]>(() => (initialStack().includes('savingsHistory') ? demoSavingsPots() : [SAVE_ANYTIME]))
   const [openPotId, setOpenPotId] = useState('anytime')
   const [savingsWallet, setSavingsWallet] = useState(SAVINGS_WALLET.balance)
   const [pendingTopUp, setPendingTopUp] = useState({ potId: 'anytime', amount: 0 })
@@ -590,7 +648,8 @@ export default function App() {
         return (
           <SavingsDashboard
             totalSaved={pots.reduce((sum, p) => sum + p.balance, 0)}
-            totalProfit={0}
+            // Profit credited so far, after tax.
+            totalProfit={pots.reduce((sum, p) => sum + p.activity.reduce((t, a) => t + (a.profit && a.status !== 'failed' ? a.amount : 0), 0), 0)}
             monthProfit={0}
             pots={pots}
             onBack={pop}
@@ -606,8 +665,11 @@ export default function App() {
               setPendingGoal(null)
               push('savingsGoalNew')
             }}
+            onOpenHistory={() => push('savingsHistory')}
           />
         )
+      case 'savingsHistory':
+        return <SavingsHistory pots={pots} email={SAVINGS_EMAIL} onBack={pop} />
       case 'savingsPot': {
         const pot = pots.find((p) => p.id === openPotId) ?? pots[0]
         return (

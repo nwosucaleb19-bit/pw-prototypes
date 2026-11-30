@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import HeaderBar from '../components/HeaderBar'
+import { PillTab, PillTabs } from '../components/PillTabs'
 import CaretRight from '../assets/figma/caret-right.svg'
 import ParkwayLogoOrange from '../assets/figma/parkway-logo-orange.svg'
 import {
@@ -64,14 +65,14 @@ export default function RecentsBeneficiaries({
 
       <div className="flex-1 min-h-0 overflow-y-auto hide-scrollbar px-4 pt-5 pb-6">
         {/* Pill tabs */}
-        <div className="h-[48px] bg-[#f5f4f4] rounded-full p-1 flex">
+        <PillTabs>
           <PillTab active={tab === 'recents'} onClick={() => setTab('recents')}>
             Recents
           </PillTab>
           <PillTab active={tab === 'beneficiaries'} onClick={() => setTab('beneficiaries')}>
             Beneficiaries
           </PillTab>
-        </div>
+        </PillTabs>
 
         {/* List */}
         <div className="mt-3 space-y-3">
@@ -91,30 +92,6 @@ export default function RecentsBeneficiaries({
         </div>
       </div>
     </div>
-  )
-}
-
-function PillTab({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean
-  onClick: () => void
-  children: React.ReactNode
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`flex-1 h-[40px] rounded-full flex items-center justify-center transition-all ${
-        active ? 'bg-white border border-parkway-tangerine04' : 'bg-transparent'
-      }`}
-    >
-      <span className="font-manrope font-semibold text-[14px] text-black">
-        {children}
-      </span>
-    </button>
   )
 }
 

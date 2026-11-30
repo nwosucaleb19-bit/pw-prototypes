@@ -102,13 +102,33 @@ export function SavingsHeaderArc() {
   )
 }
 
-export type SavingsActivity = { id: number; title: string; amount: number; at: Date }
+export type ActivityStatus = 'successful' | 'pending' | 'failed'
+
+export type SavingsActivity = {
+  id: number
+  /** "Top Up", "Move Funds", "Withdrawal" or "Profit Earned". */
+  title: string
+  amount: number
+  at: Date
+  /** Successful unless set. */
+  status?: ActivityStatus
+  /** Profit Earned only: the pot's balance before it, and the profit before 10% tax. */
+  profit?: { balanceBefore: number; gross: number }
+}
+
+/** The status badge on an activity row: green, amber or red. */
+export const STATUS_BADGE: Record<ActivityStatus, { label: string; bg: string; fg: string }> = {
+  successful: { label: 'Successful', bg: '#EBFAE5', fg: '#44AC21' },
+  pending: { label: 'Pending', bg: '#FFEFE0', fg: '#FF7A00' },
+  failed: { label: 'Failed', bg: '#FFEBEB', fg: '#D94141' },
+}
 
 const activityDate = (d: Date) =>
   `${d.toLocaleString('en-US', { month: 'long' })} ${d.getDate()}, ${d.toLocaleString('en-US', { hour: 'numeric', minute: '2-digit' })}`
 
-/** One line of a pot's Recent Activities. */
+/** One line of a pot's Recent Activities, and of the savings History. */
 export function ActivityRow({ a, hidden = false }: { a: SavingsActivity; hidden?: boolean }) {
+  const badge = STATUS_BADGE[a.status ?? 'successful']
   return (
     <div className="flex w-full items-center gap-4">
       <span className="flex shrink-0 rounded-[32px] bg-[#FEF1EB] p-2">
@@ -116,13 +136,21 @@ export function ActivityRow({ a, hidden = false }: { a: SavingsActivity; hidden?
       </span>
       <span className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
         <span className="font-manrope font-semibold text-[14px] leading-normal text-parkway-grey01">{a.title}</span>
-        <span className="rounded-[4px] bg-[#EBFAE5] px-1 py-0.5 font-manrope font-medium text-[10px] leading-4 tracking-[-0.25px] text-[#44AC21]">
-          Successful
+        <span
+          className="rounded-[4px] px-1 py-0.5 font-manrope font-medium text-[10px] leading-4 tracking-[-0.25px]"
+          style={{ background: badge.bg, color: badge.fg }}
+        >
+          {badge.label}
         </span>
       </span>
       <span className="flex shrink-0 flex-col items-end gap-0.5">
         {/* Money out (a move to another pot) is red, as in Figma 36907:26193. */}
-        <span className={`font-manrope font-semibold text-[14px] leading-normal tabular-nums ${a.amount < 0 ? 'text-[#FF0000]' : 'text-[#6BC127]'}`}>
+        {/* A failed one moved nothing: grey, not green or red. */}
+        <span
+          className={`font-manrope font-semibold text-[14px] leading-normal tabular-nums ${
+            a.status === 'failed' ? 'text-parkway-grey02' : a.amount < 0 ? 'text-[#FF0000]' : 'text-[#6BC127]'
+          }`}
+        >
           {hidden
             ? '****'
             : a.amount < 0
@@ -145,6 +173,39 @@ const HOW_STEPS = [
     'Withdraw to your Parkway wallet from the 1st to the 3rd of each month. You can schedule a withdrawal anytime.',
   ],
 ]
+
+/** "What is a Pot?" (Figma 37618:14106), from the ? beside ACTIVE POTS. */
+export function WhatIsAPotSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return (
+    <BottomSheet open={open} onClose={onClose} showGrabber={false} padding="px-5 pt-8 pb-10">
+      <div className="flex flex-col items-center gap-4 overflow-y-auto hide-scrollbar">
+        <div className="flex flex-col items-center gap-2">
+          <span className="flex size-10 items-center justify-center rounded-[21.818px] bg-[#FFF0EA]">
+            <img src={IconQuestionMark} alt="" className="size-6" />
+          </span>
+          <h2 className="text-center font-display font-medium text-[20px] leading-normal text-parkway-grey01">What is a Pot?</h2>
+        </div>
+        <div className="w-full font-manrope font-normal text-[14px] leading-[1.8] tracking-[-0.14px] text-parkway-grey09">
+          <p>
+            A pot is a place to keep part of your savings. Every saver has a <b className="font-bold">Save Anytime</b> pot for flexible
+            saving, and you can create up to 10 goal pots for things like rent, school fees or Hajj.
+          </p>
+          <p>
+            All your pots earn profit together, based on your total savings, and you can move money only from your save anytime pot to
+            your goal pot anytime.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          className="h-12 w-full shrink-0 rounded-[8px] bg-parkway-tangerine01 font-manrope font-semibold text-[14px] leading-[1.8] text-white active:scale-[0.98] transition-transform"
+        >
+          Got it
+        </button>
+      </div>
+    </BottomSheet>
+  )
+}
 
 /** "How Mudarabah Savings Works" (Figma 37209:22370), from the ? beside Total Saved. */
 export function HowSavingsWorksSheet({ open, onClose }: { open: boolean; onClose: () => void }) {

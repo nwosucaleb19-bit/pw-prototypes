@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { HowSavingsWorksSheet, Layer, SavingsHeaderArc, SavingsPartners, naira } from '../../components/savings/SavingsUI'
+import { HowSavingsWorksSheet, Layer, SavingsHeaderArc, SavingsPartners, WhatIsAPotSheet, naira } from '../../components/savings/SavingsUI'
 import { GOAL_CATEGORIES, type GoalCategoryId } from '../../components/savings/goal'
 import WithdrawSheet from '../../components/savings/WithdrawSheet'
 import { useToast } from '../../onboarding/ui'
@@ -43,6 +43,8 @@ type Props = {
   onBack: () => void
   onOpenPot: (id: string) => void
   onCreateGoal: () => void
+  /** Every pot's transactions, and statements. */
+  onOpenHistory: () => void
   /** A confirmed withdrawal from one pot to the spending wallet, ready for the PIN. */
   onWithdraw: (potId: string, amount: number) => void
 }
@@ -89,10 +91,12 @@ export default function SavingsDashboard({
   onBack,
   onOpenPot,
   onCreateGoal,
+  onOpenHistory,
   onWithdraw,
 }: Props) {
   const [hidden, setHidden] = useState(false)
   const [howOpen, setHowOpen] = useState(false)
+  const [potInfoOpen, setPotInfoOpen] = useState(false)
   const [withdrawOpen, setWithdrawOpen] = useState(false)
   const toast = useToast()
   const soon = (what: string) => () => toast.show(`${what} isn’t part of this prototype yet`)
@@ -250,8 +254,18 @@ export default function SavingsDashboard({
           {/* Active pots */}
           <section className="flex w-full flex-col gap-4 rise-in" style={{ ['--d' as string]: '180ms' }}>
             <div className="flex items-center justify-between">
-              <p className="font-manrope font-normal text-[11px] leading-normal text-[#5D5D5D]">ACTIVE POTS</p>
-              <button type="button" onClick={soon('Savings history')} className="flex items-center gap-1 active:opacity-60">
+              <div className="flex items-center gap-1.5">
+                <p className="font-manrope font-normal text-[11px] leading-normal text-[#5D5D5D]">ACTIVE POTS</p>
+                <button
+                  type="button"
+                  aria-label="What is a pot?"
+                  onClick={() => setPotInfoOpen(true)}
+                  className="size-4 active:scale-90 transition-transform"
+                >
+                  <img src={Question} alt="" className="size-4" />
+                </button>
+              </div>
+              <button type="button" onClick={onOpenHistory} className="flex items-center gap-1 active:opacity-60">
                 <img src={History} alt="" className="size-[18px]" />
                 <span className="font-manrope font-medium text-[14px] leading-normal tracking-[-0.14px] text-parkway-tangerine01">History</span>
               </button>
@@ -296,6 +310,7 @@ export default function SavingsDashboard({
       {toast.el}
 
       <HowSavingsWorksSheet open={howOpen} onClose={() => setHowOpen(false)} />
+      <WhatIsAPotSheet open={potInfoOpen} onClose={() => setPotInfoOpen(false)} />
 
       <WithdrawSheet
         open={withdrawOpen}

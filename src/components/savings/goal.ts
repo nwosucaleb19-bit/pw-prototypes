@@ -115,6 +115,12 @@ function ordinal(n: number) {
   return `${n}${['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`
 }
 
+/** 31st Jan, 11:30:56 AM: a transaction's date and time on its receipt. */
+export function receiptDateTime(d: Date) {
+  const h = d.getHours() % 12 || 12
+  return `${ordinal(d.getDate())} ${MONTHS_SHORT[d.getMonth()]}, ${h}:${pad(d.getMinutes())}:${pad(d.getSeconds())} ${d.getHours() < 12 ? 'AM' : 'PM'}`
+}
+
 /** 3rd Dec 2026 */
 export function longDate(d: Date) {
   return `${ordinal(d.getDate())} ${MONTHS_SHORT[d.getMonth()]} ${d.getFullYear()}`

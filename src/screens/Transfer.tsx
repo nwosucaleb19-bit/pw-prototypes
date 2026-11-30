@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import HeaderBar from '../components/HeaderBar'
+import { PillTab, PillTabs } from '../components/PillTabs'
 import TileParkway from '../assets/figma/tile-parkway.svg'
 import TileBank from '../assets/figma/tile-bank.svg'
 import TileInvoice from '../assets/figma/tile-invoice.svg'
@@ -70,10 +71,10 @@ export default function Transfer({ onBack, onPickRecipient, onOpenToBank, onOpen
           <DestinationTile icon={TileInvoice} label="To Invoice" selected={destination === 'invoice'} onClick={() => chooseDestination('invoice')} />
         </div>
 
-        <div className="mt-7 h-[48px] bg-[#f5f4f4] rounded-full p-1 flex">
+        <PillTabs className="mt-7">
           <PillTab active={tab === 'recents'} onClick={() => setTab('recents')}>Recents</PillTab>
           <PillTab active={tab === 'beneficiaries'} onClick={() => setTab('beneficiaries')}>Beneficiaries</PillTab>
-        </div>
+        </PillTabs>
 
         <div className="mt-3 bg-parkway-grey06 border border-parkway-grey04 rounded-[4px] px-4 py-[14px] flex items-center gap-2.5">
           <img src={MagnifyingGlass} alt="" className="size-[14px]" />
@@ -111,20 +112,6 @@ function DestinationTile({ icon, label, selected, onClick }: { icon: string; lab
     >
       <img src={icon} alt="" className="size-[18px]" />
       <span className="font-manrope font-semibold text-[12px] text-black leading-[1.415]">{label}</span>
-    </button>
-  )
-}
-
-function PillTab({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`flex-1 h-[40px] rounded-full flex items-center justify-center transition-all ${
-        active ? 'bg-white border border-parkway-tangerine04' : 'bg-transparent'
-      }`}
-    >
-      <span className="font-manrope font-semibold text-[14px] text-black">{children}</span>
     </button>
   )
 }
