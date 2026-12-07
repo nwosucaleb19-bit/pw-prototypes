@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { HowSavingsWorksSheet, Layer, SavingsHeaderArc, SavingsPartners, WhatIsAPotSheet, naira } from '../../components/savings/SavingsUI'
 import { GOAL_CATEGORIES, type GoalCategoryId } from '../../components/savings/goal'
 import WithdrawSheet from '../../components/savings/WithdrawSheet'
+import TopUpSheet from '../../components/savings/TopUpSheet'
+import { GOALS_ENABLED } from '../../components/savings/features'
 import { useToast } from '../../onboarding/ui'
 import BackArrow from '../../assets/figma/back-arrow.svg'
 import HelpIcon from '../../assets/figma/help-icon.svg'
@@ -45,6 +47,11 @@ type Props = {
   onCreateGoal: () => void
   /** Every pot's transactions, and statements. */
   onOpenHistory: () => void
+  /** Money in the Parkway wallet that pays for a top up, and its account. */
+  walletBalance: number
+  walletAccount: string
+  /** Save Anytime only: Add tops up Save Anytime, ready for the PIN. */
+  onTopUp: (amount: number) => void
   /** A confirmed withdrawal from one pot to the spending wallet, ready for the PIN. */
   onWithdraw: (potId: string, amount: number) => void
 }
@@ -92,23 +99,31 @@ export default function SavingsDashboard({
   onOpenPot,
   onCreateGoal,
   onOpenHistory,
+  walletBalance,
+  walletAccount,
+  onTopUp,
   onWithdraw,
 }: Props) {
   const [hidden, setHidden] = useState(false)
   const [howOpen, setHowOpen] = useState(false)
   const [potInfoOpen, setPotInfoOpen] = useState(false)
   const [withdrawOpen, setWithdrawOpen] = useState(false)
+  const [topUpOpen, setTopUpOpen] = useState(false)
   const toast = useToast()
   const soon = (what: string) => () => toast.show(`${what} isn’t part of this prototype yet`)
   const mask = (s: string) => (hidden ? '****' : s)
 
-  const actions = [
-    // Add a Goal starts a new pot, like the banner's Create a goal.
-    { label: 'Add a Goal', icon: PlusCircle, onClick: onCreateGoal },
-    { label: 'Move', icon: ArrowsLeftRight, onClick: soon('Moving money') },
-    // Pick the pot to withdraw from: Save Anytime, or a goal that has met its target.
-    { label: 'Withdraw', icon: ArrowFatLineDown, onClick: () => setWithdrawOpen(true) },
-  ]
+  const withdraw = { label: 'Withdraw', icon: ArrowFatLineDown, onClick: () => setWithdrawOpen(true) }
+  const actions = GOALS_ENABLED
+    ? [
+        // Add a Goal starts a new pot, like the banner's Create a goal.
+        { label: 'Add a Goal', icon: PlusCircle, onClick: onCreateGoal },
+        { label: 'Move', icon: ArrowsLeftRight, onClick: soon('Moving money') },
+        // Pick the pot to withdraw from: Save Anytime, or a goal that has met its target.
+        withdraw,
+      ]
+    : // Save Anytime only (Figma 37618:14106 without Move): Add tops it up.
+      [{ label: 'Add', icon: PlusCircle, onClick: () => setTopUpOpen(true) }, withdraw]
 
   return (
     <div className="relative h-full w-full bg-parkway-grey06 flex flex-col overflow-hidden">
@@ -216,6 +231,7 @@ export default function SavingsDashboard({
           </div>
 
           {/* Create a Savings Goal */}
+          {GOALS_ENABLED && (
           <div
             className="relative h-[107px] w-full shrink-0 overflow-hidden rounded-[8px] bg-[#F9F1D2] rise-in"
             style={{ ['--d' as string]: '120ms' }}
@@ -250,12 +266,14 @@ export default function SavingsDashboard({
               </button>
             </div>
           </div>
+          )}
 
           {/* Active pots */}
           <section className="flex w-full flex-col gap-4 rise-in" style={{ ['--d' as string]: '180ms' }}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
                 <p className="font-manrope font-normal text-[11px] leading-normal text-[#5D5D5D]">ACTIVE POTS</p>
+                {GOALS_ENABLED && (
                 <button
                   type="button"
                   aria-label="What is a pot?"
@@ -264,6 +282,7 @@ export default function SavingsDashboard({
                 >
                   <img src={Question} alt="" className="size-4" />
                 </button>
+                )}
               </div>
               <button type="button" onClick={onOpenHistory} className="flex items-center gap-1 active:opacity-60">
                 <img src={History} alt="" className="size-[18px]" />
@@ -311,6 +330,16 @@ export default function SavingsDashboard({
 
       <HowSavingsWorksSheet open={howOpen} onClose={() => setHowOpen(false)} />
       <WhatIsAPotSheet open={potInfoOpen} onClose={() => setPotInfoOpen(false)} />
+      <TopUpSheet
+        open={topUpOpen}
+        onClose={() => setTopUpOpen(false)}
+        walletBalance={walletBalance}
+        walletAccount={walletAccount}
+        onConfirm={(amount) => {
+          setTopUpOpen(false)
+          onTopUp(amount)
+        }}
+      />
 
       <WithdrawSheet
         open={withdrawOpen}

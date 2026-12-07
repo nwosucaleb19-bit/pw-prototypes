@@ -52,6 +52,7 @@ import SavingsMoveResult from './screens/savings/SavingsMoveResult'
 import SavingsWithdrawResult from './screens/savings/SavingsWithdrawResult'
 import SavingsResult from './screens/savings/SavingsResult'
 import SavingsHistory from './screens/savings/SavingsHistory'
+import { GOALS_ENABLED } from './components/savings/features'
 import type { AutoSave, AutoSaveAction, AutoSavePlanInput } from './components/savings/autoSave'
 import type { SavingsActivity } from './components/savings/SavingsUI'
 import { type GoalPlan, expectedProfit } from './components/savings/goal'
@@ -153,8 +154,11 @@ const SAVINGS_EMAIL = 'caleb@gmail.com'
  * every kind of transaction to show.
  */
 function demoSavingsPots(now = new Date()): SavingsPotState[] {
-  const day = (monthsAgo: number, date: number, h: number, m: number) =>
-    new Date(now.getFullYear(), now.getMonth() - monthsAgo, date, h, m, 41)
+  // A day of the month that hasn't come yet falls in the month before.
+  const day = (monthsAgo: number, date: number, h: number, m: number) => {
+    const d = new Date(now.getFullYear(), now.getMonth() - monthsAgo, date, h, m, 41)
+    return d > now ? new Date(d.getFullYear(), d.getMonth() - 1, date, h, m, 41) : d
+  }
   // Profit is credited on the 1st: 10% tax off the gross.
   const profit = (id: number, monthsAgo: number, balanceBefore: number, gross: number): SavingsActivity => {
     const net = Math.round(gross * 0.9 * 100) / 100
@@ -167,7 +171,7 @@ function demoSavingsPots(now = new Date()): SavingsPotState[] {
     targetDate: new Date(now.getFullYear() + 1, 2, 1),
     autoSave: null,
   }
-  return [
+  const pots: SavingsPotState[] = [
     {
       id: 'anytime',
       name: 'Save Anytime',
@@ -195,6 +199,10 @@ function demoSavingsPots(now = new Date()): SavingsPotState[] {
       ],
     },
   ]
+  // Save Anytime only: no goal, and so nothing moved between pots.
+  return GOALS_ENABLED
+    ? pots
+    : pots.filter((p) => !p.goal).map((p) => ({ ...p, balance: 30000, activity: p.activity.filter((a) => a.title !== 'Move Funds') }))
 }
 
 /** Screens the Flow menu files under Settings. */
@@ -250,7 +258,7 @@ function initialStack(): Screen[] {
     if (p.get('start') === 'settings') return ['more']
     if (p.get('start') === 'savings') return ['home', 'savingsIntro']
     // Review shortcut: straight into Create a Goal, the wallet already made.
-    if (p.get('start') === 'goal') return ['home', 'savingsHome', 'savingsGoalNew']
+    if (p.get('start') === 'goal') return GOALS_ENABLED ? ['home', 'savingsHome', 'savingsGoalNew'] : ['home', 'savingsHome']
     if (p.get('start') === 'history') return ['home', 'savingsHome', 'savingsHistory']
   } catch {
     /* ignore */
@@ -666,6 +674,9 @@ export default function App() {
               push('savingsGoalNew')
             }}
             onOpenHistory={() => push('savingsHistory')}
+            walletBalance={savingsWallet}
+            walletAccount={SAVINGS_WALLET.account}
+            onTopUp={(amount) => startTopUp('anytime', amount)}
           />
         )
       case 'savingsHistory':

@@ -1,4 +1,5 @@
 import BottomSheet from '../BottomSheet'
+import { GOALS_ENABLED } from './features'
 import ShieldCheck from '../../assets/figma/savings/shield-check.svg'
 import DashHeaderArc from '../../assets/figma/savings/dash-header-arc.svg'
 import MoneyAdd from '../../assets/figma/savings/money-add.svg'
@@ -164,7 +165,9 @@ export function ActivityRow({ a, hidden = false }: { a: SavingsActivity; hidden?
 }
 
 const HOW_STEPS = [
-  ['Add money to a pot.', 'Move money from your Parkway wallet into Save Anytime or a savings goal. Minimum ₦100.'],
+  GOALS_ENABLED
+    ? ['Add money to a pot.', 'Move money from your Parkway wallet into Save Anytime or a savings goal. Minimum ₦100.']
+    : ['Add money to Save Anytime.', 'Move money from your Parkway wallet into Save Anytime. Minimum ₦100.'],
   ['Starts earning after 24 hours.', 'Each deposit begins earning profit 24 hours after you add it.'],
   ['Profit grows every day.', 'Earn up to 15% expected profit a year, based on your total savings. Profit is shown after 10% tax.'],
   ['Profit added monthly.', 'Your profit is added to your savings on the 1st, then earns profit too.'],

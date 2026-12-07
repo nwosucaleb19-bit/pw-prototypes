@@ -3,6 +3,7 @@ import BottomSheet from '../BottomSheet'
 import { GoBack, SheetButton } from './SheetParts'
 import { naira, type ActivityStatus } from './SavingsUI'
 import CaretDown from '../../assets/figma/savings/caret-down.svg'
+import { GOALS_ENABLED } from './features'
 
 export type TxType = 'profit' | 'topup' | 'move' | 'withdrawal'
 
@@ -16,7 +17,8 @@ export const isFiltered = (f: HistoryFilter) => f.potId !== null || f.type !== n
 const TYPES: { id: TxType; label: string }[] = [
   { id: 'profit', label: 'Profit' },
   { id: 'topup', label: 'Top Up' },
-  { id: 'move', label: 'Move' },
+  // Moves are between pots: none while goals are off.
+  ...(GOALS_ENABLED ? [{ id: 'move' as const, label: 'Move' }] : []),
   { id: 'withdrawal', label: 'Withdrawal' },
 ]
 
@@ -89,6 +91,8 @@ export default function HistoryFilterSheet({ open, onClose, pots, applied, onApp
             <h2 className="w-full text-center font-manrope font-semibold text-[16px] leading-normal tracking-[-0.16px] text-parkway-grey01">Filter</h2>
 
             <div className="flex w-full flex-col gap-5">
+              {/* With Save Anytime the only pot, there's no pot to pick. */}
+              {pots.length > 1 && (
               <div className="flex flex-col gap-1.5">
                 <p className="font-manrope font-medium text-[12px] leading-[1.415] text-parkway-grey02">Select from Pot</p>
                 <button
@@ -106,6 +110,7 @@ export default function HistoryFilterSheet({ open, onClose, pots, applied, onApp
                   <img src={CaretDown} alt="" className="size-4 shrink-0" />
                 </button>
               </div>
+              )}
 
               <div className="flex flex-col gap-[15px]">
                 <GroupLabel>Transaction Type</GroupLabel>

@@ -3,6 +3,7 @@ import TopUpSheet from '../../components/savings/TopUpSheet'
 import WithdrawSheet from '../../components/savings/WithdrawSheet'
 import MoveMoneySheet, { type MovePot, type MoveRequest } from '../../components/savings/MoveMoneySheet'
 import type { GoalPlan } from '../../components/savings/goal'
+import { GOALS_ENABLED } from '../../components/savings/features'
 import AutoSaveSheet from '../../components/savings/AutoSaveSheet'
 import AutoSaveStatusSheet from '../../components/savings/AutoSaveStatusSheet'
 import type { AutoSave, AutoSaveAction, AutoSavePlanInput } from '../../components/savings/autoSave'
@@ -123,7 +124,8 @@ export default function SavingsPot({
     ? [topUp, autoSaveTile]
     : [
         topUp,
-        { label: 'Move', icon: ArrowsLeftRight, iconSize: 18, onClick: () => setMoveOpen(true) },
+        // Moving needs another pot: none while goals are off.
+        ...(GOALS_ENABLED ? [{ label: 'Move', icon: ArrowsLeftRight, iconSize: 18, onClick: () => setMoveOpen(true) }] : []),
         { label: 'Withdraw', icon: ArrowFatLineDown, iconSize: 18, onClick: () => setWithdrawOpen(true) },
         autoSaveTile,
       ]
@@ -188,7 +190,7 @@ export default function SavingsPot({
           </section>
 
           {/* Top Up / Move / Withdraw / Auto Save, or a goal's Top Up / Auto Save in one row */}
-          <div className="grid w-full grid-cols-2 gap-1.5 px-5 rise-in" style={{ ['--d' as string]: '60ms' }}>
+          <div className={`grid w-full gap-1.5 px-5 rise-in ${actions.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`} style={{ ['--d' as string]: '60ms' }}>
             {actions.map((a) => (
               <button
                 key={a.label}
