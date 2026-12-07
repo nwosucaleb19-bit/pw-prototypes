@@ -53,6 +53,7 @@ import SavingsWithdrawResult from './screens/savings/SavingsWithdrawResult'
 import SavingsResult from './screens/savings/SavingsResult'
 import SavingsHistory from './screens/savings/SavingsHistory'
 import { GOALS_ENABLED } from './components/savings/features'
+import { dailyNetProfit, daysThisMonth, kobo } from './components/savings/profit'
 import type { AutoSave, AutoSaveAction, AutoSavePlanInput } from './components/savings/autoSave'
 import type { SavingsActivity } from './components/savings/SavingsUI'
 import { type GoalPlan, expectedProfit } from './components/savings/goal'
@@ -144,6 +145,26 @@ const SAVINGS_WALLET = { balance: 300000, account: '9079208829' }
 /** A savings pot: Save Anytime, or a goal with its plan. */
 type SavingsPotState = { id: string; name: string; balance: number; activity: SavingsActivity[]; goal?: GoalPlan; autoSave?: AutoSave }
 const SAVE_ANYTIME: SavingsPotState = { id: 'anytime', name: 'Save Anytime', balance: 0, activity: [] }
+
+/** Profit credited to a pot so far (the Profit Earned in its activity). */
+const creditedProfit = (p: SavingsPotState) => p.activity.reduce((t, a) => t + (a.profit && a.status !== 'failed' ? a.amount : 0), 0)
+
+/**
+ * The profit the savings screens show, for the demo: each day's profit on
+ * the total saved, shared across pots by balance; this month's builds up
+ * until it's credited on the 1st.
+ */
+function savingsProfit(pots: SavingsPotState[], now = new Date()) {
+  const saved = pots.reduce((sum, p) => sum + p.balance, 0)
+  const daily = dailyNetProfit(saved)
+  const month = daily * daysThisMonth(now)
+  const share = (p: SavingsPotState) => (saved > 0 ? p.balance / saved : 0)
+  return {
+    total: kobo(pots.reduce((t, p) => t + creditedProfit(p), 0) + month),
+    month: kobo(month),
+    pot: (p: SavingsPotState) => ({ total: kobo(creditedProfit(p) + month * share(p)), yesterday: kobo(daily * share(p)) }),
+  }
+}
 
 /** The email Statement fills in for the demo account. */
 const SAVINGS_EMAIL = 'caleb@gmail.com'
@@ -656,9 +677,9 @@ export default function App() {
         return (
           <SavingsDashboard
             totalSaved={pots.reduce((sum, p) => sum + p.balance, 0)}
-            // Profit credited so far, after tax.
-            totalProfit={pots.reduce((sum, p) => sum + p.activity.reduce((t, a) => t + (a.profit && a.status !== 'failed' ? a.amount : 0), 0), 0)}
-            monthProfit={0}
+            // Credited so far plus this month's, after tax.
+            totalProfit={savingsProfit(pots).total}
+            monthProfit={savingsProfit(pots).month}
             pots={pots}
             onBack={pop}
             onOpenPot={(id) => {
@@ -701,7 +722,9 @@ export default function App() {
             id={pot.id}
             name={pot.name}
             balance={pot.balance}
-            profitToday={0}
+            totalProfit={savingsProfit(pots).pot(pot).total}
+            profitYesterday={savingsProfit(pots).pot(pot).yesterday}
+            onOpenHistory={() => push('savingsHistory')}
             activity={pot.activity}
             goal={
               pot.goal && {

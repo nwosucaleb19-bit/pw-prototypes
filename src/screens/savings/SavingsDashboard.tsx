@@ -94,8 +94,70 @@ function CategoryTag({ category }: { category: GoalCategoryId }) {
           style={{ mask: `url("${c.icon}") center / contain no-repeat`, WebkitMask: `url("${c.icon}") center / contain no-repeat` }}
         />
       )}
-      <span className="font-manrope font-medium text-[10px] leading-normal tracking-[-0.2px] text-[#C5811F] whitespace-nowrap">{c.label}</span>
+      <span className="font-manrope font-medium text-[10px] leading-normal tracking-[-0.2px] text-[#C5811F] whitespace-nowrap">
+        {c.label}
+      </span>
     </span>
+  )
+}
+
+/**
+ * The buff banner with the coins and seedling: Create a Savings Goal
+ * (Figma 37305:30664), or Automate your savings (38027:29898).
+ */
+function SavingsBanner({
+  title,
+  body,
+  action,
+  onAction,
+  sparkleInset,
+  wideButton = false,
+}: {
+  title: string
+  body: string
+  action: string
+  onAction: () => void
+  /** The sparkle sits differently in each. */
+  sparkleInset: string
+  /** 12px either side of the button's label instead of 8px. */
+  wideButton?: boolean
+}) {
+  return (
+    <div className="relative h-[107px] w-full shrink-0 overflow-hidden rounded-[8px] bg-[#F9F1D2]">
+      <div className="absolute left-[-61.21px] top-[-149.07px] flex h-[415.92px] w-[413.418px] items-center justify-center">
+        <div className="relative h-[381.778px] w-[379px] flex-none" style={{ transform: 'rotate(-5.43deg)' }}>
+          <div className="absolute inset-[0_-1.35%_0_0]">
+            <img src={BannerSwoosh} alt="" className="block size-full max-w-none" />
+          </div>
+        </div>
+      </div>
+      <div className="absolute left-[172px] top-[-16px] h-[150px] w-[180px]" aria-hidden>
+        <div className="absolute left-[10px] top-0 h-[150px] w-[180px] overflow-hidden">
+          <Layer inset="74.75% 24.38% 18.25% 43.54%" src={GoalShadow} />
+          <Layer inset="28.5% 32.08% 29.25% 32.08%" src={GoalSeedling} bleed="-0.65% -0.64% -0.59% -0.64%" />
+          <Layer inset="52.3% 36.17% 27.05% 47.41%" src={GoalCoinRear} bleed="-1.33% -1.4%" />
+          <Layer inset="66.22% 46.11% 18.23% 27.98%" src={GoalCoinBase} bleed="0 -0.34% -1.77% -0.33%" />
+          <Layer inset="54.02% 43.84% 22.99% 31.07%" src={GoalCoinDiagonal} bleed="-1.2% -0.91% -1.19% -0.92%" />
+          <Layer inset="64.71% 30.12% 17.85% 45.98%" src={GoalCoinFront} bleed="-1.58% -0.96% -1.58% -0.95%" />
+          <Layer inset={sparkleInset} src={GoalSparkle} bleed="-3.13% -3.45%" />
+        </div>
+      </div>
+      <div className="absolute left-[15px] top-1/2 flex w-[193px] -translate-y-1/2 flex-col items-start gap-1.5">
+        <p className="font-manrope font-extrabold text-[14px] leading-normal tracking-[-0.28px] text-parkway-grey01 whitespace-nowrap">
+          {title}
+        </p>
+        <p className="font-manrope font-normal text-[9px] leading-normal text-parkway-grey01">{body}</p>
+        <button
+          type="button"
+          onClick={onAction}
+          className={`rounded-[6px] bg-parkway-tangerine01 py-1.5 font-manrope font-semibold text-[10px] leading-normal text-white active:scale-95 transition-transform ${
+            wideButton ? 'px-3' : 'px-2'
+          }`}
+        >
+          {action}
+        </button>
+      </div>
+    </div>
   )
 }
 
@@ -153,11 +215,7 @@ export default function SavingsDashboard({
       <header className="relative h-[72px] shrink-0 border-b border-[#F5F5F5]">
         <SavingsHeaderArc />
 
-        <button
-          type="button"
-          onClick={onBack}
-          className="absolute left-[10px] top-[14px] flex items-center gap-[5px] active:opacity-70"
-        >
+        <button type="button" onClick={onBack} className="absolute left-[10px] top-[14px] flex items-center gap-[5px] active:opacity-70">
           <span className="flex size-7 items-center justify-center">
             <img src={BackArrow} alt="" className="size-5 rotate-90" />
           </span>
@@ -239,62 +297,46 @@ export default function SavingsDashboard({
 
           {/* Add a Goal / Move / Withdraw, or with goals off Save Anytime's Top Up / Withdraw / Auto Save */}
           {GOALS_ENABLED ? (
-          <div className="flex w-[295px] max-w-full gap-1.5 rise-in" style={{ ['--d' as string]: '60ms' }}>
-            {actions.map((a) => (
-              <button
-                key={a.label}
-                type="button"
-                onClick={a.onClick}
-                className="flex flex-1 flex-col items-center justify-center gap-2 rounded-[10px] bg-[#F2F2F2] py-[17px] active:scale-[0.97] active:bg-[#EAEAEA] transition-[transform,background-color]"
-              >
-                <img src={a.icon} alt="" className="size-[18px]" />
-                <span className="font-manrope font-semibold text-[12px] leading-[1.415] text-black">{a.label}</span>
-              </button>
-            ))}
-          </div>
+            <div className="flex w-[295px] max-w-full gap-1.5 rise-in" style={{ ['--d' as string]: '60ms' }}>
+              {actions.map((a) => (
+                <button
+                  key={a.label}
+                  type="button"
+                  onClick={a.onClick}
+                  className="flex flex-1 flex-col items-center justify-center gap-2 rounded-[10px] bg-[#F2F2F2] py-[17px] active:scale-[0.97] active:bg-[#EAEAEA] transition-[transform,background-color]"
+                >
+                  <img src={a.icon} alt="" className="size-[18px]" />
+                  <span className="font-manrope font-semibold text-[12px] leading-[1.415] text-black">{a.label}</span>
+                </button>
+              ))}
+            </div>
           ) : (
             <div className="w-[295px] max-w-full rise-in" style={{ ['--d' as string]: '60ms' }}>
               {anytimeActions.tiles}
             </div>
           )}
 
-          {/* Create a Savings Goal */}
-          {GOALS_ENABLED && (
-          <div
-            className="relative h-[107px] w-full shrink-0 overflow-hidden rounded-[8px] bg-[#F9F1D2] rise-in"
-            style={{ ['--d' as string]: '120ms' }}
-          >
-            <div className="absolute left-[-61.21px] top-[-149.07px] flex h-[415.92px] w-[413.418px] items-center justify-center">
-              <div className="relative h-[381.778px] w-[379px] flex-none" style={{ transform: 'rotate(-5.43deg)' }}>
-                <div className="absolute inset-[0_-1.35%_0_0]">
-                  <img src={BannerSwoosh} alt="" className="block size-full max-w-none" />
-                </div>
-              </div>
-            </div>
-            <div className="absolute left-[172px] top-[-16px] h-[150px] w-[180px]" aria-hidden>
-              <div className="absolute left-[10px] top-0 h-[150px] w-[180px] overflow-hidden">
-                <Layer inset="74.75% 24.38% 18.25% 43.54%" src={GoalShadow} />
-                <Layer inset="28.5% 32.08% 29.25% 32.08%" src={GoalSeedling} bleed="-0.65% -0.64% -0.59% -0.64%" />
-                <Layer inset="52.3% 36.17% 27.05% 47.41%" src={GoalCoinRear} bleed="-1.33% -1.4%" />
-                <Layer inset="66.22% 46.11% 18.23% 27.98%" src={GoalCoinBase} bleed="0 -0.34% -1.77% -0.33%" />
-                <Layer inset="54.02% 43.84% 22.99% 31.07%" src={GoalCoinDiagonal} bleed="-1.2% -0.91% -1.19% -0.92%" />
-                <Layer inset="64.71% 30.12% 17.85% 45.98%" src={GoalCoinFront} bleed="-1.58% -0.96% -1.58% -0.95%" />
-                <Layer inset="22% 68.96% 70% 25%" src={GoalSparkle} bleed="-3.13% -3.45%" />
-              </div>
-            </div>
-            <div className="absolute left-[15px] top-1/2 flex w-[193px] -translate-y-1/2 flex-col items-start gap-1.5">
-              <p className="font-manrope font-extrabold text-[14px] leading-normal tracking-[-0.28px] text-parkway-grey01">Create a Savings Goal</p>
-              <p className="font-manrope font-normal text-[9px] leading-normal text-parkway-grey01">Add a new savings pot to save towards a target</p>
-              <button
-                type="button"
-                onClick={onCreateGoal}
-                className="rounded-[6px] bg-parkway-tangerine01 px-2 py-1.5 font-manrope font-semibold text-[10px] leading-normal text-white active:scale-95 transition-transform"
-              >
-                Create a goal
-              </button>
-            </div>
+          {/* Create a Savings Goal, or with goals off the auto save banner (Figma 38027:29898) */}
+          <div className="w-full rise-in" style={{ ['--d' as string]: '120ms' }}>
+            {GOALS_ENABLED ? (
+              <SavingsBanner
+                title="Create a Savings Goal"
+                body="Add a new savings pot to save towards a target"
+                action="Create a goal"
+                onAction={onCreateGoal}
+                sparkleInset="22% 68.96% 70% 25%"
+              />
+            ) : (
+              <SavingsBanner
+                title="Automate your savings, anytime"
+                body="Automatically add money to your savings wallet"
+                action="Auto save now"
+                onAction={anytimeActions.openAutoSave}
+                sparkleInset="22% 55.63% 70% 38.33%"
+                wideButton
+              />
+            )}
           </div>
-          )}
 
           {/* Active pots */}
           <section className="flex w-full flex-col gap-4 rise-in" style={{ ['--d' as string]: '180ms' }}>
@@ -302,19 +344,21 @@ export default function SavingsDashboard({
               <div className="flex items-center gap-1.5">
                 <p className="font-manrope font-normal text-[11px] leading-normal text-[#5D5D5D]">ACTIVE POTS</p>
                 {GOALS_ENABLED && (
-                <button
-                  type="button"
-                  aria-label="What is a pot?"
-                  onClick={() => setPotInfoOpen(true)}
-                  className="size-4 active:scale-90 transition-transform"
-                >
-                  <img src={Question} alt="" className="size-4" />
-                </button>
+                  <button
+                    type="button"
+                    aria-label="What is a pot?"
+                    onClick={() => setPotInfoOpen(true)}
+                    className="size-4 active:scale-90 transition-transform"
+                  >
+                    <img src={Question} alt="" className="size-4" />
+                  </button>
                 )}
               </div>
               <button type="button" onClick={onOpenHistory} className="flex items-center gap-1 active:opacity-60">
                 <img src={History} alt="" className="size-[18px]" />
-                <span className="font-manrope font-medium text-[14px] leading-normal tracking-[-0.14px] text-parkway-tangerine01">History</span>
+                <span className="font-manrope font-medium text-[14px] leading-normal tracking-[-0.14px] text-parkway-tangerine01">
+                  History
+                </span>
               </button>
             </div>
             <div className="flex flex-col gap-3">
@@ -328,7 +372,9 @@ export default function SavingsDashboard({
                 >
                   <span className="flex min-w-0 flex-col gap-2">
                     <span className="flex min-w-0 items-center gap-2">
-                      <span className="truncate font-manrope font-medium text-[14px] leading-normal tracking-[-0.28px] text-parkway-grey09">{p.name}</span>
+                      <span className="truncate font-manrope font-medium text-[14px] leading-normal tracking-[-0.28px] text-parkway-grey09">
+                        {p.name}
+                      </span>
                       {p.goal && <CategoryTag category={p.goal.category} />}
                     </span>
                     <span className="flex min-w-0 items-center gap-2 whitespace-nowrap">

@@ -15,8 +15,12 @@ type Props = {
   id: string
   name: string
   balance: number
-  /** Profit this pot has made today. */
-  profitToday: number
+  /** This pot's profit so far: credited, plus what's built up this month. */
+  totalProfit: number
+  /** What this pot earned yesterday, after tax. */
+  profitYesterday: number
+  /** Every transaction: Recent Activities' See All. */
+  onOpenHistory: () => void
   activity: SavingsActivity[]
   /** Set for a targeted savings goal, which has its own dashboard layout. */
   goal?: { target: number; expectedProfit: number; targetDate: Date }
@@ -56,7 +60,9 @@ export default function SavingsPot({
   id,
   name,
   balance,
-  profitToday,
+  totalProfit,
+  profitYesterday,
+  onOpenHistory,
   activity,
   goal,
   walletBalance,
@@ -90,7 +96,6 @@ export default function SavingsPot({
     }, 260)
     return () => window.clearTimeout(t)
   }, [openMove])
-  const soon = (what: string) => () => toast.show(`${what} isn’t part of this prototype yet`)
   const mask = (s: string) => (hidden ? '****' : s)
 
   const { tiles, sheets } = usePotActions({
@@ -160,15 +165,23 @@ export default function SavingsPot({
                   <span className="font-medium">expected profit</span>
                 </span>
               </div>
-            ) : profitToday > 0 ? (
-              // Figma 36907:26193
-              <span className="rounded-[10px] bg-[#EBFAE5] px-2 font-manrope text-[11px] leading-[22px] text-[#24753A] whitespace-nowrap">
-                <span className="font-bold">+ ₦{mask(naira(profitToday, 0))}</span> <span className="font-medium">profit today</span>
-              </span>
             ) : (
-              <span className="rounded-[10px] bg-parkway-grey05 px-2 font-manrope text-[11px] leading-[22px] text-parkway-grey01 whitespace-nowrap">
-                <span className="font-bold">₦0</span> <span className="font-medium">profit today</span>
-              </span>
+              // Total profit, then yesterday's: a green badge once there is some
+              // (Figma 36907:26193), plain grey text before, as on the dashboard.
+              <div className={`flex items-start ${profitYesterday > 0 ? 'gap-2' : 'gap-3'}`}>
+                <span className="rounded-[10px] bg-parkway-grey05 px-2 font-manrope text-[11px] leading-[22px] tracking-[-0.22px] text-parkway-grey01 whitespace-nowrap">
+                  <b className="font-bold">₦{mask(naira(totalProfit))}</b> <span className="font-medium">total profit</span>
+                </span>
+                {profitYesterday > 0 ? (
+                  <span className="rounded-[10px] bg-[#EBFAE5] px-2 font-manrope text-[11px] leading-[22px] text-[#24753A] whitespace-nowrap">
+                    <b className="font-bold">+₦{mask(naira(profitYesterday))}</b> <span className="font-medium">yesterday</span>
+                  </span>
+                ) : (
+                  <span className="font-manrope font-semibold text-[11px] leading-[22px] tracking-[-0.22px] text-[#868686] whitespace-nowrap">
+                    ₦{mask(naira(0))} yesterday
+                  </span>
+                )}
+              </div>
             )}
           </section>
 
@@ -183,8 +196,10 @@ export default function SavingsPot({
             <div className="flex items-center justify-between">
               <p className="font-manrope font-semibold text-[14px] leading-normal tracking-[-0.28px] text-[#313131]">Recent Activities</p>
               {activity.length > 0 && (
-                <button type="button" onClick={soon('All activities')} className="flex items-center gap-[3px] active:opacity-60">
-                  <span className="font-manrope font-semibold text-[14px] leading-normal tracking-[-0.14px] text-parkway-tangerine01">See All</span>
+                <button type="button" onClick={onOpenHistory} className="flex items-center gap-[3px] active:opacity-60">
+                  <span className="font-manrope font-semibold text-[14px] leading-normal tracking-[-0.14px] text-parkway-tangerine01">
+                    See All
+                  </span>
                   <img src={ArrowTiny} alt="" className="size-4 -rotate-90" />
                 </button>
               )}

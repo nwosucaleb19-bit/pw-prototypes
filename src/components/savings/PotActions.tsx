@@ -44,6 +44,8 @@ type PotActionsUI = {
   tiles: ReactNode
   /** Their sheets, for the screen's root (outside any scrolling or animated box, so they cover the screen). */
   sheets: ReactNode
+  /** What Auto Save does, for other ways in (the dashboard banner). */
+  openAutoSave: () => void
 }
 
 /**
@@ -75,13 +77,9 @@ export function usePotActions({
   const [editDoneOpen, setEditDoneOpen] = useState(false)
 
   const topUp = { label: 'Top Up', icon: PlusCircle, iconSize: 18, onClick: () => setTopUpOpen(true) }
-  const autoSaveTile = {
-    label: 'Auto Save',
-    icon: Refresh,
-    iconSize: 16,
-    // With one: its status. Without: set one up.
-    onClick: () => (autoSave ? setAutoStatusOpen(true) : setAutoFormOpen(true)),
-  }
+  // With one: its status. Without: set one up.
+  const openAutoSave = () => (autoSave ? setAutoStatusOpen(true) : setAutoFormOpen(true))
+  const autoSaveTile = { label: 'Auto Save', icon: Refresh, iconSize: 16, onClick: openAutoSave }
   const actions = goal
     ? [topUp, autoSaveTile]
     : [
@@ -203,5 +201,5 @@ export function usePotActions({
     </>
   )
 
-  return { tiles, sheets }
+  return { tiles, sheets, openAutoSave }
 }
