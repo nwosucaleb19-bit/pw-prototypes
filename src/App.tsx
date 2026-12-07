@@ -162,9 +162,25 @@ function savingsProfit(pots: SavingsPotState[], now = new Date()) {
   return {
     total: kobo(pots.reduce((t, p) => t + creditedProfit(p), 0) + month),
     month: kobo(month),
-    pot: (p: SavingsPotState) => ({ total: kobo(creditedProfit(p) + month * share(p)), yesterday: kobo(daily * share(p)) }),
+    yesterday: kobo(daily),
+    pot: (p: SavingsPotState) => ({
+      total: kobo(creditedProfit(p) + month * share(p)),
+      month: kobo(month * share(p)),
+      yesterday: kobo(daily * share(p)),
+    }),
   }
 }
+
+/**
+ * The badge beside total profit. With goals on (Figma): this month on the
+ * dashboard, yesterday on a pot. Save Anytime alone: this month matches the
+ * total until the first credit on the 1st, so the dashboard shows yesterday
+ * and the pot this month.
+ */
+const DASHBOARD_PROFIT: ProfitBadgeKind = GOALS_ENABLED ? 'month' : 'yesterday'
+const POT_PROFIT: ProfitBadgeKind = GOALS_ENABLED ? 'yesterday' : 'month'
+type ProfitBadgeKind = 'month' | 'yesterday'
+const PROFIT_LABEL: Record<ProfitBadgeKind, string> = { month: 'this month', yesterday: 'yesterday' }
 
 /** The email Statement fills in for the demo account. */
 const SAVINGS_EMAIL = 'caleb@gmail.com'
@@ -679,7 +695,7 @@ export default function App() {
             totalSaved={pots.reduce((sum, p) => sum + p.balance, 0)}
             // Credited so far plus this month's, after tax.
             totalProfit={savingsProfit(pots).total}
-            monthProfit={savingsProfit(pots).month}
+            profitBadge={{ amount: savingsProfit(pots)[DASHBOARD_PROFIT], label: PROFIT_LABEL[DASHBOARD_PROFIT] }}
             pots={pots}
             onBack={pop}
             onOpenPot={(id) => {
@@ -723,7 +739,7 @@ export default function App() {
             name={pot.name}
             balance={pot.balance}
             totalProfit={savingsProfit(pots).pot(pot).total}
-            profitYesterday={savingsProfit(pots).pot(pot).yesterday}
+            profitBadge={{ amount: savingsProfit(pots).pot(pot)[POT_PROFIT], label: PROFIT_LABEL[POT_PROFIT] }}
             onOpenHistory={() => push('savingsHistory')}
             activity={pot.activity}
             goal={

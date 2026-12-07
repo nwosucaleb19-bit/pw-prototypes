@@ -17,8 +17,8 @@ type Props = {
   balance: number
   /** This pot's profit so far: credited, plus what's built up this month. */
   totalProfit: number
-  /** What this pot earned yesterday, after tax. */
-  profitYesterday: number
+  /** The figure beside total profit: yesterday's, or this month's, after tax. */
+  profitBadge: { amount: number; label: string }
   /** Every transaction: Recent Activities' See All. */
   onOpenHistory: () => void
   activity: SavingsActivity[]
@@ -61,7 +61,7 @@ export default function SavingsPot({
   name,
   balance,
   totalProfit,
-  profitYesterday,
+  profitBadge,
   onOpenHistory,
   activity,
   goal,
@@ -166,19 +166,20 @@ export default function SavingsPot({
                 </span>
               </div>
             ) : (
-              // Total profit, then yesterday's: a green badge once there is some
-              // (Figma 36907:26193), plain grey text before, as on the dashboard.
-              <div className={`flex items-start ${profitYesterday > 0 ? 'gap-2' : 'gap-3'}`}>
+              // Total profit, then yesterday's or this month's: a green badge once
+              // there is some (Figma 36907:26193), plain grey text before, as on the dashboard.
+              <div className={`flex items-start ${profitBadge.amount > 0 ? 'gap-2' : 'gap-3'}`}>
                 <span className="rounded-[10px] bg-parkway-grey05 px-2 font-manrope text-[11px] leading-[22px] tracking-[-0.22px] text-parkway-grey01 whitespace-nowrap">
                   <b className="font-bold">₦{mask(naira(totalProfit))}</b> <span className="font-medium">total profit</span>
                 </span>
-                {profitYesterday > 0 ? (
+                {profitBadge.amount > 0 ? (
                   <span className="rounded-[10px] bg-[#EBFAE5] px-2 font-manrope text-[11px] leading-[22px] text-[#24753A] whitespace-nowrap">
-                    <b className="font-bold">+₦{mask(naira(profitYesterday))}</b> <span className="font-medium">yesterday</span>
+                    <b className="font-bold">+₦{mask(naira(profitBadge.amount))}</b>{' '}
+                    <span className="font-medium">{profitBadge.label}</span>
                   </span>
                 ) : (
                   <span className="font-manrope font-semibold text-[11px] leading-[22px] tracking-[-0.22px] text-[#868686] whitespace-nowrap">
-                    ₦{mask(naira(0))} yesterday
+                    ₦{mask(naira(0))} {profitBadge.label}
                   </span>
                 )}
               </div>

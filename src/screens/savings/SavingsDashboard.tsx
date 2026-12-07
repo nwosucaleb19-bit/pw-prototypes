@@ -39,8 +39,8 @@ type Props = {
   /** Across all pots; ₦0.00 until the first top up. */
   totalSaved: number
   totalProfit: number
-  /** Profit added so far this month. */
-  monthProfit: number
+  /** The figure beside total profit: this month's, or yesterday's. */
+  profitBadge: { amount: number; label: string }
   /** Save Anytime first, then any goals, newest last. */
   pots: Pot[]
   onBack: () => void
@@ -165,7 +165,7 @@ function SavingsBanner({
 export default function SavingsDashboard({
   totalSaved,
   totalProfit,
-  monthProfit,
+  profitBadge,
   pots,
   onBack,
   onOpenPot,
@@ -275,21 +275,21 @@ export default function SavingsDashboard({
                 <img src={Eye} alt="" className="size-[30px]" style={{ opacity: hidden ? 0.5 : 1, transition: 'opacity 200ms ease' }} />
               </button>
             </div>
-            {/* Total profit, then this month's: plain grey text until there is
-                some (Figma 36879:20982), a green badge after (36879:22195). */}
-            <div className={`flex items-start ${monthProfit > 0 ? 'gap-2' : 'gap-3'}`}>
+            {/* Total profit, then this month's or yesterday's: plain grey text
+                until there is some (Figma 36879:20982), a green badge after (36879:22195). */}
+            <div className={`flex items-start ${profitBadge.amount > 0 ? 'gap-2' : 'gap-3'}`}>
               <span className="rounded-[10px] bg-parkway-grey05 px-2 font-manrope text-[11px] leading-[22px] tracking-[-0.22px] text-parkway-grey01 whitespace-nowrap">
                 <b className="font-bold">₦{mask(totalProfit.toLocaleString('en-NG', { maximumFractionDigits: 2 }))}</b>{' '}
                 <span className="font-medium">total profit</span>
               </span>
-              {monthProfit > 0 ? (
+              {profitBadge.amount > 0 ? (
                 <span className="rounded-[10px] bg-[#EBFAE5] px-2 font-manrope text-[11px] leading-[22px] text-[#24753A] whitespace-nowrap">
-                  <b className="font-bold">+₦{mask(monthProfit.toLocaleString('en-NG', { maximumFractionDigits: 2 }))}</b>{' '}
-                  <span className="font-medium">this month</span>
+                  <b className="font-bold">+₦{mask(profitBadge.amount.toLocaleString('en-NG', { maximumFractionDigits: 2 }))}</b>{' '}
+                  <span className="font-medium">{profitBadge.label}</span>
                 </span>
               ) : (
                 <span className="font-manrope font-semibold text-[11px] leading-[22px] tracking-[-0.22px] text-[#868686] whitespace-nowrap">
-                  ₦{mask(naira(monthProfit))} this month
+                  ₦{mask(naira(profitBadge.amount))} {profitBadge.label}
                 </span>
               )}
             </div>
