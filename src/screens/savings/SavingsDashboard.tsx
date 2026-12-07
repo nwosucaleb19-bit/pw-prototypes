@@ -316,7 +316,7 @@ export default function SavingsDashboard({
             </div>
           )}
 
-          {/* Create a Savings Goal, or with goals off the auto save banner (Figma 38027:29898) */}
+          {/* Create a Savings Goal; with goals off, the auto save banner (Figma 38027:29898), or a top up nudge once auto save is on */}
           <div className="w-full rise-in" style={{ ['--d' as string]: '120ms' }}>
             {GOALS_ENABLED ? (
               <SavingsBanner
@@ -326,15 +326,30 @@ export default function SavingsDashboard({
                 onAction={onCreateGoal}
                 sparkleInset="22% 68.96% 70% 25%"
               />
+            ) : anytime.autoSave?.status === 'running' ? (
+              // Auto save is on: nudge an extra top up instead. Cancelled or
+              // paused, it's back to the auto save banner.
+              <div key="topup" className="animate-soft-in">
+                <SavingsBanner
+                  title="Top up your savings, anytime"
+                  body="Add extra money to your savings wallet on top of your auto save"
+                  action="Top up now"
+                  onAction={anytimeActions.openTopUp}
+                  sparkleInset="22% 55.63% 70% 38.33%"
+                  wideButton
+                />
+              </div>
             ) : (
-              <SavingsBanner
-                title="Automate your savings, anytime"
-                body="Automatically add money to your savings wallet"
-                action="Auto save now"
-                onAction={anytimeActions.openAutoSave}
-                sparkleInset="22% 55.63% 70% 38.33%"
-                wideButton
-              />
+              <div key="autosave" className="animate-soft-in">
+                <SavingsBanner
+                  title="Automate your savings, anytime"
+                  body="Automatically add money to your savings wallet"
+                  action="Auto save now"
+                  onAction={anytimeActions.openAutoSave}
+                  sparkleInset="22% 55.63% 70% 38.33%"
+                  wideButton
+                />
+              </div>
             )}
           </div>
 

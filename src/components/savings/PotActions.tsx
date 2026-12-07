@@ -44,7 +44,8 @@ type PotActionsUI = {
   tiles: ReactNode
   /** Their sheets, for the screen's root (outside any scrolling or animated box, so they cover the screen). */
   sheets: ReactNode
-  /** What Auto Save does, for other ways in (the dashboard banner). */
+  /** What Top Up and Auto Save do, for other ways in (the dashboard banner). */
+  openTopUp: () => void
   openAutoSave: () => void
 }
 
@@ -201,5 +202,5 @@ export function usePotActions({
     </>
   )
 
-  return { tiles, sheets, openAutoSave }
+  return { tiles, sheets, openTopUp: () => setTopUpOpen(true), openAutoSave }
 }
