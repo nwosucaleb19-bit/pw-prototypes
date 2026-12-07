@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { HowSavingsWorksSheet, Layer, SavingsHeaderArc, SavingsPartners, WhatIsAPotSheet, naira } from '../../components/savings/SavingsUI'
 import { GOAL_CATEGORIES, type GoalCategoryId } from '../../components/savings/goal'
 import WithdrawSheet from '../../components/savings/WithdrawSheet'
-import TopUpSheet from '../../components/savings/TopUpSheet'
+import { usePotActions } from '../../components/savings/PotActions'
+import type { AutoSave, AutoSaveAction, AutoSavePlanInput } from '../../components/savings/autoSave'
 import { GOALS_ENABLED } from '../../components/savings/features'
 import { useToast } from '../../onboarding/ui'
 import BackArrow from '../../assets/figma/back-arrow.svg'
@@ -50,8 +51,17 @@ type Props = {
   /** Money in the Parkway wallet that pays for a top up, and its account. */
   walletBalance: number
   walletAccount: string
-  /** Save Anytime only: Add tops up Save Anytime, ready for the PIN. */
-  onTopUp: (amount: number) => void
+  /**
+   * Save Anytime only (goals off): its Top Up / Withdraw / Auto Save sit
+   * here instead of on its own screen.
+   */
+  anytime: {
+    autoSave: AutoSave | null
+    onTopUp: (amount: number) => void
+    onAutoSaveSetup: (plan: AutoSavePlanInput) => void
+    onAutoSaveEdit: (plan: AutoSavePlanInput) => void
+    onAutoSaveAction: (action: Exclude<AutoSaveAction, 'setup'>) => void
+  }
   /** A confirmed withdrawal from one pot to the spending wallet, ready for the PIN. */
   onWithdraw: (potId: string, amount: number) => void
 }
@@ -101,29 +111,41 @@ export default function SavingsDashboard({
   onOpenHistory,
   walletBalance,
   walletAccount,
-  onTopUp,
+  anytime,
   onWithdraw,
 }: Props) {
   const [hidden, setHidden] = useState(false)
   const [howOpen, setHowOpen] = useState(false)
   const [potInfoOpen, setPotInfoOpen] = useState(false)
   const [withdrawOpen, setWithdrawOpen] = useState(false)
-  const [topUpOpen, setTopUpOpen] = useState(false)
   const toast = useToast()
   const soon = (what: string) => () => toast.show(`${what} isn’t part of this prototype yet`)
   const mask = (s: string) => (hidden ? '****' : s)
 
-  const withdraw = { label: 'Withdraw', icon: ArrowFatLineDown, onClick: () => setWithdrawOpen(true) }
-  const actions = GOALS_ENABLED
-    ? [
-        // Add a Goal starts a new pot, like the banner's Create a goal.
-        { label: 'Add a Goal', icon: PlusCircle, onClick: onCreateGoal },
-        { label: 'Move', icon: ArrowsLeftRight, onClick: soon('Moving money') },
-        // Pick the pot to withdraw from: Save Anytime, or a goal that has met its target.
-        withdraw,
-      ]
-    : // Save Anytime only (Figma 37618:14106 without Move): Add tops it up.
-      [{ label: 'Add', icon: PlusCircle, onClick: () => setTopUpOpen(true) }, withdraw]
+  const actions = [
+    // Add a Goal starts a new pot, like the banner's Create a goal.
+    { label: 'Add a Goal', icon: PlusCircle, onClick: onCreateGoal },
+    { label: 'Move', icon: ArrowsLeftRight, onClick: soon('Moving money') },
+    // Pick the pot to withdraw from: Save Anytime, or a goal that has met its target.
+    { label: 'Withdraw', icon: ArrowFatLineDown, onClick: () => setWithdrawOpen(true) },
+  ]
+
+  // Goals off: Save Anytime is the only pot, so its own buttons are the dashboard's.
+  const saveAnytime = pots.find((p) => !p.goal) ?? pots[0]
+  const anytimeActions = usePotActions({
+    id: saveAnytime.id,
+    name: saveAnytime.name,
+    balance: saveAnytime.balance,
+    walletBalance,
+    walletAccount,
+    onTopUp: anytime.onTopUp,
+    onWithdraw: (amount) => onWithdraw(saveAnytime.id, amount),
+    autoSave: anytime.autoSave,
+    onAutoSaveSetup: anytime.onAutoSaveSetup,
+    onAutoSaveEdit: anytime.onAutoSaveEdit,
+    onAutoSaveAction: anytime.onAutoSaveAction,
+    className: 'w-full',
+  })
 
   return (
     <div className="relative h-full w-full bg-parkway-grey06 flex flex-col overflow-hidden">
@@ -215,7 +237,8 @@ export default function SavingsDashboard({
             </div>
           </section>
 
-          {/* Add / Move / Withdraw */}
+          {/* Add a Goal / Move / Withdraw, or with goals off Save Anytime's Top Up / Withdraw / Auto Save */}
+          {GOALS_ENABLED ? (
           <div className="flex w-[295px] max-w-full gap-1.5 rise-in" style={{ ['--d' as string]: '60ms' }}>
             {actions.map((a) => (
               <button
@@ -229,6 +252,11 @@ export default function SavingsDashboard({
               </button>
             ))}
           </div>
+          ) : (
+            <div className="w-[295px] max-w-full rise-in" style={{ ['--d' as string]: '60ms' }}>
+              {anytimeActions.tiles}
+            </div>
+          )}
 
           {/* Create a Savings Goal */}
           {GOALS_ENABLED && (
@@ -330,16 +358,7 @@ export default function SavingsDashboard({
 
       <HowSavingsWorksSheet open={howOpen} onClose={() => setHowOpen(false)} />
       <WhatIsAPotSheet open={potInfoOpen} onClose={() => setPotInfoOpen(false)} />
-      <TopUpSheet
-        open={topUpOpen}
-        onClose={() => setTopUpOpen(false)}
-        walletBalance={walletBalance}
-        walletAccount={walletAccount}
-        onConfirm={(amount) => {
-          setTopUpOpen(false)
-          onTopUp(amount)
-        }}
-      />
+      {!GOALS_ENABLED && anytimeActions.sheets}
 
       <WithdrawSheet
         open={withdrawOpen}

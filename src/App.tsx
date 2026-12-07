@@ -676,7 +676,20 @@ export default function App() {
             onOpenHistory={() => push('savingsHistory')}
             walletBalance={savingsWallet}
             walletAccount={SAVINGS_WALLET.account}
-            onTopUp={(amount) => startTopUp('anytime', amount)}
+            anytime={{
+              autoSave: pots.find((p) => p.id === 'anytime')?.autoSave ?? null,
+              onTopUp: (amount) => startTopUp('anytime', amount),
+              onAutoSaveSetup: (plan) => {
+                setPendingAuto({ potId: 'anytime', action: 'setup', plan })
+                push('savingsAutoSavePin')
+              },
+              onAutoSaveEdit: (plan) =>
+                setPots((list) => list.map((p) => (p.id === 'anytime' && p.autoSave ? { ...p, autoSave: { ...plan, status: p.autoSave.status } } : p))),
+              onAutoSaveAction: (action) => {
+                setPendingAuto({ potId: 'anytime', action })
+                push('savingsAutoSavePin')
+              },
+            }}
           />
         )
       case 'savingsHistory':

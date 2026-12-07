@@ -1,23 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import TopUpSheet from '../../components/savings/TopUpSheet'
-import WithdrawSheet from '../../components/savings/WithdrawSheet'
 import MoveMoneySheet, { type MovePot, type MoveRequest } from '../../components/savings/MoveMoneySheet'
 import type { GoalPlan } from '../../components/savings/goal'
 import { GOALS_ENABLED } from '../../components/savings/features'
-import AutoSaveSheet from '../../components/savings/AutoSaveSheet'
-import AutoSaveStatusSheet from '../../components/savings/AutoSaveStatusSheet'
 import type { AutoSave, AutoSaveAction, AutoSavePlanInput } from '../../components/savings/autoSave'
-import BottomSheet from '../../components/BottomSheet'
-import CreatedMark from '../../components/CreatedMark'
-import PauseIcon from '../../assets/figma/savings/autosave/pause.svg'
+import { usePotActions } from '../../components/savings/PotActions'
 import { ActivityRow, SavingsHeaderArc, SavingsPartners, naira, type SavingsActivity } from '../../components/savings/SavingsUI'
 import { useToast } from '../../onboarding/ui'
 import BackArrow from '../../assets/figma/back-arrow.svg'
 import Eye from '../../assets/figma/savings/eye.svg'
-import PlusCircle from '../../assets/figma/savings/plus-circle.svg'
-import ArrowsLeftRight from '../../assets/figma/savings/arrows-left-right.svg'
-import ArrowFatLineDown from '../../assets/figma/savings/arrow-fat-line-down.svg'
-import Refresh from '../../assets/figma/savings/refresh.svg'
 import ArrowTiny from '../../assets/figma/arrow-tiny.svg'
 
 type Props = {
@@ -43,17 +33,14 @@ type Props = {
   onCreatePot: (plan: GoalPlan) => void
   /** A confirmed withdrawal to the spending wallet, ready for the PIN. */
   onWithdraw: (amount: number) => void
-  /**
-   * This pot's auto save: null when there's none yet. Left out, the pot
-   * has no auto save here (goals for now).
-   */
-  autoSave?: AutoSave | null
+  /** This pot's auto save: null when there's none yet. */
+  autoSave: AutoSave | null
   /** A new auto save, checked: on to the PIN. */
-  onAutoSaveSetup?: (plan: AutoSavePlanInput) => void
+  onAutoSaveSetup: (plan: AutoSavePlanInput) => void
   /** An edit to the auto save, checked: saved straight away. */
-  onAutoSaveEdit?: (plan: AutoSavePlanInput) => void
+  onAutoSaveEdit: (plan: AutoSavePlanInput) => void
   /** Pause, resume or cancel, confirmed: on to the PIN. */
-  onAutoSaveAction?: (action: Exclude<AutoSaveAction, 'setup'>) => void
+  onAutoSaveAction: (action: Exclude<AutoSaveAction, 'setup'>) => void
   /** Open Move Money on arrival (back from making a pot inside it). */
   openMove?: boolean
   onMoveOpened?: () => void
@@ -88,13 +75,7 @@ export default function SavingsPot({
   onMoveOpened,
 }: Props) {
   const [hidden, setHidden] = useState(false)
-  const [topUpOpen, setTopUpOpen] = useState(false)
   const [moveOpen, setMoveOpen] = useState(false)
-  const [withdrawOpen, setWithdrawOpen] = useState(false)
-  // Auto save: the set-up / edit form, the status sheet, and the edit's "done".
-  const [autoFormOpen, setAutoFormOpen] = useState(false)
-  const [autoStatusOpen, setAutoStatusOpen] = useState(false)
-  const [editDoneOpen, setEditDoneOpen] = useState(false)
   const toast = useToast()
 
   // Back from making a pot inside Move Money: pick up where it left off,
@@ -112,23 +93,25 @@ export default function SavingsPot({
   const soon = (what: string) => () => toast.show(`${what} isn’t part of this prototype yet`)
   const mask = (s: string) => (hidden ? '****' : s)
 
-  const topUp = { label: 'Top Up', icon: PlusCircle, iconSize: 18, onClick: () => setTopUpOpen(true) }
-  const autoSaveTile = {
-    label: 'Auto Save',
-    icon: Refresh,
-    iconSize: 16,
-    // With one: its status. Without: set one up.
-    onClick: autoSave === undefined ? soon('Auto Save') : () => (autoSave ? setAutoStatusOpen(true) : setAutoFormOpen(true)),
-  }
-  const actions = goal
-    ? [topUp, autoSaveTile]
-    : [
-        topUp,
-        // Moving needs another pot: none while goals are off.
-        ...(GOALS_ENABLED ? [{ label: 'Move', icon: ArrowsLeftRight, iconSize: 18, onClick: () => setMoveOpen(true) }] : []),
-        { label: 'Withdraw', icon: ArrowFatLineDown, iconSize: 18, onClick: () => setWithdrawOpen(true) },
-        autoSaveTile,
-      ]
+  const { tiles, sheets } = usePotActions({
+    id,
+    name,
+    balance,
+    goal,
+    walletBalance,
+    walletAccount,
+    onTopUp,
+    onWithdraw,
+    // Moving needs another pot: none while goals are off.
+    onMoveTap: GOALS_ENABLED ? () => setMoveOpen(true) : undefined,
+    autoSave,
+    onAutoSaveSetup,
+    onAutoSaveEdit,
+    onAutoSaveAction,
+  })
+  // Save Anytime alone: its buttons live on the savings dashboard, so this
+  // screen is just the balance and Recent Activities.
+  const showActions = GOALS_ENABLED || !!goal
 
   return (
     <div className="relative h-full w-full bg-parkway-grey06 flex flex-col overflow-hidden">
@@ -189,40 +172,11 @@ export default function SavingsPot({
             )}
           </section>
 
-          {/* Top Up / Move / Withdraw / Auto Save, or a goal's Top Up / Auto Save in one row */}
-          <div className={`grid w-full gap-1.5 px-5 rise-in ${actions.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`} style={{ ['--d' as string]: '60ms' }}>
-            {actions.map((a) => (
-              <button
-                key={a.label}
-                type="button"
-                onClick={a.onClick}
-                className="flex h-[77px] flex-col items-center justify-center gap-2 rounded-[10px] bg-[#F2F2F2] active:scale-[0.97] active:bg-[#EAEAEA] transition-[transform,background-color]"
-              >
-                <img src={a.icon} alt="" style={{ width: a.iconSize, height: a.iconSize }} />
-                <span className="relative font-manrope font-semibold text-[12px] leading-[1.415] text-black">
-                  {a.label}
-                  {/* Auto Save's state beside its label: ON (Figma 37042:36876) or paused (37042:37922) */}
-                  {a === autoSaveTile && autoSave && (
-                    // Centred on the label; the entrance animation sits on the inner span
-                    // so its transform can't undo the centring.
-                    <span className="absolute left-[calc(100%+5px)] top-1/2 flex w-max -translate-y-1/2">
-                      <span key={autoSave.status} className="animate-soft-in">
-                        {autoSave.status === 'running' ? (
-                          <span className="block rounded-[6px] bg-[#F5FEF1] px-1.5 py-0.5 font-manrope font-bold text-[10px] leading-4 tracking-[-0.25px] text-[#44AC21]">
-                            ON
-                          </span>
-                        ) : (
-                          <span className="block rounded-[6px] bg-[#FFF6E9] px-1.5 py-1" aria-label="Paused">
-                            <img src={PauseIcon} alt="" className="block size-3 max-w-none" />
-                          </span>
-                        )}
-                      </span>
-                    </span>
-                  )}
-                </span>
-              </button>
-            ))}
-          </div>
+          {showActions && (
+            <div className="w-full rise-in" style={{ ['--d' as string]: '60ms' }}>
+              {tiles}
+            </div>
+          )}
 
           {/* Recent Activities */}
           <section className="flex w-full flex-col gap-4 rise-in" style={{ ['--d' as string]: '120ms' }}>
@@ -261,79 +215,7 @@ export default function SavingsPot({
 
       {toast.el}
 
-      <TopUpSheet
-        open={topUpOpen}
-        onClose={() => setTopUpOpen(false)}
-        walletBalance={walletBalance}
-        walletAccount={walletAccount}
-        onConfirm={(amount) => {
-          setTopUpOpen(false)
-          onTopUp(amount)
-        }}
-      />
-
-      <WithdrawSheet
-        open={withdrawOpen}
-        onClose={() => setWithdrawOpen(false)}
-        pots={[{ id, name, balance }]}
-        fixedPotId={id}
-        onConfirm={(_, amount) => {
-          setWithdrawOpen(false)
-          onWithdraw(amount)
-        }}
-      />
-
-      {autoSave !== undefined && (
-        <>
-          <AutoSaveSheet
-            open={autoFormOpen}
-            onClose={() => setAutoFormOpen(false)}
-            potName={name}
-            editing={autoSave}
-            // A goal's auto save stops by its target date.
-            latestEnd={goal?.targetDate}
-            onConfirm={(plan) => {
-              setAutoFormOpen(false)
-              if (autoSave) {
-                onAutoSaveEdit?.(plan)
-                window.setTimeout(() => setEditDoneOpen(true), 320)
-              } else onAutoSaveSetup?.(plan)
-            }}
-          />
-          {autoSave && (
-            <AutoSaveStatusSheet
-              open={autoStatusOpen}
-              onClose={() => setAutoStatusOpen(false)}
-              potName={name}
-              autoSave={autoSave}
-              onEdit={() => {
-                setAutoStatusOpen(false)
-                window.setTimeout(() => setAutoFormOpen(true), 320)
-              }}
-              onAction={(action) => {
-                setAutoStatusOpen(false)
-                onAutoSaveAction?.(action)
-              }}
-            />
-          )}
-          {/* Edit Successful! (Figma 37481:16501) */}
-          <BottomSheet open={editDoneOpen} onClose={() => setEditDoneOpen(false)} showGrabber={false} padding="px-5 pt-5 pb-10">
-            <div className="flex flex-col items-center gap-4">
-              <div className="flex flex-col items-center gap-1.5">
-                <CreatedMark />
-                <p className="font-manrope font-bold text-[18px] leading-normal tracking-[-0.54px] text-[#1F2937]">Edit Successful!</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setEditDoneOpen(false)}
-                className="h-12 w-full rounded-[8px] bg-parkway-tangerine01 font-manrope font-semibold text-[14px] leading-[1.8] text-white active:scale-[0.98] transition-transform"
-              >
-                Done
-              </button>
-            </div>
-          </BottomSheet>
-        </>
-      )}
+      {sheets}
 
       <MoveMoneySheet
         open={moveOpen}
