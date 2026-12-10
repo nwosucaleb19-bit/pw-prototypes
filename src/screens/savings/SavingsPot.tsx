@@ -35,8 +35,12 @@ type Props = {
   onMove: (move: MoveRequest) => void
   /** A pot made inside Move Money, ready for the PIN. */
   onCreatePot: (plan: GoalPlan) => void
-  /** A confirmed withdrawal to the spending wallet, ready for the PIN. */
-  onWithdraw: (amount: number) => void
+  /** A confirmed withdrawal to the spending wallet, ready for the PIN: now, or scheduled with profit. */
+  onWithdraw: (amount: number, scheduledFor?: Date) => void
+  /** A withdrawal with profit is waiting for the 1st–5th: a timer on Withdraw. */
+  scheduledWithdrawal?: { amount: number; at: Date } | null
+  /** Delete it, confirmed: on to the PIN. */
+  onDeleteSchedule?: () => void
   /** This pot's auto save: null when there's none yet. */
   autoSave: AutoSave | null
   /** A new auto save, checked: on to the PIN. */
@@ -73,6 +77,8 @@ export default function SavingsPot({
   onMove,
   onCreatePot,
   onWithdraw,
+  scheduledWithdrawal = null,
+  onDeleteSchedule,
   autoSave,
   onAutoSaveSetup,
   onAutoSaveEdit,
@@ -107,6 +113,8 @@ export default function SavingsPot({
     walletAccount,
     onTopUp,
     onWithdraw,
+    scheduledWithdrawal,
+    onDeleteSchedule,
     // Moving needs another pot: none while goals are off.
     onMoveTap: GOALS_ENABLED ? () => setMoveOpen(true) : undefined,
     autoSave,

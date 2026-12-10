@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="19" height="32.5938" viewBox="0 0 19 32.5938" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="goal-flag">
+<path id="Vector" d="M3.125 32.5938C4.85089 32.5938 6.25 32.174 6.25 31.6562C6.25 31.1385 4.85089 30.7188 3.125 30.7188C1.39911 30.7188 0 31.1385 0 31.6562C0 32.174 1.39911 32.5938 3.125 32.5938Z" fill="#EFAD80"/>
+<path id="Vector_2" d="M2.8125 2.28125L18.75 7.28125L2.8125 14.4688V2.28125Z" fill="#F9956B" stroke-width="0.5" stroke-linejoin="round" stroke="#393044"/>
+<path id="Vector_3" d="M3.75 3.21875L16.25 7.28125L3.75 8.21875V3.21875Z" fill="#FFCD80"/>
+<path id="Vector_4" d="M1.25 0.71875C1.875 0.09375 2.5 0.09375 3.125 0.71875V31.6562C2.5 32.2812 1.875 32.2812 1.25 31.6562V0.71875Z" fill="#7049D8" stroke-width="0.5" stroke-linejoin="round" stroke="#393044"/>
+</g>
+</svg>

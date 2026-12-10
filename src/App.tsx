@@ -51,12 +51,14 @@ import SavingsGoalResult from './screens/savings/SavingsGoalResult'
 import SavingsMoveResult from './screens/savings/SavingsMoveResult'
 import SavingsWithdrawResult from './screens/savings/SavingsWithdrawResult'
 import SavingsResult from './screens/savings/SavingsResult'
+import BottomSheet from './components/BottomSheet'
+import CreatedMark from './components/CreatedMark'
 import SavingsHistory from './screens/savings/SavingsHistory'
 import { GOALS_ENABLED } from './components/savings/features'
 import { dailyNetProfit, daysThisMonth, kobo } from './components/savings/profit'
 import type { AutoSave, AutoSaveAction, AutoSavePlanInput } from './components/savings/autoSave'
 import type { SavingsActivity } from './components/savings/SavingsUI'
-import { type GoalPlan, expectedProfit } from './components/savings/goal'
+import { type GoalPlan, clockTime, expectedProfit, longDate } from './components/savings/goal'
 
 type Screen =
   | 'home' | 'transfer'
@@ -84,6 +86,8 @@ type Screen =
   | 'savingsMovePin' | 'savingsMoveDone'
   // Withdraw to the spending wallet: the PIN, then the result
   | 'savingsWithdrawPin' | 'savingsWithdrawDone'
+  // Delete a scheduled withdrawal: the PIN, then Success! over it
+  | 'savingsWithdrawDeletePin'
   // Auto save: set up, pause, resume or cancel, each behind the PIN, then the result
   | 'savingsAutoSavePin' | 'savingsAutoSaveDone'
   // Every pot's transactions, filters and receipts, and statements
@@ -117,6 +121,7 @@ const CHROME: Partial<Record<Screen, { top: string; bottom: string; dark?: boole
   savingsMovePin: { top: '#FFFFFF', bottom: '#FBFBFB' },
   savingsMoveDone: { top: '#FBFBFB', bottom: '#FBFBFB' },
   savingsWithdrawPin: { top: '#FFFFFF', bottom: '#FBFBFB' },
+  savingsWithdrawDeletePin: { top: '#FFFFFF', bottom: '#FBFBFB' },
   savingsWithdrawDone: { top: '#FBFBFB', bottom: '#FBFBFB' },
   savingsAutoSavePin: { top: '#FFFFFF', bottom: '#FBFBFB' },
   savingsAutoSaveDone: { top: '#FBFBFB', bottom: '#FBFBFB' },
@@ -143,7 +148,16 @@ const DEMO_PHONE = '08123456698'
 const SAVINGS_WALLET = { balance: 300000, account: '9079208829' }
 
 /** A savings pot: Save Anytime, or a goal with its plan. */
-type SavingsPotState = { id: string; name: string; balance: number; activity: SavingsActivity[]; goal?: GoalPlan; autoSave?: AutoSave }
+type SavingsPotState = {
+  id: string
+  name: string
+  balance: number
+  activity: SavingsActivity[]
+  goal?: GoalPlan
+  autoSave?: AutoSave
+  /** A withdrawal with profit waiting for the 1st–5th, and its pending line in the activity. */
+  scheduledWithdrawal?: { amount: number; at: Date; activityId: number }
+}
 const SAVE_ANYTIME: SavingsPotState = { id: 'anytime', name: 'Save Anytime', balance: 0, activity: [] }
 
 /** Profit credited to a pot so far (the Profit Earned in its activity). */
@@ -415,8 +429,18 @@ export default function App() {
   const [pendingMove, setPendingMove] = useState({ fromId: 'anytime', toId: 'anytime', amount: 0 })
   const [moveOk, setMoveOk] = useState(true)
   // The withdrawal waiting on its PIN, and whether that PIN went through.
-  const [pendingWithdraw, setPendingWithdraw] = useState({ potId: 'anytime', amount: 0 })
+  const [pendingWithdraw, setPendingWithdraw] = useState<{ potId: string; amount: number; scheduledFor?: Date }>({ potId: 'anytime', amount: 0 })
   const [withdrawOk, setWithdrawOk] = useState(true)
+  // The scheduled withdrawal being deleted, and how its PIN went.
+  const [pendingDelete, setPendingDelete] = useState<{ potId: string; at: Date }>({ potId: 'anytime', at: new Date() })
+  const [deleteResult, setDeleteResult] = useState<'pin' | 'done' | 'failed'>('pin')
+  const startDeleteSchedule = (potId: string) => {
+    const at = pots.find((p) => p.id === potId)?.scheduledWithdrawal?.at
+    if (!at) return
+    setPendingDelete({ potId, at })
+    setDeleteResult('pin')
+    push('savingsWithdrawDeletePin')
+  }
   // The auto-save change waiting on its PIN, and whether that PIN went through.
   const [pendingAuto, setPendingAuto] = useState<{ potId: string; action: AutoSaveAction; plan?: AutoSavePlanInput }>({ potId: 'anytime', action: 'setup' })
   const [autoOk, setAutoOk] = useState(true)
@@ -702,8 +726,8 @@ export default function App() {
               setOpenPotId(id)
               push('savingsPot')
             }}
-            onWithdraw={(potId, amount) => {
-              setPendingWithdraw({ potId, amount })
+            onWithdraw={(potId, amount, scheduledFor) => {
+              setPendingWithdraw({ potId, amount, scheduledFor })
               push('savingsWithdrawPin')
             }}
             onCreateGoal={() => {
@@ -715,6 +739,8 @@ export default function App() {
             walletAccount={SAVINGS_WALLET.account}
             anytime={{
               autoSave: pots.find((p) => p.id === 'anytime')?.autoSave ?? null,
+              scheduledWithdrawal: pots.find((p) => p.id === 'anytime')?.scheduledWithdrawal ?? null,
+              onDeleteSchedule: () => startDeleteSchedule('anytime'),
               onTopUp: (amount) => startTopUp('anytime', amount),
               onAutoSaveSetup: (plan) => {
                 setPendingAuto({ potId: 'anytime', action: 'setup', plan })
@@ -776,8 +802,10 @@ export default function App() {
               setPendingAuto({ potId: pot.id, action })
               push('savingsAutoSavePin')
             }}
-            onWithdraw={(amount) => {
-              setPendingWithdraw({ potId: pot.id, amount })
+            scheduledWithdrawal={pot.scheduledWithdrawal ?? null}
+            onDeleteSchedule={() => startDeleteSchedule(pot.id)}
+            onWithdraw={(amount, scheduledFor) => {
+              setPendingWithdraw({ potId: pot.id, amount, scheduledFor })
               push('savingsWithdrawPin')
             }}
             openMove={reopenMove}
@@ -820,17 +848,32 @@ export default function App() {
               const ok = result !== 'failed'
               setWithdrawOk(ok)
               if (ok) {
-                const { potId, amount } = pendingWithdraw
+                const { potId, amount, scheduledFor } = pendingWithdraw
                 const at = new Date()
-                setPots((list) =>
-                  list.map((p) =>
-                    p.id === potId
-                      ? { ...p, balance: p.balance - amount, activity: [{ id: at.getTime(), title: 'Withdrawal', amount: -amount, at }, ...p.activity] }
-                      : p,
-                  ),
-                )
-                // Into the spending wallet.
-                setSavingsWallet((w) => w + amount)
+                if (scheduledFor) {
+                  // With profit, on the day picked: pending till then, the money stays saved.
+                  setPots((list) =>
+                    list.map((p) =>
+                      p.id === potId
+                        ? {
+                            ...p,
+                            scheduledWithdrawal: { amount, at: scheduledFor, activityId: at.getTime() },
+                            activity: [{ id: at.getTime(), title: 'Withdrawal', amount: -amount, at, status: 'pending' }, ...p.activity],
+                          }
+                        : p,
+                    ),
+                  )
+                } else {
+                  setPots((list) =>
+                    list.map((p) =>
+                      p.id === potId
+                        ? { ...p, balance: p.balance - amount, activity: [{ id: at.getTime(), title: 'Withdrawal', amount: -amount, at }, ...p.activity] }
+                        : p,
+                    ),
+                  )
+                  // Into the spending wallet.
+                  setSavingsWallet((w) => w + amount)
+                }
               }
               navigate('forward', (st) => [...st.slice(0, -1), 'savingsWithdrawDone'])
             }}
@@ -870,8 +913,55 @@ export default function App() {
           : { pause: 'Auto Save Not Paused', resume: 'Auto Save Not Resumed', cancel: 'Auto Save Not Cancelled' }[action]
         return <SavingsResult ok={autoOk} title={title} onDone={pop} />
       }
+      case 'savingsWithdrawDeletePin':
+        // Figma 37042:36077, then Success! over the PIN (37042:36175).
+        if (deleteResult === 'failed') return <SavingsResult ok={false} title="Schedule Not Deleted" onDone={pop} />
+        return (
+          <div className="relative h-full w-full">
+            <PinEntry
+              title=""
+              onBack={pop}
+              onSuccess={(result) => {
+                if (result === 'failed') return setDeleteResult('failed')
+                setPots((list) =>
+                  list.map((p) =>
+                    p.id === pendingDelete.potId && p.scheduledWithdrawal
+                      ? {
+                          ...p,
+                          scheduledWithdrawal: undefined,
+                          activity: p.activity.filter((a) => a.id !== p.scheduledWithdrawal?.activityId),
+                        }
+                      : p,
+                  ),
+                )
+                setDeleteResult('done')
+              }}
+            />
+            <BottomSheet open={deleteResult === 'done'} onClose={pop} showGrabber={false} padding="px-5 pt-5 pb-10">
+              <div className="flex flex-col items-center gap-4">
+                <div className="flex w-full flex-col items-center gap-1.5">
+                  <CreatedMark />
+                  <div className="flex w-full flex-col items-center gap-2 text-center">
+                    <p className="font-manrope font-bold text-[18px] leading-normal tracking-[-0.54px] text-[#1F2937]">Success!</p>
+                    <p className="font-manrope font-medium text-[13px] leading-[1.4] tracking-[-0.13px] text-parkway-grey09">
+                      This withdrawal scheduled to occur on <b className="font-bold">{longDate(pendingDelete.at)}</b> at{' '}
+                      <b className="font-bold">{clockTime(pendingDelete.at, true)}</b> has been deleted.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={pop}
+                  className="h-12 w-full rounded-[8px] bg-parkway-tangerine01 font-manrope font-semibold text-[14px] leading-[1.8] text-white active:scale-[0.98] transition-transform"
+                >
+                  Done
+                </button>
+              </div>
+            </BottomSheet>
+          </div>
+        )
       case 'savingsWithdrawDone':
-        return <SavingsWithdrawResult ok={withdrawOk} amount={pendingWithdraw.amount} onDone={pop} />
+        return <SavingsWithdrawResult ok={withdrawOk} amount={pendingWithdraw.amount} scheduledFor={pendingWithdraw.scheduledFor} onDone={pop} />
       case 'savingsMoveDone': {
         const name = (id: string) => pots.find((p) => p.id === id)?.name ?? ''
         return (

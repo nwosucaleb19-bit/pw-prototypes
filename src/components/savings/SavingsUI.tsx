@@ -15,19 +15,15 @@ import StepWallet from '../../assets/figma/savings/step-wallet.svg'
 export const HOW_IT_WORKS = [
   { icon: StepMove, text: 'Move money from your wallet into savings.' },
   { icon: StepTimer, text: 'It starts earning after 24 hours.' },
-  { icon: StepGrowth, text: 'Profit grows every day and is added on the 1st of each month.' },
-  { icon: StepWallet, text: 'Withdraw to your wallet from the 1st to the 3rd of each month.' },
+  { icon: StepGrowth, text: 'Profit grows every day and is added on the 1st to 5th of each month.' },
+  { icon: StepWallet, text: 'Withdraw your profit from the 1st to the 5th of each month.' },
 ]
 
 export function HowItWorks() {
   return (
     <ul className="flex flex-col gap-5">
       {HOW_IT_WORKS.map((s, i) => (
-        <li
-          key={s.text}
-          className="flex items-center gap-[14px] rise-in"
-          style={{ ['--d' as string]: `${120 + i * 60}ms` }}
-        >
+        <li key={s.text} className="flex items-center gap-[14px] rise-in" style={{ ['--d' as string]: `${120 + i * 60}ms` }}>
           <img src={s.icon} alt="" className="size-[36.923px] shrink-0" />
           <p className="font-manrope font-medium text-[13px] leading-normal text-black">{s.text}</p>
         </li>
@@ -170,11 +166,11 @@ const HOW_STEPS = [
     : ['Add money to Save Anytime.', 'Move money from your Parkway wallet into Save Anytime. Minimum ₦100.'],
   ['Starts earning after 24 hours.', 'Each deposit begins earning profit 24 hours after you add it.'],
   ['Profit grows every day.', 'Earn up to 15% expected profit a year, based on your total savings. Profit is shown after 10% tax.'],
-  ['Profit added monthly.', 'Your profit is added to your savings on the 1st, then earns profit too.'],
   [
-    'Withdraw at the start of the month.',
-    'Withdraw to your Parkway wallet from the 1st to the 3rd of each month. You can schedule a withdrawal anytime.',
+    'Your profit grows with you.',
+    'We add your profit to your savings between the 1st and 5th of every month. From then on, that profit earns profit too.',
   ],
+  ['Withdraw your profit monthly.', 'You can move your profit to your Parkway Wallet between the 1st and 5th of every month.'],
 ]
 
 /** "What is a Pot?" (Figma 37618:14106), from the ? beside ACTIVE POTS. */
@@ -194,8 +190,8 @@ export function WhatIsAPotSheet({ open, onClose }: { open: boolean; onClose: () 
             saving, and you can create up to 10 goal pots for things like rent, school fees or Hajj.
           </p>
           <p>
-            All your pots earn profit together, based on your total savings, and you can move money only from your save anytime pot to
-            your goal pot anytime.
+            All your pots earn profit together, based on your total savings, and you can move money only from your save anytime pot to your
+            goal pot anytime.
           </p>
         </div>
         <button

@@ -31,5 +31,27 @@ export function daysThisMonth(now = new Date()) {
   return Math.max(1, now.getDate() - 1)
 }
 
+/** Profit is added, and can be withdrawn, from the 1st to the 5th of each month. */
+export const PROFIT_WINDOW_LAST_DAY = 5
+
+/** ?window=open or ?window=closed shows either side of it, whatever today is. */
+function windowOverride() {
+  const v = new URLSearchParams(window.location.search).get('window')
+  return v === 'open' ? true : v === 'closed' ? false : null
+}
+
+/** Inside the 1st–5th: savings can go out with their profit. */
+export function inProfitWindow(now = new Date()) {
+  return windowOverride() ?? now.getDate() <= PROFIT_WINDOW_LAST_DAY
+}
+
+/** The next 1st–5th to schedule a withdrawal with profit for: next month's. */
+export function nextProfitWindow(now = new Date()) {
+  return {
+    start: new Date(now.getFullYear(), now.getMonth() + 1, 1),
+    end: new Date(now.getFullYear(), now.getMonth() + 1, PROFIT_WINDOW_LAST_DAY),
+  }
+}
+
 /** To the kobo. */
 export const kobo = (n: number) => Math.round(n * 100) / 100

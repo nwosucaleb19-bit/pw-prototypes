@@ -11,6 +11,7 @@ import PlusCircle from '../../assets/figma/savings/plus-circle.svg'
 import ArrowsLeftRight from '../../assets/figma/savings/arrows-left-right.svg'
 import ArrowFatLineDown from '../../assets/figma/savings/arrow-fat-line-down.svg'
 import Refresh from '../../assets/figma/savings/refresh.svg'
+import TimerIcon from '../../assets/figma/savings/timer.svg'
 
 type Props = {
   /** The pot the buttons act on. */
@@ -23,8 +24,12 @@ type Props = {
   walletAccount: string
   /** A confirmed top up, ready for the PIN. */
   onTopUp: (amount: number) => void
-  /** A confirmed withdrawal to the spending wallet, ready for the PIN. */
-  onWithdraw: (amount: number) => void
+  /** A confirmed withdrawal to the spending wallet, ready for the PIN: now, or scheduled with profit. */
+  onWithdraw: (amount: number, scheduledFor?: Date) => void
+  /** A withdrawal with profit is waiting for the 1st–5th: a timer on Withdraw. */
+  scheduledWithdrawal?: { amount: number; at: Date } | null
+  /** Delete the scheduled withdrawal, confirmed: on to the PIN. */
+  onDeleteSchedule?: () => void
   /** Set when there's another pot to move to: adds Move, which the caller opens. */
   onMoveTap?: () => void
   /** This pot's auto save: null when there's none yet. */
@@ -63,6 +68,8 @@ export function usePotActions({
   walletAccount,
   onTopUp,
   onWithdraw,
+  scheduledWithdrawal = null,
+  onDeleteSchedule,
   onMoveTap,
   autoSave,
   onAutoSaveSetup,
@@ -81,50 +88,61 @@ export function usePotActions({
   // With one: its status. Without: set one up.
   const openAutoSave = () => (autoSave ? setAutoStatusOpen(true) : setAutoFormOpen(true))
   const autoSaveTile = { label: 'Auto Save', icon: Refresh, iconSize: 16, onClick: openAutoSave }
+  const withdrawTile = { label: 'Withdraw', icon: ArrowFatLineDown, iconSize: 18, onClick: () => setWithdrawOpen(true) }
   const actions = goal
     ? [topUp, autoSaveTile]
     : [
         topUp,
         ...(onMoveTap ? [{ label: 'Move', icon: ArrowsLeftRight, iconSize: 18, onClick: onMoveTap }] : []),
-        { label: 'Withdraw', icon: ArrowFatLineDown, iconSize: 18, onClick: () => setWithdrawOpen(true) },
+        withdrawTile,
         autoSaveTile,
       ]
+
+  // The corner indicator: Withdraw's timer while one is scheduled (Figma
+  // 38027:31419), Auto Save's ON (38027:34328) or paused.
+  const indicator = (a: (typeof actions)[number]) => {
+    if (a === withdrawTile && scheduledWithdrawal)
+      return (
+        <span className="block rounded-[6px] bg-[#FFEED5] px-1.5 py-1" aria-label="Withdrawal scheduled">
+          <img src={TimerIcon} alt="" className="block size-3 max-w-none" />
+        </span>
+      )
+    if (a !== autoSaveTile || !autoSave) return null
+    return autoSave.status === 'running' ? (
+      <span className="block rounded-[6px] bg-[#F5FEF1] px-1.5 py-0.5 font-manrope font-bold text-[10px] leading-4 tracking-[-0.25px] text-[#44AC21]">
+        ON
+      </span>
+    ) : (
+      <span className="block rounded-[6px] bg-[#FFF6E9] px-1.5 py-1" aria-label="Paused">
+        <img src={PauseIcon} alt="" className="block size-3 max-w-none" />
+      </span>
+    )
+  }
 
   const tiles = (
     <>
       {/* Top Up / Move / Withdraw / Auto Save, or a goal's Top Up / Auto Save in one row */}
       <div className={`grid gap-1.5 ${actions.length === 3 ? 'grid-cols-3' : 'grid-cols-2'} ${className}`}>
-        {actions.map((a) => (
-          <button
-            key={a.label}
-            type="button"
-            onClick={a.onClick}
-            className="flex h-[77px] flex-col items-center justify-center gap-2 rounded-[10px] bg-[#F2F2F2] active:scale-[0.97] active:bg-[#EAEAEA] transition-[transform,background-color]"
-          >
-            <img src={a.icon} alt="" style={{ width: a.iconSize, height: a.iconSize }} />
-            <span className="relative font-manrope font-semibold text-[12px] leading-[1.415] text-black">
-              {a.label}
-              {/* Auto Save's state beside its label: ON (Figma 37042:36876) or paused (37042:37922) */}
-              {a === autoSaveTile && autoSave && (
-                // Centred on the label; the entrance animation sits on the inner span
-                // so its transform can't undo the centring.
-                <span className="absolute left-[calc(100%+5px)] top-1/2 flex w-max -translate-y-1/2">
-                  <span key={autoSave.status} className="animate-soft-in">
-                    {autoSave.status === 'running' ? (
-                      <span className="block rounded-[6px] bg-[#F5FEF1] px-1.5 py-0.5 font-manrope font-bold text-[10px] leading-4 tracking-[-0.25px] text-[#44AC21]">
-                        ON
-                      </span>
-                    ) : (
-                      <span className="block rounded-[6px] bg-[#FFF6E9] px-1.5 py-1" aria-label="Paused">
-                        <img src={PauseIcon} alt="" className="block size-3 max-w-none" />
-                      </span>
-                    )}
-                  </span>
+        {actions.map((a) => {
+          const badge = indicator(a)
+          return (
+            <button
+              key={a.label}
+              type="button"
+              onClick={a.onClick}
+              className="relative flex h-[77px] flex-col items-center justify-center gap-2 rounded-[10px] bg-[#F2F2F2] active:scale-[0.97] active:bg-[#EAEAEA] transition-[transform,background-color]"
+            >
+              <img src={a.icon} alt="" style={{ width: a.iconSize, height: a.iconSize }} />
+              <span className="font-manrope font-semibold text-[12px] leading-[1.415] text-black">{a.label}</span>
+              {badge && (
+                // In the tile's top-right corner; keyed so a change of state animates in.
+                <span key={a === withdrawTile ? 'timer' : autoSave?.status} className="absolute right-2 top-[9px] animate-soft-in">
+                  {badge}
                 </span>
               )}
-            </span>
-          </button>
-        ))}
+            </button>
+          )
+        })}
       </div>
     </>
   )
@@ -147,9 +165,14 @@ export function usePotActions({
         onClose={() => setWithdrawOpen(false)}
         pots={[{ id, name, balance }]}
         fixedPotId={id}
-        onConfirm={(_, amount) => {
+        scheduled={scheduledWithdrawal}
+        onDeleteSchedule={() => {
           setWithdrawOpen(false)
-          onWithdraw(amount)
+          onDeleteSchedule?.()
+        }}
+        onConfirm={(_, amount, scheduledFor) => {
+          setWithdrawOpen(false)
+          onWithdraw(amount, scheduledFor)
         }}
       />
 

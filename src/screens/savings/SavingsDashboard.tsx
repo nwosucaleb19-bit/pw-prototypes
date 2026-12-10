@@ -23,6 +23,12 @@ import GoalCoinBase from '../../assets/figma/savings/goal-coin-base.svg'
 import GoalCoinDiagonal from '../../assets/figma/savings/goal-coin-diagonal.svg'
 import GoalCoinFront from '../../assets/figma/savings/goal-coin-front.svg'
 import GoalSparkle from '../../assets/figma/savings/goal-sparkle.svg'
+import StacksShadow from '../../assets/figma/savings/banner-goal/ground-shadow.svg'
+import StacksArrow from '../../assets/figma/savings/banner-goal/growth-arrow.svg'
+import StacksHigh from '../../assets/figma/savings/banner-goal/highest-stack.svg'
+import StacksMiddle from '../../assets/figma/savings/banner-goal/middle-stack.svg'
+import StacksLow from '../../assets/figma/savings/banner-goal/lowest-stack.svg'
+import StacksFlag from '../../assets/figma/savings/banner-goal/goal-flag.svg'
 import History from '../../assets/figma/savings/history.svg'
 import CaretRight from '../../assets/figma/savings/caret-right.svg'
 import TagHouseLine from '../../assets/figma/savings/tag-house-line.svg'
@@ -61,9 +67,13 @@ type Props = {
     onAutoSaveSetup: (plan: AutoSavePlanInput) => void
     onAutoSaveEdit: (plan: AutoSavePlanInput) => void
     onAutoSaveAction: (action: Exclude<AutoSaveAction, 'setup'>) => void
+    /** A withdrawal with profit is waiting for the 1st–5th. */
+    scheduledWithdrawal: { amount: number; at: Date } | null
+    /** Delete it, confirmed: on to the PIN. */
+    onDeleteSchedule: () => void
   }
-  /** A confirmed withdrawal from one pot to the spending wallet, ready for the PIN. */
-  onWithdraw: (potId: string, amount: number) => void
+  /** A confirmed withdrawal from one pot to the spending wallet, ready for the PIN: now, or scheduled with profit. */
+  onWithdraw: (potId: string, amount: number, scheduledFor?: Date) => void
 }
 
 /** 500000 → "₦500k", 1500000 → "₦1.5m": the target beside a goal's balance. */
@@ -112,6 +122,7 @@ function SavingsBanner({
   onAction,
   sparkleInset,
   wideButton = false,
+  art = 'seedling',
 }: {
   title: string
   body: string
@@ -121,6 +132,8 @@ function SavingsBanner({
   sparkleInset: string
   /** 12px either side of the button's label instead of 8px. */
   wideButton?: boolean
+  /** Coins and a seedling, or rising coin stacks to a flag (the top up banner, Figma 38144:15535). */
+  art?: 'seedling' | 'stacks'
 }) {
   return (
     <div className="relative h-[107px] w-full shrink-0 overflow-hidden rounded-[8px] bg-[#F9F1D2]">
@@ -131,17 +144,28 @@ function SavingsBanner({
           </div>
         </div>
       </div>
-      <div className="absolute left-[172px] top-[-16px] h-[150px] w-[180px]" aria-hidden>
-        <div className="absolute left-[10px] top-0 h-[150px] w-[180px] overflow-hidden">
-          <Layer inset="74.75% 24.38% 18.25% 43.54%" src={GoalShadow} />
-          <Layer inset="28.5% 32.08% 29.25% 32.08%" src={GoalSeedling} bleed="-0.65% -0.64% -0.59% -0.64%" />
-          <Layer inset="52.3% 36.17% 27.05% 47.41%" src={GoalCoinRear} bleed="-1.33% -1.4%" />
-          <Layer inset="66.22% 46.11% 18.23% 27.98%" src={GoalCoinBase} bleed="0 -0.34% -1.77% -0.33%" />
-          <Layer inset="54.02% 43.84% 22.99% 31.07%" src={GoalCoinDiagonal} bleed="-1.2% -0.91% -1.19% -0.92%" />
-          <Layer inset="64.71% 30.12% 17.85% 45.98%" src={GoalCoinFront} bleed="-1.58% -0.96% -1.58% -0.95%" />
-          <Layer inset={sparkleInset} src={GoalSparkle} bleed="-3.13% -3.45%" />
+      {art === 'stacks' ? (
+        <div className="absolute left-[198px] top-[-2px] h-[125px] w-[150px] overflow-hidden" aria-hidden>
+          <Layer inset="72.25% 17.29% 19.25% 20.21%" src={StacksShadow} />
+          <Layer inset="25.25% 41.46% 37.5% 18.13%" src={StacksArrow} bleed="-0.54% -0.41%" />
+          <Layer inset="39.75% 25.83% 24% 55.83%" src={StacksHigh} bleed="-0.55% -0.91%" />
+          <Layer inset="51.25% 44.38% 23% 37.29%" src={StacksMiddle} bleed="-0.78% -0.91%" />
+          <Layer inset="61.75% 62.92% 22.25% 18.75%" src={StacksLow} bleed="-1.25% -0.91%" />
+          <Layer inset="18.38% 23.96% 55.75% 63.54%" src={StacksFlag} bleed="-0.77% -1.33% 0 0" />
         </div>
-      </div>
+      ) : (
+        <div className="absolute left-[172px] top-[-16px] h-[150px] w-[180px]" aria-hidden>
+          <div className="absolute left-[10px] top-0 h-[150px] w-[180px] overflow-hidden">
+            <Layer inset="74.75% 24.38% 18.25% 43.54%" src={GoalShadow} />
+            <Layer inset="28.5% 32.08% 29.25% 32.08%" src={GoalSeedling} bleed="-0.65% -0.64% -0.59% -0.64%" />
+            <Layer inset="52.3% 36.17% 27.05% 47.41%" src={GoalCoinRear} bleed="-1.33% -1.4%" />
+            <Layer inset="66.22% 46.11% 18.23% 27.98%" src={GoalCoinBase} bleed="0 -0.34% -1.77% -0.33%" />
+            <Layer inset="54.02% 43.84% 22.99% 31.07%" src={GoalCoinDiagonal} bleed="-1.2% -0.91% -1.19% -0.92%" />
+            <Layer inset="64.71% 30.12% 17.85% 45.98%" src={GoalCoinFront} bleed="-1.58% -0.96% -1.58% -0.95%" />
+            <Layer inset={sparkleInset} src={GoalSparkle} bleed="-3.13% -3.45%" />
+          </div>
+        </div>
+      )}
       <div className="absolute left-[15px] top-1/2 flex w-[193px] -translate-y-1/2 flex-col items-start gap-1.5">
         <p className="font-manrope font-extrabold text-[14px] leading-normal tracking-[-0.28px] text-parkway-grey01 whitespace-nowrap">
           {title}
@@ -201,7 +225,9 @@ export default function SavingsDashboard({
     walletBalance,
     walletAccount,
     onTopUp: anytime.onTopUp,
-    onWithdraw: (amount) => onWithdraw(saveAnytime.id, amount),
+    onWithdraw: (amount, scheduledFor) => onWithdraw(saveAnytime.id, amount, scheduledFor),
+    scheduledWithdrawal: anytime.scheduledWithdrawal,
+    onDeleteSchedule: anytime.onDeleteSchedule,
     autoSave: anytime.autoSave,
     onAutoSaveSetup: anytime.onAutoSaveSetup,
     onAutoSaveEdit: anytime.onAutoSaveEdit,
@@ -311,7 +337,8 @@ export default function SavingsDashboard({
               ))}
             </div>
           ) : (
-            <div className="w-[295px] max-w-full rise-in" style={{ ['--d' as string]: '60ms' }}>
+            // Full width, as wide as the banner (Figma 36879:20982)
+            <div className="w-full rise-in" style={{ ['--d' as string]: '60ms' }}>
               {anytimeActions.tiles}
             </div>
           )}
@@ -337,6 +364,7 @@ export default function SavingsDashboard({
                   onAction={anytimeActions.openTopUp}
                   sparkleInset="22% 55.63% 70% 38.33%"
                   wideButton
+                  art="stacks"
                 />
               </div>
             ) : (
@@ -426,9 +454,9 @@ export default function SavingsDashboard({
         onClose={() => setWithdrawOpen(false)}
         // A goal's money is locked until it reaches its target.
         pots={pots.map((p) => ({ id: p.id, name: p.name, balance: p.balance, locked: !!p.goal && p.balance < p.goal.target }))}
-        onConfirm={(potId, amount) => {
+        onConfirm={(potId, amount, scheduledFor) => {
           setWithdrawOpen(false)
-          onWithdraw(potId, amount)
+          onWithdraw(potId, amount, scheduledFor)
         }}
       />
     </div>
